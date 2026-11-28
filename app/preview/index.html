@@ -8605,7 +8605,7 @@ const TideHarm = (() => {
       const back = sumBack; form = null; sumTr = null; mode = 'info'; selId = null;
       if (back === 'close') { close(); if (saved) { if (k) cardOffer(k); else mainToast('출조 정리를 저장했어요'); } return; }
       if (saved) { if (k) cardOffer(k); else toast('출조 정리를 저장했어요'); }
-      if (back === 'map') { paintPanel(true); sheetDown(); draw(); return; }   // 지도 이름표에서 열었으면 지도로
+      if (back === 'map') { paintPanel(true); setMode('hide'); draw(); return; }   // 지도 이름표에서 열었으면 지도로 · 손잡이만 남게 (사용자 2026-11-29)   // 지도 이름표에서 열었으면 지도로
       showList(); draw();
     }
     // 선상 모드가 끝나면: 앱 화면이면 바로, 뒤에 있었으면 다음에 열 때 (18시간 안, 한 번)
@@ -10977,7 +10977,8 @@ const TideHarm = (() => {
       autoPill();
     }
     if (window.__JJ_TEST) window.__jjFeed = f => autoFeed(f);
-    if (window.__JJ_TEST) window.__jjLbl = () => lblHits;   // 시험용 (평소엔 없음)
+    if (window.__JJ_TEST) window.__jjLbl = () => lblHits;
+    if (window.__JJ_TEST) window.__jjRec = () => recKit && recKit.open(null);   // 시험용 (평소엔 없음)
     function recordStay(seg, from, t) {
       // 자리는 '도착한 곳': 머물기 시작한 뒤 처음 30초 위치를 GPS 정확도로 가중 평균 (5분 동안 흘러간 가운데가 아니라)
       const head = seg.filter(q => q.t - seg[0].t <= 30000), wq = q => 1 / Math.pow(Math.max(q.acc || 10, 5), 2), W = head.reduce((a, q) => a + wq(q), 0);
@@ -12044,7 +12045,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '6ceecded'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = 'e3a558a8'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
