@@ -5441,9 +5441,11 @@ const TideHarm = (() => {
       }
       return true;
     }
+    let lblHits = [];   // 지도에 그린 출조 이름표 자리 → 누르면 그 출조 정리 (사용자 2026-11-29)
     function drawNow() {
       { const ab = document.getElementById('mv-area'); if (ab && !ab.hidden && mode !== 'info') ab.hidden = true; const pb = document.getElementById('mv-plan'); if (pb && !pb.hidden && mode !== 'info') pb.hidden = true; }   // 판이 정보 말고 다른 걸 보여 주면 한 줄은 숨김
       if (!isOpen || !W) return;
+      lblHits = [];
       if (gestFn) { const f = gestFn; gestFn = null; f(); }
       fxItems = []; let dpShown = false;
       const C = mapColors(), font = fontC || (fontC = getComputedStyle(document.body).fontFamily);
@@ -5602,6 +5604,8 @@ const TideHarm = (() => {
           const lm = ed ? (REC[form.sp] ? form.sp : 'jg') : SM0 && SPECIES[SM0.sp] ? SM0.sp : ptSpOf(p0.p, sumsAll());
           const LC = lblCatch(lm, jj, gp, ed ? form.etc : SM0 ? SM0.etc : tr.pts.flatMap(q => q.etc || []));
           const etxt = REC[lm] && ed ? (LC.tot ? `${t0} · ${LC.L.filter(q => q[1] > 0).map(q => `${q[0]} ${q[1]}`).join(' · ')}` : t0) : null;
+          { const V0 = lblStyle(tr.key, ed ? form.lbl : SM0 && SM0.lbl), has0 = ed || !!SM0 || pj + pg > 0 || LC.tot > 0, plain = V0 === 'base' || !has0; ctx.font = `700 10.5px ${font}`;
+            const hw = plain ? ctx.measureText(t).width / 2 + 12 : Math.max(95, ctx.measureText(t).width / 2 + 20); lblHits.push({ key: tr.key, x0: lx - hw, x1: lx + hw, y0: yTop - (plain ? 26 : 72), y1: yTop - 2 }); }
           drawTripLbl(ctx, lblStyle(tr.key, ed ? form.lbl : SM0 && SM0.lbl), { t0, txt: etxt || (ed ? (jj + gp ? `${t0} · ${catchTxt({ jj, gap: gp, etc: [] })}` : t0) : t), jj, gp, tot: LC.tot, L: LC.L, mode: lm, has: ed || !!SM0 || pj + pg > 0 || LC.tot > 0, col: tr.color, boat: p0.p.boat || p0.p.depName || '출조', mm, dd }, lx, yTop, font);
         }
         ctx.restore();
@@ -8601,6 +8605,7 @@ const TideHarm = (() => {
       const back = sumBack; form = null; sumTr = null; mode = 'info'; selId = null;
       if (back === 'close') { close(); if (saved) { if (k) cardOffer(k); else mainToast('출조 정리를 저장했어요'); } return; }
       if (saved) { if (k) cardOffer(k); else toast('출조 정리를 저장했어요'); }
+      if (back === 'map') { paintPanel(true); sheetDown(); draw(); return; }   // 지도 이름표에서 열었으면 지도로
       showList(); draw();
     }
     // 선상 모드가 끝나면: 앱 화면이면 바로, 뒤에 있었으면 다음에 열 때 (18시간 안, 한 번)
@@ -10971,7 +10976,8 @@ const TideHarm = (() => {
       if (t - stayFrom >= STAY_MS && slow) recordStay(track.slice(k), stayFrom, t);
       autoPill();
     }
-    if (window.__JJ_TEST) window.__jjFeed = f => autoFeed(f);   // 시험용 (평소엔 없음)
+    if (window.__JJ_TEST) window.__jjFeed = f => autoFeed(f);
+    if (window.__JJ_TEST) window.__jjLbl = () => lblHits;   // 시험용 (평소엔 없음)
     function recordStay(seg, from, t) {
       // 자리는 '도착한 곳': 머물기 시작한 뒤 처음 30초 위치를 GPS 정확도로 가중 평균 (5분 동안 흘러간 가운데가 아니라)
       const head = seg.filter(q => q.t - seg[0].t <= 30000), wq = q => 1 / Math.pow(Math.max(q.acc || 10, 5), 2), W = head.reduce((a, q) => a + wq(q), 0);
@@ -11712,6 +11718,8 @@ const TideHarm = (() => {
         let hit = null, hd = 1e9;
         const cHit = clL && clL.find(c => c.r && Math.hypot(c.x - g.x0, c.y - g.y0) < c.r + 8);
         if (cHit) { clZoom(cHit); g = null; return; }
+        const lHit = mode !== 'sum' && lblHits.find(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1);
+        if (lHit) { const tr0 = tripByKey(lHit.key); if (tr0) { sumBack = 'map'; if (mainToastEl) { clearTimeout(mainToastT); mainToastEl.hidden = true; } showSum(tr0); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} g = null; return; } }   // 이름표를 누르면 그 출조 정리
         for (const p of points) { if (!recVis(p) || (clIds && clIds.has(p.id))) continue; const [x, y] = toS(p.lon, p.lat), d = Math.hypot(x - g.x0, y - g.y0); if (d < Math.max(18, ptR(caughtOf(p)) + 6) && d < hd) { hd = d; hit = p; } }
         if (hit) showDetail(hit.id);
         else if (now - lastTap < 320) { zoomAt(2, g.x0, g.y0); lastTap = 0; }
@@ -12034,7 +12042,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '774efb13'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '93e2d15b'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
