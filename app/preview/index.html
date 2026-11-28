@@ -11374,12 +11374,13 @@ const TideHarm = (() => {
     }
     // 판이 h 만큼 보이도록 (anim 이면 미끄러지듯, 움직이는 도중에 바뀌어도 지금 자리에서 이어서)
     function showTo(h, anim) {
-      clearTimeout(animT); h = Math.round(h);
+      clearTimeout(animT); sheet.style.pointerEvents = ''; h = Math.round(h);
       if (!anim || boxH < 0) { setY(0, false); setBox(h); setCover(h, false); return; }
       const cur = visH(), top = Math.max(boxH, h, Math.ceil(cur));
       setBox(top); setY(top - cur, false); void sheet.offsetHeight;   // 지금 모습 그대로 높이만 넉넉히
       setY(top - h, true); setCover(h, true);
-      const done = () => { clearTimeout(animT); sheet.removeEventListener('transitionend', done); if (shownH !== h || drag) return; setBox(h); setY(0, false); };
+      if (h < cur - 4) sheet.style.pointerEvents = 'none';   // 내려가는 동안은 판을 지나 지도가 눌리게 (닫자마자 이름표·포인트를 눌러도 되게 · 사용자 2026-11-29)
+      const done = () => { clearTimeout(animT); sheet.removeEventListener('transitionend', done); sheet.style.pointerEvents = ''; if (shownH !== h || drag) return; setBox(h); setY(0, false); };
       sheet.addEventListener('transitionend', done); animT = setTimeout(done, 400);
     }
     function applySheet(anim) {
@@ -12042,7 +12043,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '8a905c39'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = 'cf97b8e8'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
