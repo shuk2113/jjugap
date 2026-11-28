@@ -6872,14 +6872,14 @@ const TideHarm = (() => {
       h += `<div class="pl-bt gd2-bt"><button type="button" data-pl="gdet" aria-pressed="${!!s.det}">${s.det ? '색 점수 접기 ▴' : '색 점수 모두 ▾'}</button><button type="button" data-pl="gwhy" aria-pressed="${!!s.gwhy}">${s.gwhy ? '근거 접기' : '근거 보기'}</button></div>`;
       if (s.gwhy) h += `<p class="why">${plWhy(x, s)}</p>`;
       if (s.det) { s.open = new Set([x.h]); h += `<div class="gd2-detbox"><p class="gd2-dett">시간별 색 점수 <small>· 시간을 누르면 자세히</small></p><div class="pl-hours">${plHour(x, s)}</div></div>`; }   // 버튼에서 꼬리가 나온 상자 안에 넣어 '눌러서 나온 내용'임이 보이게 (사용자 2026-11-28)
-      h += `<p class="gd2-foot">가설이에요 · 10분마다, 500m 넘게 옮기면 다시 셈 · <button type="button" class="gd2-ln" data-pl="gdoff">길잡이 끄기</button></p>`;
+      h += `<p class="gd2-foot">가설이에요 · 10분마다, 자리를 옮기거나 수심이 바뀌면 바로 다시 계산해요 · <button type="button" class="gd2-ln" data-pl="gdoff">길잡이 끄기</button></p>`;
       h += `<p class="gd2-src">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보·초단기실황·초단기예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터). 해도가 아니니 항해·안전에는 쓰지 마세요.</p></div>`;
       return head + h;
     }
     function guideHTMLOld(s) {   // (예전 길잡이 자세히 · 안 씀)
       const R = s.res, now = Date.now(), hNow = Math.floor((now - dayStartOf(s.n)) / 3600000);
       const head = `<div class="cv-h"><button type="button" class="cv-x" data-pl="x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>길잡이</b><span>${esc(ampm((now - dayStartOf(s.n)) / 60000))}</span></div>`;
-      let h = PL_DEFS + `<p class="ar-sub">지금 이 자리(GPS)·이 시각으로 셈한 <b>가설</b>이에요. 10분마다, 또는 500m 넘게 옮기면 다시 셈해요. 봉돌은 GPS로 잰 배 속도로 1분마다 바뀌어요.</p>`;
+      let h = PL_DEFS + `<p class="ar-sub">지금 이 자리(GPS)·이 시각으로 셈한 <b>가설</b>이에요. 10분마다, 그리고 자리를 옮기거나 수심이 2m 넘게 바뀌면 바로 다시 계산해요. 봉돌은 GPS로 잰 배 속도로 1분마다 바뀌어요.</p>`;
 
       if (s.busy || !R) return head + h + `<p class="bk-none">셈하는 중…</p>`;
       const srcs = new Set(R.hours.map(x => x.wx.src)), wsrc = srcs.has('now') ? '지금 날씨(기상청 초단기실황·예보)' : srcs.has('short') ? '시간별 예보' : '예보 없음';
@@ -7093,9 +7093,11 @@ const TideHarm = (() => {
     const GD_KEY = 'jjukgap-guide';
     let gdOn = (() => { try { return localStorage.getItem(GD_KEY) !== '0'; } catch (_) { return true; } })(), gdG = null, gdBusy = false;
     async function guideCalc(force) {
+      if (window.__JJ_TEST) window.__jjGdN = (window.__jjGdN || 0) + (force ? 1 : 0);
       if (!gdOn || !me || me.virtual || gdBusy || document.hidden) return;
       const now = Date.now(), n = kstDay(now);
-      if (!force && gdG && gdG.n === n && now - gdG.t < 600000 && distKm(gdG.p, me) < 0.5) return;
+      const dNow = (() => { try { const r = depthRaw(me); return r.st === 'ok' ? r.d : null; } catch (_) { return null; } })();
+      if (!force && gdG && gdG.n === n && now - gdG.t < 600000 && distKm(gdG.p, me) < 1 && !(dNow != null && gdG.dp != null && Math.abs(dNow - gdG.dp) > 2)) return;   // 수심이 2m 넘게 달라지면 바로 (사용자 2026-11-29: 500m 대신 수심·도착으로)
       gdBusy = true;
       try {
         await nowLoad(force); await loadSpots(); dpIndex(); await learnBuild();
@@ -7104,7 +7106,7 @@ const TideHarm = (() => {
         let tc = board && board.since ? board.since + 30 * 60000 : null;   // 야광 충전 시각: 오늘 첫 포인트(낚시 시작) · 없으면 선상 모드 켠 뒤 30분
         try { const f0 = points.filter(q => !q.virtual && kstDay(q.t) === n && (!board || !board.since || q.t >= board.since - 3 * 3600000)).reduce((a, q) => Math.min(a, q.t), Infinity); if (f0 < Infinity) tc = f0; } catch (_) {}
         const R = await simRun({ k: tripPortK(), p, n, h0: h, h1: Math.min(23, h + 3), sp: 'jj', pe, tc });
-        gdG = { t: now, p, R, n, h, pe };
+        gdG = { t: now, p, R, n, h, pe, dp: dNow };
       } catch (_) {}
       gdBusy = false; planChip(me);
     }
@@ -10910,7 +10912,7 @@ const TideHarm = (() => {
     // 배가 '달렸다'(포인트 이동): 20초 넘게 앞선 위치보다 초속 2m(약 4노트) 넘게 · GPS 오차보다 멀리 → 그런 상태가 20초 넘게 이어지면 확정 (GPS 튐 한두 번은 무시)
     // 흘리는 중(조류·바람에 밀려 천천히 움직임)은 한자리로 본다 → 강한 물살에 250m 넘게 흘러도 놓치지 않고, 400m 안의 가까운 자리로 옮겨도 새 자리로 남긴다
     const RUN_V = 2.0, RUN_GAP = 20000, DRIFT_V = 1.5, DRIFT_MAX = 1500;
-    let autoOn = true, track = [], stay = null, stayFrom = 0, landCtx = null, lastFixT = 0, pendingSave = false, runQ = 0;
+    let gdArrFrom = 0, autoOn = true, track = [], stay = null, stayFrom = 0, landCtx = null, lastFixT = 0, pendingSave = false, runQ = 0;
     try { autoOn = localStorage.getItem(AUTO_KEY) !== 'off'; } catch (_) {}
     const pill = $('mv-auto');
     // 육지(OSM 해안선 자세한 단계) 안인가: 모르면 null
@@ -10964,6 +10966,7 @@ const TideHarm = (() => {
       // '달림'은 20초 늦게 풀리므로, 그사이 이미 천천히 움직이던 위치까지 거슬러 올라가 도착한 순간을 찾는다
       while (k > 0 && track[k - 1].run && track[k].t - track[k - 1].t >= 1000 && distKm(track[k - 1], track[k]) * 1000 / ((track[k].t - track[k - 1].t) / 1000) < DRIFT_V) k--;
       stayFrom = track[k].t;
+      if (k > 0 && track[k - 1].run && stayFrom !== gdArrFrom && t - stayFrom >= 30000) { gdArrFrom = stayFrom; try { if (gdOn && !document.hidden) guideCalc(true); } catch (_) {} }   // 달리다 멈춰 새 자리에 왔다 → 길잡이 바로 다시 (거리 상관없이)
       const dt = (t - stayFrom) / 1000, slow = dt <= 0 || distKm(track[k], fix) * 1000 / dt < DRIFT_V;   // 천천히 나아가며 끄는 중이 아니라 흘리는 중
       if (t - stayFrom >= STAY_MS && slow) recordStay(track.slice(k), stayFrom, t);
       autoPill();
@@ -12062,7 +12065,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '7a5ca5c4'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '3e916001'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
