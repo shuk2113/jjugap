@@ -535,7 +535,7 @@ html.mv-on .app *{animation-play-state:paused !important} html.mv-hide .app{visi
 .mv-rged input, .mv-rig input{-webkit-user-select:text; user-select:text; -webkit-touch-callout:default}
 .mv-rged h3{margin:0 0 2px; font-size:calc(17px * var(--k))}
 .mv-rged .sub{margin:0 0 14px; font-size:calc(12.5px * var(--k)); font-weight:500; color:var(--ink-2)}
-.mv-rged .ed{display:flex; gap:44px; align-items:center}
+.mv-rged .ed{display:flex; gap:10px; align-items:center} .mv-rged .lc{flex:none; width:128px; display:flex; flex-direction:column; gap:8px} .mv-rged .lc .ratio{white-space:nowrap}
 .mv-rged .big{position:relative; flex:none; width:80px; height:173px; touch-action:none}
 .mv-rged .big .pic, .mv-rged .big svg{display:block; width:80px; height:173px}
 .mv-rged .hd{position:absolute; left:-8px; right:-8px; height:0; border-top:1.5px dashed var(--ink); opacity:.85; pointer-events:none}
@@ -8076,8 +8076,7 @@ const TideHarm = (() => {
       const fnOk = !lure && !laser && !EGI_FN_ONLY.has(e.id);   // 레이저는 예전 판 그대로 (기능 단추 없음 · 사용자 요청 2026-11-20)
       rgShow(`<h3 id="rg-nm"></h3><p class="sub">${fnOk ? '이 에기에 있는 기능을 켜요 · 다음에도 기억해요' : two ? '파란 단추를 잡고 위아래로 끌어 색 비율을 맞춰요' : laser ? '레이저 색을 골라요' : lure ? '잘 먹혔으면 ★로 표시하고 메모를 남겨요' : '틴셀·삼봉을 켜거나 잘 먹힌 색으로 표시해요'}</p>`
         + (fnOk ? `<div class="fnr" role="group" aria-label="에기 기능"><button type="button" class="tog" data-rg="g" id="rg-g">야광</button><button type="button" class="tog" data-rg="k" id="rg-k">케이무라</button><button type="button" class="tog" data-rg="nd" id="rg-nd">누드</button></div>` + `<div class="tg2 fn2"${lure ? ' hidden' : ''}><button type="button" class="tog" data-rg="tin" id="rg-tin">✨ 틴셀</button><button type="button" class="tog" data-rg="sb" id="rg-sb">🐟 삼봉</button></div>` : '')   // 기능 다섯 개를 한 덩어리로 (사용자 2026-11-29: 틴셀·삼봉 줄이 삐뚤게 보임)
-        + `<div class="ed"><div class="big" id="rg-big"><span class="pic"></span>${two ? '<div class="hd" id="rg-hd"><b role="slider" aria-label="색 비율">↕</b></div>' : ''}</div><div class="ctl">`
-        + (two ? '<div class="ratio" id="rg-rt"></div>' : '')
+        + `<div class="ed"><div class="lc">${two ? '<div class="ratio" id="rg-rt"></div>' : ''}<div class="big" id="rg-big"><span class="pic"></span>${two ? '<div class="hd" id="rg-hd"><b role="slider" aria-label="색 비율">↕</b></div>' : ''}</div></div><div class="ctl">`   // 색 비율 글씨는 에기 위 빈 곳에 (사용자 2026-11-29)
         + (laser ? `<div class="lcs">${LASERS.map(l => `<button type="button" data-rg="lc" data-l="${l.id}" aria-label="${l.n} 레이저" style="background:${l.id === 'rainbow' ? 'conic-gradient(#ff5a5a,#ffb84d,#fff176,#69f0ae,#4fc3f7,#7c4dff,#ff5a5a)' : l.c}"></button>`).join('')}</div>` : '')
         + (fnOk ? '' : `<div class="tg2"${lure ? ' hidden' : ''}><button type="button" class="tog" data-rg="tin" id="rg-tin">✨ 틴셀</button><button type="button" class="tog" data-rg="sb" id="rg-sb">🐟 삼봉</button></div>`)
         + '<button type="button" class="tog sub2" data-rg="bait" id="rg-bait" hidden></button><button type="button" class="tog" data-rg="star" id="rg-star"></button>'
@@ -12076,7 +12075,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '042f0fd3'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '04921363'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
