@@ -10920,7 +10920,7 @@ const TideHarm = (() => {
     }
     // 이 위치까지 달려왔나: 20초 넘게 앞선 위치와 비교 (GPS 튐은 오차 범위로 거른다)
     function runTo(fix, t) {
-      let j = track.length - 1; while (j >= 0 && t - track[j].t < RUN_GAP) j--;
+      let j = track.length - 1; while (j >= 0 && t - track[j].t < 30000) j--;   // 30초 앞과 비교 (20초면 초속 2~3m로 옮길 때 60m를 못 넘어 '흘림'으로 잘못 봄 · 사용자 2026-11-29 점검)
       if (j < 0) return 0;
       const a = track[j], d = distKm(a, fix) * 1000, dt = (t - a.t) / 1000;
       return dt <= 240 && d >= Math.max(60, 1.5 * ((a.acc || 0) + (fix.acc || 0))) && d / dt >= RUN_V;
@@ -12023,7 +12023,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '95635859'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '774efb13'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
