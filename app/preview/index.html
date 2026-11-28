@@ -7385,7 +7385,8 @@ const TideHarm = (() => {
       const nowMs = Date.now(); if (!force && nowMs - lastPanel < 900) return; lastPanel = nowMs;
       if (mode === 'save' || mode === 'list' || mode === 'set' || mode === 'detail' || mode === 'pick' || mode === 'move' || mode === 'sum') { areaChip(null); planChip(null); return; }
       if (viewMode && !me) {
-        panel.innerHTML = recSummary() + `<p class="mv-tip">선상 모드를 켜지 않고 기록만 보는 중이에요. ‘내 위치로’를 누르면 지금 자리를 한 번만 찍어 보여 주고, 지도를 길게 누르면 그 자리의 물때·조류를 볼 수 있어요.</p>`;
+        let tipN = 0; try { tipN = +(localStorage.getItem('jjukgap-rec-tipn') || 0); if (!paintPanel.recTipSeen) { paintPanel.recTipSeen = 1; localStorage.setItem('jjukgap-rec-tipn', String(++tipN)); } } catch (_) {}
+        panel.innerHTML = recSummary() + (tipN <= 3 ? `<p class="mv-tip">선상 모드를 켜지 않고 기록만 보는 중이에요. ‘내 위치로’를 누르면 지금 자리를 한 번만 찍어 보여 주고, 지도를 길게 누르면 그 자리의 물때·조류를 볼 수 있어요.</p>` : '');   // 설명은 처음 세 번만 (사용자 2026-11-29)
         return;
       }
       if (!me) {
@@ -11049,7 +11050,7 @@ const TideHarm = (() => {
       const head = dayFilter != null ? `${mdK(dayFilter)} 내 기록` : '내 기록';
       const sub = !n ? '아직 저장한 포인트가 없어요' : dayFilter != null ? `${esc(L[0].pts[0].mul || '')}${L[0].pts[0].boat ? ' · ' + esc(L[0].pts[0].boat) : ''}` : `출조 ${L.length}번`;
       return `<div class="mv-where mv-rec"><b>${head} ${n}곳${tot ? ` · ${tot}마리` : ''}</b><span>${sub}</span></div>`
-        + `<div class="mv-btns">${dayFilter != null ? '<button data-act="rec-all">전체 기록 보기</button>' : ''}${n ? '<button data-act="list">목록 보기</button>' : ''}</div>`;
+        + `<div class="mv-btns">${dayFilter != null ? '<button data-act="rec-all">전체 기록 보기</button>' : ''}</div>`;   // '목록 보기'는 오른쪽 위 '포인트 N' 단추와 같아서 뺌 (사용자 2026-11-29)
     }
     // 포인트들이 판 위쪽 지도에 다 들어오게
     function fitPts(list) {
@@ -12050,7 +12051,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '262b2b1e'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '8c256af0'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
