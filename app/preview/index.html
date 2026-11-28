@@ -4314,7 +4314,7 @@ const TideHarm = (() => {
     const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id);   // 그날 · 지금 방식 기록만
     const kstDayOf = t => Math.floor((t + 9 * 3600000) / 86400000);
     let v = { lon: 126.4, lat: 36.45, s: 900 };          // 지도 가운데와 배율(1도당 화면 점 수)
-    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, form = null, raf = 0, lastPanel = 0;
+    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
     let landState = 'idle';
     let points = [], tripCache = null, goldOn = false;
     const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8443,7 +8443,7 @@ const TideHarm = (() => {
         sink: REC[spk] ? (rrOk ? rr.sink.slice() : []) : rg ? rg.sink.slice() : [], egi: REC[spk] ? (rrOk && rr.egi ? rr.egi.map(x => ({ ...x })) : []) : rg ? rg.egi.map(x => ({ ...x })) : [], sinkM: rg && rg.sinkM && !REC[SP] ? { ...rg.sinkM } : {},
         big: {}, rg: rrOk && rr.rg ? rr.rg.slice() : [], rigAuto: true, rigTk: tk0, mt: (m => (m && m.d === kstDay(Date.now()) && m.tk === tk0 ? m.v || '' : ''))(loadJ(MT_KEY, null)) };
       ensureMain(form);
-      mode = 'save'; paintForm(); requestAnimationFrame(rigScrollInit);
+      mode = 'save'; paintForm(); formSnap = JSON.stringify(form); requestAnimationFrame(rigScrollInit);
     }
     function showEdit(id) {
       const p = points.find(q => q.id === id); if (!p) return;
@@ -8453,7 +8453,7 @@ const TideHarm = (() => {
         where: whereTxt(p, TideHarm.STATIONS[p.port] ? p.port : nearest(p).k), cond: `${p.mul} · ${p.stand ? p.stand.replace(' · ', ' ') : (p.rising ? '들물' : '날물')} ${meters(p.h)}` };
       form.sink = (p.sink || []).slice(); form.egi = (p.egi || []).map(x => ({ ...x })); form.sinkM = { ...(p.sinkM || {}) };
       form.sp = p.sp || 'jg'; form.big = { ...(p.big || {}) }; form.rg = (p.rg || []).slice(); form.mt = p.mt || ''; ensureMain(form);
-      mode = 'save'; selId = id; paintForm(); requestAnimationFrame(rigScrollInit); draw();
+      mode = 'save'; selId = id; paintForm(); formSnap = JSON.stringify(form); requestAnimationFrame(rigScrollInit); draw();
     }
     // 저장할 때 함께 남기는 그때의 물때·물 높이·조류·바람·수온
     const condOf = i => ({ ...wxNowOf(i.k), port: i.k, mul: i.dd.name, lv: i.dd.lv, h: Math.round(i.h), rising: i.rising, stand: i.stand, pct: i.pct, wind: i.wind, wave: i.wave, wt: i.wt,
@@ -8526,7 +8526,7 @@ const TideHarm = (() => {
       }
       // 봉돌 바꾼 자리: 포인트에 붙은 봉돌이 달라지는 곳만 '누른 자리'로 (나머지는 앞 자리에서 이어짐)
       form.skE = {}; { let prev = null; for (const p of tr.pts) if (p.sk != null && p.sk !== prev) { form.skE[p.id] = p.sk; prev = p.sk; } else if (p.sk != null) prev = p.sk; }
-      sumTr = tr; mode = 'sum'; selId = null; closeMenu(); sheetAtLeast('open'); paintSum(); panel.scrollTop = 0; draw();
+      sumTr = tr; mode = 'sum'; selId = null; closeMenu(); sheetAtLeast('open'); paintSum(); formSnap = JSON.stringify(form); panel.scrollTop = 0; draw();
     }
     // 자리마다 봉돌: [{n, how}] how = set(누름) · inh(앞에서 이어짐) · auto(봉돌 하나뿐) · none
     function skRows(f, tr) {
@@ -11620,10 +11620,24 @@ const TideHarm = (() => {
     // 앱을 열면 조금 뒤 지도용 자료도 받아 둔다 (바다 위에서 인터넷이 끊겨도 저장해 둔 것으로 보이게)
     if (!inFrame) setTimeout(loadSpots, 3500);
     if (!inFrame) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => loadLand(), { timeout: 4000 }), 5000);
-    addEventListener('popstate', () => { if (skipPop) { skipPop = false; return; } if (plS && plEl && !plEl.hidden) { if (!(history.state && history.state.plv)) planClose(true); return; } if (arS) { if (!(history.state && history.state.arv)) areaClose(true); return; } if (bookS) { if (bookS.sel && !(history.state && history.state.bookd)) { bookS.sel = null; bookRender(); } else if (!(history.state && history.state.bookv)) bookClose(true); return; } if (portS) { portClose(true); return; } if (cardS) { cardClose(true); return; } if (isOpen) close(true); });
+    // 폰 '뒤로': 지도 위에 열린 것부터 하나씩 닫는다 (창 → 판 → 지도) · 적던 내용이 있으면 한 번 더 눌러야 닫힘 (사용자 2026-11-29)
+    let backArm = 0;
+    function mapLayerBack() {
+      if (!isOpen || mode === 'pick') return false;
+      if (menu) { closeMenu(); return true; }
+      const dirty = (mode === 'save' || mode === 'sum') && form && formSnap && JSON.stringify(form) !== formSnap;
+      if (dirty && Date.now() - backArm > 3000) { backArm = Date.now(); toast('적은 내용이 있어요 · 한 번 더 누르면 저장하지 않고 닫아요'); return true; }
+      backArm = 0;
+      if (mode === 'sum') { sumBack = 'map'; sumExit(false); return true; }
+      if (mode === 'save') { form = null; mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); return true; }
+      if (mode !== 'info') { form = null; mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); return true; }
+      if (sheetMode !== 'hide') { setMode('hide'); return true; }
+      return false;
+    }
+    addEventListener('popstate', () => { if (skipPop) { skipPop = false; return; } if (isOpen && !plS && !arS && !bookS && !portS && !cardS && mapLayerBack()) { try { history.pushState({ mapv: 1 }, ''); } catch (_) {} return; } if (plS && plEl && !plEl.hidden) { if (!(history.state && history.state.plv)) planClose(true); return; } if (arS) { if (!(history.state && history.state.arv)) areaClose(true); return; } if (bookS) { if (bookS.sel && !(history.state && history.state.bookd)) { bookS.sel = null; bookRender(); } else if (!(history.state && history.state.bookv)) bookClose(true); return; } if (portS) { portClose(true); return; } if (cardS) { cardClose(true); return; } if (isOpen) close(true); });
     document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (arS) areaClose(); else if (portS) portClose(); else if (cardS) cardClose(); else if (isOpen) close(); });
     // 안드로이드 앱의 뒤로 단추: 저절로 열린 판(출조 정리·카드 등)은 웹 화면의 '뒤로 가기'가 건너뛰어 앱이 꺼지므로, 앱이 먼저 물어본다
-    window.jjugapBack = () => { if (window.jjugapRigEd && window.jjugapRigEd()) return true; const s = history.state; if (s && (s.plv || s.arv || s.bookv || s.mapv || s.cardv || s.portv || s.stSheet || s.pcal || s.palv || s.spv)) { history.back(); return true; } return false; };
+    window.jjugapBack = () => { if (window.jjugapRigEd && window.jjugapRigEd()) return true; const s = history.state; if (s && s.mapv && !plS && !arS && !bookS && !portS && !cardS && mapLayerBack()) return true; if (s && (s.plv || s.arv || s.bookv || s.mapv || s.cardv || s.portv || s.stSheet || s.pcal || s.palv || s.spv)) { history.back(); return true; } return false; };
     { const pb = $('pk-btn'); if (pb) pb.onclick = async () => portOpen(await portIdxFor(tideSt)); }
     // 바다 위(인터넷 약함)에서도 열리게: 지금 출항지의 항구 자료를 미리 받아 둔다 (sw.js 가 저장)
     let portWarmK = '';
@@ -12051,7 +12065,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '8d24d6e1'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '558d3d18'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
