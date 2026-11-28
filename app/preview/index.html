@@ -11720,8 +11720,9 @@ const TideHarm = (() => {
         const cHit = clL && clL.find(c => c.r && Math.hypot(c.x - g.x0, c.y - g.y0) < c.r + 8);
         if (cHit) { clZoom(cHit); g = null; return; }
         for (const p of points) { if (!recVis(p) || (clIds && clIds.has(p.id))) continue; const [x, y] = toS(p.lon, p.lat), d = Math.hypot(x - g.x0, y - g.y0); if (d < Math.max(18, ptR(caughtOf(p)) + 6) && d < hd) { hd = d; hit = p; } }
-        const lHit = !hit && mode !== 'sum' && lblHits.filter(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1).sort((a, b) => Math.abs((a.y0 + a.y1) / 2 - g.y0) - Math.abs((b.y0 + b.y1) / 2 - g.y0))[0], tr0 = lHit && tripByKey(lHit.key);   // 이름표를 누르면 그 출조 정리 (포인트를 누른 게 아닐 때)
+        const lHit = !hit && lblHits.filter(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1).sort((a, b) => Math.abs((a.y0 + a.y1) / 2 - g.y0) - Math.abs((b.y0 + b.y1) / 2 - g.y0))[0], tr0 = lHit && tripByKey(lHit.key);   // 이름표를 누르면 그 출조 정리 (포인트를 누른 게 아닐 때)
         if (hit) showDetail(hit.id);
+        else if (tr0 && mode === 'sum' && sumTr && sumTr.key === tr0.key) { sheetAtLeast('open'); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }   // 손잡이로 내려 둔 같은 출조 정리 → 다시 펼치기 (사용자 2026-11-29)
         else if (tr0) { sumBack = 'map'; if (mainToastEl) { clearTimeout(mainToastT); mainToastEl.hidden = true; } showSum(tr0); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }
         else if (now - lastTap < 320) { zoomAt(2, g.x0, g.y0); lastTap = 0; }
         else { lastTap = now; lastTapX = g.x0; lastTapY = g.y0; }
@@ -12043,7 +12044,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = 'cf97b8e8'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '6ceecded'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
