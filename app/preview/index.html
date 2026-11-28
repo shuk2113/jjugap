@@ -10735,6 +10735,7 @@ const TideHarm = (() => {
       sheetAtLeast('open');
       const p = points.find(q => q.id === id); if (!p) { mode = 'info'; selId = null; paintPanel(true); return; }
       mode = 'detail'; selId = id; const S = TideHarm.STATIONS[p.port]; areaChip(null);
+      requestAnimationFrame(() => { try { const y = toS(p.lon, p.lat)[1], hb = sheetHeights()[sheetMode] + grab.offsetHeight, top = 80; if (y > H - hb - 40 && H - hb > top + 60) { follow = false; v.lat = p.lat - (H / 2 - Math.max(top, (H - hb) * 0.55)) / v.s; draw(); } } catch (_) {} });   // 판에 가리면 포인트가 판 위에 보이게 지도를 올림
       panel.innerHTML = `
         <div class="mv-h"><b>${when(p.t)} 포인트</b><span>${p.auto ? '자동 기록 · ' : ''}${p.virtual ? '가상 위치' : `GPS ±${p.acc}m`}${p.edited ? ' · 고침' : ''}</span></div>
         <div class="mv-grid">
@@ -10978,6 +10979,8 @@ const TideHarm = (() => {
     }
     if (window.__JJ_TEST) window.__jjFeed = f => autoFeed(f);
     if (window.__JJ_TEST) window.__jjLbl = () => lblHits;
+    if (window.__JJ_TEST) window.__jjToS = (lo, la) => toS(lo, la);
+    if (window.__JJ_TEST) window.__jjSt = () => ({ mode, selId, sheetMode, lbl: lblHits.length });
     if (window.__JJ_TEST) window.__jjRec = () => recKit && recKit.open(null);   // 시험용 (평소엔 없음)
     function recordStay(seg, from, t) {
       // 자리는 '도착한 곳': 머물기 시작한 뒤 처음 30초 위치를 GPS 정확도로 가중 평균 (5분 동안 흘러간 가운데가 아니라)
@@ -11393,7 +11396,8 @@ const TideHarm = (() => {
       applySheet(anim);
     }
     // 새 포인트 저장을 끝내거나 취소하면: 판을 접어 다시 지도를 보는 상태로 (다음에 열 때 기본 상태는 그대로)
-    function sheetDown() { const m = onBoard ? 'hide' : 'peek'; if (sheetMode !== m) { sheetMode = m; if (!fitRaf) fitRaf = requestAnimationFrame(refit); } }
+    function sheetDown() { const m = 'hide';   // 기록 보기에서도 손잡이만 (사용자 2026-11-29)
+      if (sheetMode !== m) { sheetMode = m; if (!fitRaf) fitRaf = requestAnimationFrame(refit); } }
     // 저장·목록 화면을 열 때: 접혀 있으면 펼친다 (높이는 새 내용을 그린 뒤 refit 이 맞춘다)
     function sheetAtLeast(m) { const hs = sheetHeights(); if (hs[sheetMode] < hs[m] - 1) { sheetMode = m; if (!fitRaf) fitRaf = requestAnimationFrame(refit); } }
     function dragStart(e, tap) {
@@ -11722,7 +11726,8 @@ const TideHarm = (() => {
         if (cHit) { clZoom(cHit); g = null; return; }
         for (const p of points) { if (!recVis(p) || (clIds && clIds.has(p.id))) continue; const [x, y] = toS(p.lon, p.lat), d = Math.hypot(x - g.x0, y - g.y0); if (d < Math.max(18, ptR(caughtOf(p)) + 6) && d < hd) { hd = d; hit = p; } }
         const lHit = !hit && lblHits.filter(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1).sort((a, b) => Math.abs((a.y0 + a.y1) / 2 - g.y0) - Math.abs((b.y0 + b.y1) / 2 - g.y0))[0], tr0 = lHit && tripByKey(lHit.key);   // 이름표를 누르면 그 출조 정리 (포인트를 누른 게 아닐 때)
-        if (hit) showDetail(hit.id);
+        if (hit && mode === 'detail' && selId === hit.id) { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); }   // 열린 포인트를 다시 누르면 닫기 (사용자 2026-11-29)
+        else if (hit) showDetail(hit.id);
         else if (tr0 && mode === 'sum' && sumTr && sumTr.key === tr0.key) { sheetAtLeast('open'); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }   // 손잡이로 내려 둔 같은 출조 정리 → 다시 펼치기 (사용자 2026-11-29)
         else if (tr0) { sumBack = 'map'; if (mainToastEl) { clearTimeout(mainToastT); mainToastEl.hidden = true; } showSum(tr0); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }
         else if (now - lastTap < 320) { zoomAt(2, g.x0, g.y0); lastTap = 0; }
@@ -12045,7 +12050,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = 'e3a558a8'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '262b2b1e'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
