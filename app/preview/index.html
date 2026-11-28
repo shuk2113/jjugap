@@ -325,6 +325,7 @@ html.mv-on .app *{animation-play-state:paused !important} html.mv-hide .app{visi
 .mv-fab.lift > span{transform:scale(1.12)} .mv-fab.lift b{box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .mv-fab.off{opacity:0; pointer-events:none}
 .mv-fab:focus-visible{outline:none} .mv-fab:focus-visible b{outline:3px solid #fff; outline-offset:-6px}
+.mv-bconf{position:absolute; left:14px; right:14px; bottom:calc(100% + 8px); padding:9px 12px; border-radius:14px; background:rgba(8,20,24,.9); color:#fff; font-size:calc(13px * var(--k)); font-weight:600; text-align:center; pointer-events:none; opacity:0; transform:translateY(6px); transition:opacity .18s, transform .18s} .mv-bconf.in{opacity:1; transform:none} :root[data-app="dark"] .mv-bconf{background:#F2ECDD; color:#1C1300}
 .mv-toast{position:absolute; left:10px; top:48px; z-index:3; max-width:calc(100% - 74px); padding:8px 14px; border-radius:16px; line-height:1.4; background:rgba(8,20,24,.82); color:#fff; font-size:calc(12.5px * var(--k)); font-weight:600; text-align:left; pointer-events:none}
 .mv-sheet{position:absolute; left:0; right:0; bottom:0; z-index:2; will-change:transform; display:flex; flex-direction:column; background:var(--card); border-radius:18px 18px 0 0; box-shadow:0 -4px 16px rgba(0,0,0,.12)}
 .mv-grab{flex:none; height:22px; display:flex; align-items:center; justify-content:center; touch-action:none; cursor:grab; -webkit-tap-highlight-color:transparent}
@@ -11622,11 +11623,18 @@ const TideHarm = (() => {
     if (!inFrame) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => loadLand(), { timeout: 4000 }), 5000);
     // 폰 '뒤로': 지도 위에 열린 것부터 하나씩 닫는다 (창 → 판 → 지도) · 적던 내용이 있으면 한 번 더 눌러야 닫힘 (사용자 2026-11-29)
     let backArm = 0;
+    function backConf() {   // 확인 알림은 '저장 · 나중에' 단추 줄 바로 위에 (눈·손이 있는 곳 · 사용자 2026-11-29)
+      const st = panel.querySelector('.mv-stick');
+      if (!st) { toast('한 번 더 누르면 저장하지 않고 닫아요', 3000); return; }
+      let el = st.querySelector('.mv-bconf'); if (!el) { el = document.createElement('div'); el.className = 'mv-bconf'; el.setAttribute('role', 'status'); st.appendChild(el); }
+      el.textContent = '한 번 더 누르면 저장하지 않고 닫아요'; el.classList.remove('out'); void el.offsetWidth; el.classList.add('in');
+      clearTimeout(backConf.t); backConf.t = setTimeout(() => { el.classList.remove('in'); }, 3000);
+    }
     function mapLayerBack() {
       if (!isOpen || mode === 'pick') return false;
       if (menu) { closeMenu(); return true; }
       const dirty = (mode === 'save' || mode === 'sum') && form && formSnap && JSON.stringify(form) !== formSnap;
-      if (dirty && Date.now() - backArm > 3000) { backArm = Date.now(); toast('적은 내용이 있어요 · 한 번 더 누르면 저장하지 않고 닫아요'); return true; }
+      if (dirty && Date.now() - backArm > 3000) { backArm = Date.now(); backConf(); return true; }
       backArm = 0;
       if (mode === 'sum') { sumBack = 'map'; sumExit(false); return true; }
       if (mode === 'save') { form = null; mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); return true; }
@@ -12065,7 +12073,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = '558d3d18'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '7a5ca5c4'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
