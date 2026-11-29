@@ -10750,6 +10750,8 @@ const TideHarm = (() => {
           <div class="mv-c"><small>위치</small><b>${esc(whereTxt(p, TideHarm.STATIONS[p.port] ? p.port : nearest(p).k))}</b></div>
           <div class="mv-c"><small>물때 · 물</small><b>${p.mul} · ${p.stand ? p.stand.replace(' · ', ' ') : (p.rising ? '들물' : '날물')} ${meters(p.h)}</b></div>
           <div class="mv-c"><small>조류 · 수온</small><b>${pctTxt(p)}${p.wt == null ? '' : ` · ${p.wt.toFixed(1)}℃`}</b></div>
+          ${(() => { try { const D = depthAt(p, p.stayFrom || p.t); if (D.st === 'load' && (showDetail.dpTry = (showDetail.dpId === p.id ? showDetail.dpTry : 0) + 1) <= 20) { showDetail.dpId = p.id; setTimeout(() => { if (mode === 'detail' && selId === p.id) showDetail(p.id); }, 400); } if (D.st !== 'ok') return ''; const E = p.eLat != null ? depthAt({ lat: p.eLat, lon: p.eLon }, p.stayTo || p.t) : null, a = Math.max(0, D.dn), b = E && E.st === 'ok' ? Math.max(0, E.dn) : null;
+            return `<div class="mv-c wide"><small>그때 수심 · 수심 지도 + 그 시각 물높이</small><b>약 ${dTxt(a)}m${b != null && Math.abs(b - a) >= 1 ? ` <span style="font-weight:600; font-size:.88em">· 흘리는 동안 ${dTxt(a)} → ${dTxt(b)}m</span>` : ''}</b></div>`; } catch (e) { if (window.__JJ_TEST) console.log('DEPERR', e && e.message); return ''; } })()}
           ${p.sink || p.egi ? `<div class="mv-c wide"><small>채비</small><b>${esc(rigTxt(p))}</b></div>` : ''}
           ${p.good ? '<div class="mv-c wide"><small>출조 정리</small><b>👍 잘 나온 곳</b></div>' : ''}
         </div>
@@ -10984,6 +10986,7 @@ const TideHarm = (() => {
     if (window.__JJ_TEST) window.__jjFeed = f => autoFeed(f);
     if (window.__JJ_TEST) window.__jjLbl = () => lblHits;
     if (window.__JJ_TEST) window.__jjToS = (lo, la) => toS(lo, la);
+    if (window.__JJ_TEST) window.__jjDep = (la, lo, tt) => depthAt({ lat: la, lon: lo }, tt);
     if (window.__JJ_TEST) window.__jjSt = () => ({ mode, selId, sheetMode, lbl: lblHits.length });
     if (window.__JJ_TEST) window.__jjRec = () => recKit && recKit.open(null);   // 시험용 (평소엔 없음)
     function recordStay(seg, from, t) {
@@ -12075,7 +12078,7 @@ const TideHarm = (() => {
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const sw = navigator.serviceWorker, VER = 'cbac67b0'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
+  const sw = navigator.serviceWorker, VER = '15fc4690'; let ctl = sw.controller, reloading = false, pending = false, touched = false;
   // 화면에 손을 대기 시작했는지 (쓰는 중에는 새로 열지 않으려고)
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { capture: true, passive: true }));
   const reload = () => {
