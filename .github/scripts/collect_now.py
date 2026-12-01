@@ -130,6 +130,14 @@ def main():
         prev = json.load(open(p))
     except Exception:
         prev = {}
+    if '--if-stale' in sys.argv:   # 바깥 알람과 GitHub 예약 실행이 겹치면 먼저 돈 쪽만 받는다
+        try:
+            pg = datetime.fromisoformat(prev['generated'])
+            if (pg - timedelta(minutes=42)).strftime('%Y%m%d%H') == cur:
+                note(f'이번 시간 자료는 이미 받았어요 ({prev["generated"][11:16]}) → 건너뜀')
+                sys.exit(0)
+        except (KeyError, ValueError):
+            pass
     keep = (now - timedelta(days=KEEP_DAYS)).strftime('%Y%m%d%H')
     rh = sorted(h for h in set(prev.get('rh') or []) if h >= keep)
     rr = {gk: {h: v for h, v in hs.items() if h >= keep} for gk, hs in (prev.get('rr') or {}).items()}

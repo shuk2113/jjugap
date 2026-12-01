@@ -31,7 +31,7 @@ jobs:
       - name: 지금 날씨 받기
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python3 .github/scripts/collect_now.py site
+        run: python3 .github/scripts/collect_now.py site --if-stale   # 이번 시간 자료를 이미 받았으면 건너뜀
 
       - name: 앱 칸에 올리기
         working-directory: site

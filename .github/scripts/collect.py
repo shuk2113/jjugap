@@ -673,6 +673,14 @@ def obs_only():
     if not prev.get('stations') or fc_age > timedelta(hours=3, minutes=30):
         note(f'예보가 {fc_age} 묵어서 이번에는 예보까지 모두 받아요')
         return main()
+    if '--if-stale' in sys.argv:   # 바깥 알람과 GitHub 예약 실행이 겹치면 먼저 돈 쪽만 받는다
+        try:
+            age = now - datetime.fromisoformat(prev['generated'])
+            if age < timedelta(minutes=40):
+                note(f'수온은 {int(age.total_seconds() // 60)}분 전에 이미 받았어요 → 건너뜀')
+                return
+        except (KeyError, ValueError):
+            pass
     codes, obs_timeouts = collect_codes(prev, now)
     out = dict(prev)
     out['generated'] = now.isoformat(timespec='minutes')
@@ -737,4 +745,13 @@ if __name__ == '__main__':
     elif '--obs-only' in sys.argv:
         obs_only()
     else:
+        if '--if-stale' in sys.argv:   # 같은 예보 시각에 이미 다 받았으면 건너뛴다
+            try:
+                _p = json.load(open(OUT))
+                _age = datetime.now(KST) - datetime.fromisoformat(_p.get('fcAt') or _p['generated'])
+                if _age < timedelta(minutes=50):
+                    note(f'예보·수온은 {int(_age.total_seconds() // 60)}분 전에 이미 받았어요 → 건너뜀')
+                    sys.exit(0)
+            except (OSError, KeyError, ValueError):
+                pass
         main()

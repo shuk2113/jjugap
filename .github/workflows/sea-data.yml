@@ -64,11 +64,13 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: |
           H=$(date -u +%H)
+          F=""   # 예약 실행·바깥 알람으로 켜졌으면: 이미 받은 자료면 건너뛰기
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "hourly" ]; then F="--if-stale"; fi
           if [ "${{ github.event.schedule }}" = "20 0,1,3,4,6,7,9,10,12,13,15,16,18,19,21,22 * * *" ] \
              || { [ "${{ inputs.mode }}" = "hourly" ] && [ $((10#$H % 3)) -ne 2 ]; }; then
-            python3 .github/scripts/collect.py site/data/weather.json --obs-only
+            python3 .github/scripts/collect.py site/data/weather.json --obs-only $F
           else
-            python3 .github/scripts/collect.py site/data/weather.json
+            python3 .github/scripts/collect.py site/data/weather.json $F
           fi
 
       - name: 앱 칸에 올리기
