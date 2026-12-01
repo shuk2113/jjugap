@@ -4302,7 +4302,7 @@ const TideHarm = (() => {
     let isOpen = false, skipPop = false, W = 0, H = 0, dpr = 1;
     let onBoard = false, board = null, natStartT = 0, seaFrom = 0;   // 선상 모드 (지도 화면이 닫혀 있어도 켜져 있을 수 있다)
     let viewMode = false, dayFilter = null;   // '내 기록' 보기(선상 모드를 켜지 않고 지도만) · 그날 기록만 보기
-    const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id);   // 그날 · 지금 방식 기록만
+    const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id) && !(flt === 'today' && dayFilter == null && !isTodayTr(tripGroups().by.get(p.id).tr));   // '오늘만'이면 지난 기록은 누를 수도 없게   // 그날 · 지금 방식 기록만
     const kstDayOf = t => Math.floor((t + 9 * 3600000) / 86400000);
     let v = { lon: 126.4, lat: 36.45, s: 900 };          // 지도 가운데와 배율(1도당 화면 점 수)
     let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
@@ -5033,13 +5033,13 @@ const TideHarm = (() => {
     const mapSet = (() => { const d = { cl: true, qz: true, zb: false, dp: 'off', dpMe: true }; try { return { ...d, ...(JSON.parse(localStorage.getItem(MAP_SET) || '{}') || {}) }; } catch (_) { return d; } })();
     const mapSetSave = () => { try { localStorage.setItem(MAP_SET, JSON.stringify(mapSet)); } catch (_) {} $('mv-map').classList.toggle('zbtn', !!mapSet.zb); };
     $('mv-map').classList.toggle('zbtn', !!mapSet.zb);
-    let flt = 'all'; try { const q = localStorage.getItem('jjukgap-map-flt'); if (['r3', 'mul', 'season', 'all'].includes(q)) flt = q; } catch (_) {}
+    let flt = 'all'; try { const q = localStorage.getItem('jjukgap-map-flt'); if (['today', 'r3', 'mul', 'season', 'all'].includes(q)) flt = q; } catch (_) {}
     let clL = null, clIds = null, fltN = -1, fltDF, todayMul = '', todayMulD = -1, fbEl = null, fmEl = null;
     const CL_S = 11000;   // 이보다 멀리 보면 묶음 (1km가 100px 남짓보다 작게 보일 때)
-    const FLTS = [['r3', '최근 3번'], ['mul', '같은 물때'], ['season', '이맘때'], ['all', '전체']];
-    const FSHORT = { r3: '최근3', mul: '물때', season: '이맘때', all: '전체' };
+    const FLTS = [['today', '오늘만'], ['r3', '최근 3번'], ['mul', '같은 물때'], ['season', '이맘때'], ['all', '전체']];   // 오늘만: 지난 기록은 흐린 점도 없이 숨김 (사용자 2026-12-02: 출조 중 예전 포인트가 거슬림)
+    const FSHORT = { today: '오늘', r3: '최근3', mul: '물때', season: '이맘때', all: '전체' };
     const LAYER_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l8.4 4.4L12 12.4 3.6 8z"/><path d="M3.6 12.2l8.4 4.4 8.4-4.4"/><path d="M3.6 16.2l8.4 4.4 8.4-4.4" opacity=".55"/></g></svg>';
-    const fltName = k => k === 'mul' ? `같은 물때${todayMul ? ' ' + todayMul : ''}` : (FLTS.find(o => o[0] === k) || FLTS[3])[1];
+    const fltName = k => k === 'mul' ? `같은 물때${todayMul ? ' ' + todayMul : ''}` : (FLTS.find(o => o[0] === k) || FLTS[4])[1];
     const mulCache = new Map();
     const trMul = tr => { let m = mulCache.get(tr.key); if (m == null) { const p = tr.pts[0]; m = p.mul || ''; if (!m) { try { m = infoAt(p, p.t).dd.name || ''; } catch (_) { m = ''; } } mulCache.set(tr.key, m); } return m; };
     const doyOf = t => { const d = new Date(t + 9 * 3600000); return Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000); };
@@ -5054,6 +5054,7 @@ const TideHarm = (() => {
     function fltOk(tr, i) {
       if (dayFilter != null || flt === 'all') return true;
       if (isTodayTr(tr)) return true;   // 오늘 출조는 늘 또렷하게
+      if (flt === 'today') return false;
       if (flt === 'r3') return i < 3;
       if (flt === 'mul') return !!todayMul && trMul(tr) === todayMul;
       if (flt === 'season') return seasonNear(tr.pts[0].t);
@@ -5067,7 +5068,7 @@ const TideHarm = (() => {
         $('mv-map').querySelector('.mv-tools').appendChild(fbEl); fbEl.addEventListener('click', () => fltMenu(fbEl));
         try { if (!localStorage.getItem('jjukgap-qz-tip') && mapSet.qz && !mapSet.zb) { localStorage.setItem('jjukgap-qz-tip', '1'); setTimeout(() => toast('확대·축소: 두 손가락으로, 또는 한 손으로 두 번 톡 한 뒤 위아래로 끌어요'), 900); } } catch (_) {}
       }
-      const fbWas = fbEl.hidden; fbEl.hidden = !((TG.list.length >= 2 || TG.oth > 0) && dayFilter == null);
+      const fbWas = fbEl.hidden; fbEl.hidden = !((TG.list.length >= 2 || (TG.list.length === 1 && !isTodayTr(TG.list[0])) || TG.oth > 0 || flt === 'today') && dayFilter == null);
       if (fbWas !== fbEl.hidden) requestAnimationFrame(() => placeFab(false));   // 단추 줄 길이가 바뀌면 저장 단추 자리도 다시
       fbEl.innerHTML = `${LAYER_IC}<span>${FSHORT[flt]}</span>`; fbEl.setAttribute('aria-label', `지도에 또렷하게 보일 기록 고르기 · 지금 ${fltName(flt)}`);
     }
@@ -5076,7 +5077,8 @@ const TideHarm = (() => {
       flt = k; try { localStorage.setItem('jjukgap-map-flt', k); } catch (_) {}
       fltBack(); const TG = tripGroups(); fltPaint(TG);
       const L = fltList(TG), n = L.length;
-      toast(k === 'r3' ? `최근 출조 ${Math.min(3, TG.list.length)}번만 또렷하게 · 흐린 점은 톡 하면 보여요`
+      toast(k === 'today' ? (n ? '오늘 출조만 보여요 · 지난 기록은 숨겼어요' : '지난 기록을 숨겼어요 · 오늘 저장하는 포인트만 보여요')
+        : k === 'r3' ? `최근 출조 ${Math.min(3, TG.list.length)}번만 또렷하게 · 흐린 점은 톡 하면 보여요`
         : k === 'mul' ? (!todayMul ? '오늘 물때를 알 수 없어요' : n ? `오늘과 같은 ${todayMul}에 나간 출조 ${n}번` : `${todayMul}에 나간 출조는 아직 없어요`)
         : k === 'season' ? (n ? `해마다 이맘때(앞뒤 2주) 출조 ${n}번` : '이맘때 출조는 아직 없어요')
         : `전체 출조 ${TG.list.length}번${mapSet.cl ? ' · 멀리 보면 묶여요' : ''}`);
@@ -5089,10 +5091,10 @@ const TideHarm = (() => {
       fltMenuOff(); const TG = tripGroups(); mulToday(TG);
       const bd = document.createElement('div'); bd.className = 'mv-fmbd';
       const d = document.createElement('div'); d.className = 'mv-fm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', '지도에 또렷하게 보일 기록');
-      const DESC = { r3: '최근 출조 3번만', mul: todayMul ? `오늘(${todayMul})과 같은 물때인 날` : '오늘과 같은 물때인 날', season: '해마다 이맘때 (앞뒤 2주)', all: `출조 ${TG.list.length}번 모두` };
+      const DESC = { today: '오늘 출조만 · 지난 기록은 지도에서 숨겨요', r3: '최근 출조 3번만', mul: todayMul ? `오늘(${todayMul})과 같은 물때인 날` : '오늘과 같은 물때인 날', season: '해마다 이맘때 (앞뒤 2주)', all: `출조 ${TG.list.length}번 모두` };
       const paint = () => {
         d.innerHTML = '<h4>지도에 또렷하게 보일 기록</h4>' + FLTS.map(([k, n]) => `<button type="button" class="fo${k === flt ? ' on' : ''}" role="radio" aria-checked="${k === flt}" data-f="${k}"><b>${n}${k === 'mul' && todayMul ? ` <em>${esc(todayMul)}</em>` : ''}</b><small>${esc(DESC[k])}</small><i aria-hidden="true">${k === flt ? '✓' : ''}</i></button>`).join('')
-          + (flt === 'all' ? '' : '<p>고르지 않은 기록은 흐린 점으로 남아요</p>')
+          + (flt === 'all' ? '' : flt === 'today' ? '<p>지난 기록은 숨겨져요 · 다시 보려면 다른 걸 고르세요</p>' : '<p>고르지 않은 기록은 흐린 점으로 남아요</p>')
           + (TG.oth ? `<button type="button" class="mv-sw${spAll ? ' on' : ''}" data-sw="sp" role="switch" aria-checked="${spAll}"><span><b>다른 방식 기록도 보기</b><small>${SPECIES[spNow()].full} 말고 ${TG.oth}곳 · 지도를 닫으면 꺼져요</small></span><i></i></button>` : '')
           + `<button type="button" class="mv-sw${mapSet.cl ? ' on' : ''}" data-sw="cl" role="switch" aria-checked="${!!mapSet.cl}"><span><b>멀리 보면 묶기</b><small>멀리 볼 때 가까운 기록을 동그라미로</small></span><i></i></button>`
           + `<button type="button" class="lnk" data-sty="1">지도 모양 <span><em>${esc(styName(mapSty))}</em> ›</span></button>`
@@ -5508,7 +5510,7 @@ const TideHarm = (() => {
       const shownS = new Set(); TG.list.forEach((tr, i) => { if (tr === selTr || fltOk(tr, i)) shownS.add(tr); });
       if (shownS.size < TG.list.length) {
         ctx.save(); ctx.fillStyle = C.ink;
-        for (const tr of TG.list) { if (shownS.has(tr)) continue; for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue; ctx.globalAlpha = 0.42; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 2 * Math.PI); ctx.fill(); } }
+        for (const tr of TG.list) { if (shownS.has(tr) || flt === 'today') continue; for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue; ctx.globalAlpha = 0.42; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 2 * Math.PI); ctx.fill(); } }
         ctx.restore();
       }
       clL = null; clIds = null; let clSet = null;
