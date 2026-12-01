@@ -181,7 +181,10 @@ def fetch_obs(code, now, prev_hist):
         try:
             raw = get_json(OBS_URL, {'type': 'json', 'obsCode': code, 'reqDate': now.strftime('%Y%m%d'), 'min': 60, 'pageNo': 1, 'numOfRows': 30}, tries=1, timeout=20)
         except RuntimeError as e:
-            note(f'수온 {code}: 응답 없음 ({str(e)[-80:]})', 'warning')
+            if k == 0:   # 응답이 없으면 잠시 쉬고 한 번 더 (서버가 잠깐씩 멈출 때가 있다)
+                time.sleep(6)
+                continue
+            note(f'수온 {code}: 두 번 다 응답 없음 ({str(e)[-80:]})', 'warning')
             return None, 'timeout'
         c, msg, items = unwrap(raw)
         if items:
@@ -341,17 +344,45 @@ def rain_days(fc, prev, now):
     return {d: out[d] for d in sorted(out) if d >= keep}
 
 
-def main():
-    if not KEY:
-        sys.exit('DATA_GO_KR_KEY 비밀값이 없어요')
-    now = datetime.now(KST)
-    try:
-        prev = json.load(open(OUT))
-    except Exception:
-        prev = {}
-    base = kma_base(now)
-    log(f'기준 시각 {now:%Y-%m-%d %H:%M} KST, 기상청 발표 {base[0]} {base[1]}')
-    out = {'generated': now.isoformat(timespec='minutes'), 'stations': {}}
+def pick_obs(obs_list, codes, now, key):
+    """출항지(지점) 하나에 보여줄 수온을 고른다. 돌려주는 것: (수온 기록 또는 None, 기록용 한 줄)"""
+    # 수온: 가까운 관측소부터, 12시간 안의 값이 있는 첫 곳.
+    # 다만 평소 쓰던 관측소(목록에서 수온 기록이 있는 첫 곳)가 3시간 넘게 멈춰 있고 다음 관측소에 3시간 안의 값이 있으면 그 값을 쓰고,
+    # 앱이 이유를 보여줄 수 있게 멈춘 관측소의 이름·마지막 시각·값을 'stale'로 함께 남긴다
+    def age_of(o):
+        return now - datetime.strptime(o['t'], '%Y-%m-%d %H:%M').replace(tzinfo=KST)
+    cands = []   # (목록 순서, 관측소, 기록, 나이)
+    usual = None
+    for k, code in enumerate(obs_list):
+        o = codes.get(code) or {}
+        if o.get('wtem') is None or not o.get('t') or o.get('bad'):
+            continue
+        if usual is None:
+            usual = (k, code, o)
+        a = age_of(o)
+        if a <= timedelta(hours=OBS_FRESH_H):
+            cands.append((k, code, o, a))
+    pick = cands[0] if cands else None
+    if pick and pick[3] > timedelta(hours=OBS_STALE_H):
+        fresher = next((c for c in cands[1:] if c[3] <= timedelta(hours=OBS_STALE_H)), None)
+        if fresher:
+            pick = fresher
+    if pick:
+        k, code, o, a = pick
+        ob = {'code': code, 'name': o.get('name'), 'near': k > 0, 't': o['t'], 'wtem': o['wtem'], 'wtem24': o.get('wtem24')}
+        if usual and usual[1] != code and age_of(usual[2]) > timedelta(hours=OBS_STALE_H):
+            ob['stale'] = {'code': usual[1], 'name': usual[2].get('name'), 't': usual[2]['t'], 'wtem': usual[2]['wtem']}
+        sv = ob.get('stale')
+        return ob, f'{key} {o["wtem"]}℃({o.get("name")}{"·대체" if k else ""} {o["t"][11:]}{" · " + sv["name"] + " 멈춤 " + sv["t"][5:] if sv else ""})'
+    if usual:   # 12시간 안의 값이 하나도 없으면: 마지막으로 잰 값을 'old'로 남겨 앱이 "언제부터 안 들어오는지" 말할 수 있게 (앱은 12시간 넘은 값을 수온으로 쓰지 않는다)
+        k, code, o = usual
+        return {'code': code, 'name': o.get('name'), 'near': k > 0, 't': o['t'], 'wtem': o['wtem'], 'old': True}, f'{key} 없음(마지막 {o["t"][5:]})'
+    return None, f'{key} 없음'
+
+
+
+def collect_codes(prev, now):
+    """관측소 수온을 모두 받는다 (못 받은 곳은 지난 기록 유지). 돌려주는 것: (관측소별 기록, 연달아 응답 없던 수)"""
     # 수온: 관측소마다 한 번씩만 받는다 (여러 출항지가 같은 관측소를 함께 쓰므로)
     prev_codes = dict(prev.get('obs') or {})
     for pst in (prev.get('stations') or {}).values():   # 예전 형식(출항지마다 기록)에서 옮겨 오기
@@ -366,7 +397,7 @@ def main():
     codes, obs_timeouts = {}, 0
     for code in dict.fromkeys([c for cfg in STATIONS.values() for c in cfg['obs']] + EXTRA_OBS + [c for p in WX_POINTS.values() for c in p['obs']]):
         pc = prev_codes.get(code) or {}
-        if obs_timeouts >= 2:   # 서버가 연달아 응답이 없으면 이번에는 건너뛰고 지난 기록을 유지
+        if obs_timeouts >= 3:   # 서버가 연달아 응답이 없으면 이번에는 건너뛰고 지난 기록을 유지
             if pc:
                 codes[code] = pc
             continue
@@ -390,6 +421,21 @@ def main():
             if abs(v['wtem'] - med) > OBS_FAR_C:
                 note(f'수온 {code}({v.get("name")}): {v["wtem"]}℃ — 가까운 곳({med}℃)과 너무 달라 센서 이상으로 보고 뺌', 'warning')
                 v['bad'] = True
+    return codes, obs_timeouts
+
+
+def main():
+    if not KEY:
+        sys.exit('DATA_GO_KR_KEY 비밀값이 없어요')
+    now = datetime.now(KST)
+    try:
+        prev = json.load(open(OUT))
+    except Exception:
+        prev = {}
+    base = kma_base(now)
+    log(f'기준 시각 {now:%Y-%m-%d %H:%M} KST, 기상청 발표 {base[0]} {base[1]}')
+    out = {'generated': now.isoformat(timespec='minutes'), 'fcAt': now.isoformat(timespec='minutes'), 'stations': {}}
+    codes, obs_timeouts = collect_codes(prev, now)
     out['obs'] = codes
     cache = {}
     ok_f = ok_o = 0
@@ -442,37 +488,11 @@ def main():
         else:
             st['fc'] = pst.get('fc') or {}
             note(f'{key}: 예보 못 받음 (이전 자료 유지)', 'warning')
-        # 수온: 가까운 관측소부터, 12시간 안의 값이 있는 첫 곳.
-        # 다만 평소 쓰던 관측소(목록에서 수온 기록이 있는 첫 곳)가 3시간 넘게 멈춰 있고 다음 관측소에 3시간 안의 값이 있으면 그 값을 쓰고,
-        # 앱이 이유를 보여줄 수 있게 멈춘 관측소의 이름·마지막 시각·값을 'stale'로 함께 남긴다
-        def age_of(o):
-            return now - datetime.strptime(o['t'], '%Y-%m-%d %H:%M').replace(tzinfo=KST)
-        cands = []   # (목록 순서, 관측소, 기록, 나이)
-        usual = None
-        for k, code in enumerate(cfg['obs']):
-            o = codes.get(code) or {}
-            if o.get('wtem') is None or not o.get('t') or o.get('bad'):
-                continue
-            if usual is None:
-                usual = (k, code, o)
-            a = age_of(o)
-            if a <= timedelta(hours=OBS_FRESH_H):
-                cands.append((k, code, o, a))
-        pick = cands[0] if cands else None
-        if pick and pick[3] > timedelta(hours=OBS_STALE_H):
-            fresher = next((c for c in cands[1:] if c[3] <= timedelta(hours=OBS_STALE_H)), None)
-            if fresher:
-                pick = fresher
-        if pick:
-            k, code, o, a = pick
-            st['obs'] = {'code': code, 'name': o.get('name'), 'near': k > 0, 't': o['t'], 'wtem': o['wtem'], 'wtem24': o.get('wtem24')}
-            if usual and usual[1] != code and age_of(usual[2]) > timedelta(hours=OBS_STALE_H):
-                st['obs']['stale'] = {'code': usual[1], 'name': usual[2].get('name'), 't': usual[2]['t'], 'wtem': usual[2]['wtem']}
-            ok_o += 1
-            sv = st['obs'].get('stale')
-            wt.append(f'{key} {o["wtem"]}℃({o.get("name")}{"·대체" if k else ""} {o["t"][11:]}{" · " + sv["name"] + " 멈춤 " + sv["t"][5:] if sv else ""})')
-        else:
-            wt.append(f'{key} 없음')
+        ob, line = pick_obs(cfg['obs'], codes, now, key)
+        if ob:
+            st['obs'] = ob
+            ok_o += 0 if ob.get('old') else 1
+        wt.append(line)
         st['rain'] = rain_days(st.get('fc'), pst.get('rain'), now)
         st['mid'] = cfg['mid']
         pos = cfg.get('pos') or (cfg.get('sea') or [None])[0]
@@ -525,7 +545,7 @@ def main():
             sea_grid(now, base, cache, os.path.join(os.path.dirname(os.path.abspath(OUT)), name), cf, roms)
         except Exception as e:   # 지도용 격자는 없어도 앱은 돈다
             note(f'앞바다 격자 예보 실패({name}): {type(e).__name__} {str(e)[:160]}', 'warning')
-    note(f'저장: 예보 {ok_f}/{len(STATIONS) + len(WX_POINTS)}곳, 수온 {ok_o}/{len(STATIONS) + len(WX_POINTS)}곳' + ('' if obs_timeouts < 2 else ' (해양조사원 서버 응답 없음 → 수온은 다음 실행에 다시)'))
+    note(f'저장: 예보 {ok_f}/{len(STATIONS) + len(WX_POINTS)}곳, 수온 {ok_o}/{len(STATIONS) + len(WX_POINTS)}곳' + ('' if obs_timeouts < 3 else ' (해양조사원 서버 응답 없음 → 수온은 다음 실행에 다시)'))
 
 
 def fetch_roms(la, lo):
@@ -636,6 +656,60 @@ def sea_grid(now, base, cache, path, cells_file=SEA_CELLS, roms=True):
     note(f'앞바다 격자 예보: {ok}/{len(cells)}곳 받음' + (f', ROMS 흐름·수온 {rok}/{len(cells)}곳' if want_roms else ', ROMS는 지난 것 유지'))
 
 
+def obs_only():
+    """수온만 새로 받아 지금 weather.json·data/wx/*.json 의 수온 칸만 바꾼다 (예보는 그대로).
+    예보가 3시간 반 넘게 묵었으면(예약 실행이 건너뛰어졌을 때) 예보까지 모두 다시 받는다."""
+    if not KEY:
+        sys.exit('DATA_GO_KR_KEY 비밀값이 없어요')
+    now = datetime.now(KST)
+    try:
+        prev = json.load(open(OUT))
+    except Exception:
+        prev = {}
+    try:
+        fc_age = now - datetime.fromisoformat(prev.get('fcAt') or prev['generated'])
+    except Exception:
+        fc_age = timedelta(days=1)
+    if not prev.get('stations') or fc_age > timedelta(hours=3, minutes=30):
+        note(f'예보가 {fc_age} 묵어서 이번에는 예보까지 모두 받아요')
+        return main()
+    codes, obs_timeouts = collect_codes(prev, now)
+    out = dict(prev)
+    out['generated'] = now.isoformat(timespec='minutes')
+    out['fcAt'] = prev.get('fcAt') or prev['generated']
+    out['obs'] = codes
+    wt = []
+    for key, cfg in STATIONS.items():
+        st = out['stations'].get(key)
+        if st is None:
+            continue
+        ob, line = pick_obs(cfg['obs'], codes, now, key)
+        if ob:
+            st['obs'] = ob
+        else:
+            st.pop('obs', None)
+        wt.append(line)
+    wdir = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'wx')
+    n = 0
+    for key, cfg in WX_POINTS.items():
+        f = os.path.join(wdir, key + '.json')
+        try:
+            pst = json.load(open(f))
+        except Exception:
+            continue
+        ob, _ = pick_obs(cfg['obs'], codes, now, key)
+        if ob:
+            pst['obs'] = ob; n += 1
+        else:
+            pst.pop('obs', None)
+        pst['generated'] = out['generated']
+        with open(f, 'w') as fp:
+            json.dump(pst, fp, ensure_ascii=False, separators=(',', ':'))
+    with open(OUT, 'w') as fp:
+        json.dump(out, fp, ensure_ascii=False, separators=(',', ':'))
+    note('수온만 갱신: ' + ', '.join(wt) + f' · 해안 지점 {n}/{len(WX_POINTS)}곳' + ('' if obs_timeouts < 3 else ' (해양조사원 서버 응답 없음 → 다음 실행에 다시)'))
+
+
 def diag():
     now = datetime.now(KST); d, t = kma_base(now)
     td = now.strftime('%Y%m%d')
@@ -660,5 +734,7 @@ def diag():
 if __name__ == '__main__':
     if '--diag' in sys.argv:
         diag()
+    elif '--obs-only' in sys.argv:
+        obs_only()
     else:
         main()
