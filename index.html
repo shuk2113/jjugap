@@ -2576,7 +2576,8 @@ const TideHarm = (() => {
       msg = wxState === 'frame' ? '수온은 폰에 설치한 앱에서 보여요.'
         : wxState === 'loading' ? '수온을 불러오는 중이에요…'
         : !st ? '바다 자료를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'
-        : '해양조사원 수온 관측이 12시간 넘게 들어오지 않았어요. 자동 수집 때 다시 받아요.';
+        : o && o.t && o.name ? `${o.name} 관측소 수온이 ${obsWhen(o.t)} 측정 뒤로 들어오지 않고 있어요. 매시간 다시 받아요.`
+        : '이 근처 관측소 수온이 지금 들어오지 않고 있어요. 매시간 다시 받아요.';
     } else {
       const ss = WT_SP.map(sp => [sp, wtStatus(sp, t)[0]]);
       const near = sp => `(${t < (sp.lo + sp.hi) / 2 ? sp.lo : sp.hi}℃)`;
