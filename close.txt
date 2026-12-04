@@ -1,0 +1,9 @@
+S1 after close: service alive (ok)
+S2 after kill: service restarted (ok)
+S3 reopen: board resumed (ok)
+S4 auto point from closed time (ok)
+12-04 21:21:48.770  3501  3501 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 21:21:48.779  3501  3501 F chromium: [FATAL:java_exception_reporter.cc(83)] Uncaught exception
+12-04 21:21:51.544  3501  3501 F DEBUG   : Abort message: '[FATAL:java_exception_reporter.cc(83)] Uncaught exception'
+12-04 21:21:51.638  3367  3367 F chromium: [FATAL:crashpad_client_linux.cc(732)] Render process (3501)'s crash wasn't handled by all associated  webviews, triggering application crash.
+12-04 21:21:51.770  7283  7283 F DEBUG   : Abort message: '[FATAL:crashpad_client_linux.cc(732)] Render process (3501)'s crash wasn't handled by all associated  webviews, triggering application crash.'

@@ -1,0 +1,118 @@
+12-04 21:32:31.841   520   745 V SplashScreenExceptionList: SplashScreen checking exception for package io.github.shuk2113.jjugap (target sdk:34) -> false
+12-04 21:32:31.842   828   861 V WindowManagerShell: Transition requested: android.os.BinderProxy@29774e4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=1899604 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c726d4d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{943002 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 21:32:31.843   520   745 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-04 21:32:31.866   520   548 I ActivityManager: Start proc 8496:io.github.shuk2113.jjugap/u0a192 for next-top-activity {io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-04 21:32:31.878   520  1112 D CoreBackPreview: Window{6be3948 u0 Splash Screen io.github.shuk2113.jjugap}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5e6e506, mPriority=0, mIsAnimationCallback=false}
+12-04 21:32:31.937   520   537 V WindowManager: Sent Transition #33 createdAt=12-04 21:32:31.839 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=1899604 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ded963 Task{7cdadcf #11 type=standard A=10192:io.github.shuk2113.jjugap}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{ab0e960 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 21:32:31.937   520   537 V WindowManager:     info={id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ded963 Task{7cdadcf #11 type=standard A=10192:io.github.shuk2113.jjugap}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x5bb87c7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{2175070 Task{89e070a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4302bf3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-04 21:32:31.945  8496  8496 I shuk2113.jjugap: Using CollectorTypeCC GC.
+12-04 21:32:31.957  8496  8496 W shuk2113.jjugap: Unexpected CPU variant for x86: x86_64.
+12-04 21:32:31.957  8496  8496 W shuk2113.jjugap: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-04 21:32:31.959  8496  8496 E shuk2113.jjugap: Not starting debugger since process cannot load the jdwp agent.
+12-04 21:32:32.131  8496  8496 D nativeloader: Configuring clns-6 for other apk /data/app/~~58vM-T1_zjIDJNozwa_Xkw==/io.github.shuk2113.jjugap-jgCrnZtaUV-ztB3jWem-6w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~58vM-T1_zjIDJNozwa_Xkw==/io.github.shuk2113.jjugap-jgCrnZtaUV-ztB3jWem-6w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.shuk2113.jjugap
+12-04 21:32:32.134  8496  8496 V GraphicsEnvironment: ANGLE GameManagerService for io.github.shuk2113.jjugap: false
+12-04 21:32:32.134  8496  8496 V GraphicsEnvironment: io.github.shuk2113.jjugap is not listed in per-application setting
+12-04 21:32:32.151  8496  8496 W shuk2113.jjugap: Entry not found
+12-04 21:32:32.183  8496  8520 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.shuk2113.jjugap/app_webview/variations_seed_new"
+12-04 21:32:32.210   520   548 I ActivityManager: Start proc 8524:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+12-04 21:32:32.222  8524  8524 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-04 21:32:32.234  8496  8539 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-04 21:32:32.234  8496  8543 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-04 21:32:32.234  8496  8539 E chromium: [ERROR:simple_backend_impl.cc(79)] Failed to create directory: /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-04 21:32:32.234  8496  8539 E chromium: [ERROR:simple_backend_impl.cc(738)] Simple Cache Backend: wrong file structure on disk: 1 path: /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-04 21:32:32.234  8496  8543 E chromium: [ERROR:simple_backend_impl.cc(79)] Failed to create directory: /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-04 21:32:32.234  8496  8543 E chromium: [ERROR:simple_backend_impl.cc(738)] Simple Cache Backend: wrong file structure on disk: 1 path: /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-04 21:32:32.235  8496  8550 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-04 21:32:32.235  8496  8550 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-04 21:32:32.270   520  2854 D ConnectivityService: requestNetwork for uid/pid:10192/8496 activeRequest: null callbackRequest: 169 [NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-04 21:32:32.271   520   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-04 21:32:32.271   520   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-04 21:32:32.271   520   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-04 21:32:32.271   520   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-04 21:32:32.310   520   593 D CoreBackPreview: Window{7eab36f u0 io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5d2eefe, mPriority=0, mIsAnimationCallback=false}
+12-04 21:32:32.489   520   537 I ActivityTaskManager: Displayed io.github.shuk2113.jjugap/.MainActivity for user 0: +649ms
+12-04 21:32:32.520   520  2752 W InputManager-JNI: Input channel object '6be3948 Splash Screen io.github.shuk2113.jjugap (client)' was disposed without first being removed with the input manager!
+12-04 21:32:32.533   520  2752 I ImeTracker: io.github.shuk2113.jjugap:12f2866: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 21:32:32.534   520  2752 I ImeTracker: io.github.shuk2113.jjugap:12f2866: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 21:32:32.555  1484  1484 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.shuk2113.jjugap fieldId=0 fieldName=null extras=null}, false)
+12-04 21:32:39.925   520  2752 W ProcessStats: Tracking association SourceState{8810d3 io.github.shuk2113.jjugap/10192 BTop #15895} whose proc state 2 is better than process ProcessState{691ced0 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (146 skipped)
+12-04 21:32:46.086  8603  8603 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:32:46.088  8603  8603 I AndroidRuntime: Using default boot image
+12-04 21:32:46.088  8603  8603 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:32:46.118  8603  8603 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:32:46.134  8603  8603 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:32:47.160  8603  8603 D AndroidRuntime: Shutting down VM
+12-04 21:32:50.469   520  1112 W ProcessStats: Tracking association SourceState{8810d3 io.github.shuk2113.jjugap/10192 BTop #15923} whose proc state 2 is better than process ProcessState{691ced0 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (71 skipped)
+12-04 21:32:55.014  8624  8624 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:32:55.016  8624  8624 I AndroidRuntime: Using default boot image
+12-04 21:32:55.016  8624  8624 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:32:55.046  8624  8624 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:32:55.064  8624  8624 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:32:56.117  8624  8624 D AndroidRuntime: Shutting down VM
+12-04 21:33:00.994  8648  8648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:00.995  8648  8648 I AndroidRuntime: Using default boot image
+12-04 21:33:00.995  8648  8648 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:01.024  8648  8648 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:01.040  8648  8648 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:02.056  8648  8648 D AndroidRuntime: Shutting down VM
+12-04 21:33:03.097  8672  8672 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:03.099  8672  8672 I AndroidRuntime: Using default boot image
+12-04 21:33:03.099  8672  8672 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:03.130  8672  8672 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:03.146  8672  8672 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:04.487  8672  8672 D AndroidRuntime: Shutting down VM
+12-04 21:33:08.370  8688  8688 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:08.372  8688  8688 I AndroidRuntime: Using default boot image
+12-04 21:33:08.372  8688  8688 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:08.403  8688  8688 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:08.419  8688  8688 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:09.449  8688  8688 D AndroidRuntime: Shutting down VM
+12-04 21:33:13.321  8707  8707 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:13.323  8707  8707 I AndroidRuntime: Using default boot image
+12-04 21:33:13.323  8707  8707 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:13.354  8707  8707 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:13.371  8707  8707 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:14.402  8707  8707 D AndroidRuntime: Shutting down VM
+12-04 21:33:25.449  8728  8728 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:25.451  8728  8728 I AndroidRuntime: Using default boot image
+12-04 21:33:25.451  8728  8728 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:25.483  8728  8728 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:25.500  8728  8728 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:26.524  8728  8728 D AndroidRuntime: Shutting down VM
+12-04 21:33:29.398  8745  8745 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:29.400  8745  8745 I AndroidRuntime: Using default boot image
+12-04 21:33:29.400  8745  8745 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:29.429  8745  8745 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:29.448  8745  8745 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:30.464  8745  8745 D AndroidRuntime: Shutting down VM
+12-04 21:33:33.348  8761  8761 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:33.351  8761  8761 I AndroidRuntime: Using default boot image
+12-04 21:33:33.351  8761  8761 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:33.395  8761  8761 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:33.430  8761  8761 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:34.755  8761  8761 D AndroidRuntime: Shutting down VM
+12-04 21:33:40.813  8784  8784 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:40.815  8784  8784 I AndroidRuntime: Using default boot image
+12-04 21:33:40.815  8784  8784 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:40.847  8784  8784 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:40.863  8784  8784 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:41.884  8784  8784 D AndroidRuntime: Shutting down VM
+12-04 21:33:44.757  8800  8800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:44.759  8800  8800 I AndroidRuntime: Using default boot image
+12-04 21:33:44.759  8800  8800 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:44.791  8800  8800 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:44.807  8800  8800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:45.821  8800  8800 D AndroidRuntime: Shutting down VM
+12-04 21:33:48.697  8817  8817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 21:33:48.699  8817  8817 I AndroidRuntime: Using default boot image
+12-04 21:33:48.699  8817  8817 I AndroidRuntime: Leaving lock profiling enabled
+12-04 21:33:48.730  8817  8817 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-04 21:33:48.746  8817  8817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 21:33:49.758  8817  8817 D AndroidRuntime: Shutting down VM
+12-04 21:34:01.832   520  1112 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 21:34:01.832   828   861 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-04 21:34:07.074   520  1112 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-04 21:34:07.074   828   861 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-04 21:34:07.876  8496  8496 I jjugap  : install status 4 INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 27 is older than current 28
+12-04 21:34:09.412   520  1112 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@6c0ee9d
+12-04 21:34:13.513   520  1112 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@d73fe6a

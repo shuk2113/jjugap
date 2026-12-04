@@ -1,0 +1,39 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{24e306d u0 io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+    intent={cmp=io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+    packageName=io.github.shuk2113.jjugap
+    processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+    baseDir=/data/app/~~zvI3jRJs7Twez9rNHxr9OQ==/com.google.android.webview-KUTHoK50vPBSLnxcTXJLrw==/WebViewGoogle.apk
+    dataDir=/data/user/0/com.google.android.webview
+    app=ProcessRecord{bba9fbc 8524:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3}
+    isolationHostProc=ProcessRecord{bba9fbc 8524:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    allowUiJobScheduling=false
+    recentCallingPackage=io.github.shuk2113.jjugap
+    recentCallingUid=10192
+    allowStartForeground=PROC_STATE_TOP
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: io.github.shuk2113.jjugap; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0 (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-1m55s84ms startingBgTimeout=--
+    lastActivity=-1m54s971ms restartTime=-1m55s56ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{860637 CREATE}:
+      intent={cmp=io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+      binder=android.os.BinderProxy@47f97a4
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{75fb90d ProcessRecord{cc4e665 8496:io.github.shuk2113.jjugap/u0a192}}
+        Per-process Connections:
+          ConnectionRecord{22f4b14 u0 CR IMP io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@c7fa167 flags=0x80000041}
+          ConnectionRecord{e1127cb u0 CR WPRI io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@476b29a flags=0x80000021}
+    All Connections:
+      ConnectionRecord{e1127cb u0 CR WPRI io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@476b29a flags=0x80000021}
+      ConnectionRecord{22f4b14 u0 CR IMP io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@c7fa167 flags=0x80000041}
+
+  Connection bindings to services:
+  * ConnectionRecord{e1127cb u0 CR WPRI io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@476b29a flags=0x80000021}
+    binding=AppBindRecord{75fb90d io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:io.github.shuk2113.jjugap}
+    conn=android.os.BinderProxy@476b29a flags=0x80000021
+  * ConnectionRecord{22f4b14 u0 CR IMP io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:@c7fa167 flags=0x80000041}
+    binding=AppBindRecord{75fb90d io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0:io.github.shuk2113.jjugap}
+    conn=android.os.BinderProxy@c7fa167 flags=0x80000041

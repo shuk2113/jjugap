@@ -1,0 +1,24 @@
+12-04 21:09:35.272  3367  3367 I jjugap  : gps rest (app on screen)
+12-04 21:09:35.272  3367  3367 I jjugap  : service started
+12-04 21:10:19.487  3367  3367 I jjugap  : gps slow 10s fused batch 30s
+12-04 21:10:19.556  3367  3367 I jjugap  : gps batch 1
+12-04 21:10:59.581  3367  3367 I jjugap  : gps batch 3
+12-04 21:11:39.601  3367  3367 I jjugap  : gps batch 4
+12-04 21:12:19.607  3367  3367 I jjugap  : gps batch 4
+12-04 21:12:59.613  3367  3367 I jjugap  : gps batch 4
+12-04 21:13:39.623  3367  3367 I jjugap  : gps batch 4
+12-04 21:14:19.634  3367  3367 I jjugap  : gps batch 4
+12-04 21:14:59.640  3367  3367 I jjugap  : gps batch 4
+12-04 21:14:59.640  3367  3367 I jjugap  : gps fast 30s fused batch 30s
+12-04 21:14:59.642  3367  3367 I jjugap  : gps batch 1
+12-04 21:15:03.994  3367  3367 I jjugap  : gps batch 1
+12-04 21:15:33.996  3367  3367 I jjugap  : gps batch 1
+12-04 21:15:33.996  3367  3367 I jjugap  : gps slow 10s fused batch 30s
+12-04 21:15:34.001  3367  3367 I jjugap  : gps batch 1
+12-04 21:16:14.012  3367  3367 I jjugap  : gps batch 3
+12-04 21:16:54.015  3367  3367 I jjugap  : gps batch 4
+12-04 21:16:54.038  3367  3367 I jjugap  : saved note 오전 6:16 · 3분 머문 곳을 포인트로 남겼어요
+12-04 21:17:34.023  3367  3367 I jjugap  : gps batch 4
+12-04 21:17:34.025  3367  3367 I jjugap  : gps fast 30s fused batch 30s
+12-04 21:17:34.030  3367  3367 I jjugap  : gps batch 1
+12-04 21:17:34.249  3367  3367 I jjugap  : gps rest (app on screen)
