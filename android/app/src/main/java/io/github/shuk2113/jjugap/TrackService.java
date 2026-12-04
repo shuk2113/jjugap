@@ -2,6 +2,7 @@ package io.github.shuk2113.jjugap;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
+import android.app.AlarmManager;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
@@ -38,6 +39,10 @@ import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -46,6 +51,9 @@ import java.util.Locale;
  * - 앱 화면이 안 보일 때(홈 화면·다른 앱·화면 꺼짐) GPS를 모아 두면, 웹 앱이 받아 가서 5분 머문 곳을 자동 기록한다
  * - 앱 화면이 안 보일 때 홈 화면 위에 '포인트 저장' 단추를 띄운다 (끌어서 옮기기, 누르면 바로 저장 화면, 아래 ×에 놓으면 숨기기)
  * - 휴대폰 위치가 2분 넘게 꺼져 있으면 진동 알림 (누르면 위치 켜기)
+ * - 앱을 '최근 앱'에서 닫아도(또는 휴대폰이 앱을 꺼도) 이어지게: 모은 GPS는 파일에도 써 두고(fixes.txt),
+ *   사용자가 '선상 모드 끄기'를 누른 게 아니면 서비스가 다시 켜진다 (START_STICKY + 닫힐 때 다시 켜기 예약).
+ *   앱을 다시 열면 웹 앱이 선상 모드를 이어서 켜고, 쌓인 GPS로 그동안 머문 자리를 자동 기록한다 (사용자 2026-12-05)
  * - 배터리: 앱 화면을 볼 때는 웹 앱이 GPS를 받으니 여기는 쉰다 · 안 볼 때는 흘리는 중 10초, 달리는 중 30초마다 받고
  *   30초씩 모아서 한꺼번에 받는다 (그동안 휴대폰이 쉴 수 있게) · 통신망 위치는 GPS가 안 잡힐 때만 (구글 위치 서비스가 없는 폰)
  */
@@ -61,6 +69,8 @@ public class TrackService extends Service implements LocationListener {
     static TrackService self;
     static long lastT, lastPush;
     static double lastLat, lastLon;
+    static boolean loaded;   // 파일에 남은 GPS(앱이 꺼지기 전 것)를 한 번 읽어 들였는지
+    static long lastSeenSave;
 
     LocationManager lm;
     WindowManager wm;
@@ -95,12 +105,57 @@ public class TrackService extends Service implements LocationListener {
 
     static boolean running() { return self != null; }
 
+    static SharedPreferences sp(Context c) { return c.getSharedPreferences("jjugap", MODE_PRIVATE); }
+
+    /** 사용자가 선상 모드를 켜 둔 상태인지 (직접 끄기 전까지 · 18시간 넘으면 잊은 것으로) */
+    static boolean boardWasOn(Context c) {
+        SharedPreferences p = sp(c);
+        if (!p.getBoolean("board", false)) return false;
+        long now = System.currentTimeMillis(), seen = Math.max(p.getLong("boardAt", 0), p.getLong("boardSeen", 0));
+        return now - p.getLong("boardAt", 0) < 18 * 3600000L && now - seen < 6 * 3600000L;
+    }
+
     static void start(Context c) {
+        sp(c).edit().putBoolean("board", true).putLong("boardAt", sp(c).getBoolean("board", false) ? sp(c).getLong("boardAt", System.currentTimeMillis()) : System.currentTimeMillis()).putLong("boardSeen", System.currentTimeMillis()).apply();
         Intent i = new Intent(c, TrackService.class);
         try { c.startForegroundService(i); } catch (Exception e) { Log.w("jjugap", "start", e); }
     }
 
-    static void stop(Context c) { c.stopService(new Intent(c, TrackService.class)); }
+    /** 사용자가 선상 모드를 끔: 다시 켜지지 않게 표시를 지우고, 남은 GPS도 버린다 */
+    static void stop(Context c) {
+        sp(c).edit().putBoolean("board", false).apply();
+        clearFixes(c);
+        c.stopService(new Intent(c, TrackService.class));
+    }
+
+    static File store(Context c) { return new File(c.getFilesDir(), "fixes.txt"); }
+
+    static void clearFixes(Context c) {
+        synchronized (fixes) { fixes.clear(); loaded = true; try { store(c).delete(); } catch (Exception ignored) { } }
+    }
+
+    /** 앱이 꺼지기 전에 모아 둔 GPS를 파일에서 읽어 들인다 (처음 한 번) */
+    static void loadFixes(Context c) {
+        synchronized (fixes) {
+            if (loaded) return;
+            loaded = true;
+            File f = store(c);
+            if (!f.exists()) return;
+            ArrayList<double[]> got = new ArrayList<>();
+            try (BufferedReader r = new BufferedReader(new FileReader(f))) {
+                String ln;
+                while ((ln = r.readLine()) != null) {
+                    String[] a = ln.split(",");
+                    if (a.length < 4) continue;
+                    try { got.add(new double[]{Double.parseDouble(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3])}); } catch (NumberFormatException ignored) { }
+                }
+            } catch (Exception e) { Log.w("jjugap", "load fixes", e); }
+            fixes.addAll(0, got);
+            while (fixes.size() > 20000) fixes.remove(0);
+            if (!fixes.isEmpty()) { double[] l = fixes.get(fixes.size() - 1); if ((long) l[3] > lastT) { lastT = (long) l[3]; lastLat = l[0]; lastLon = l[1]; } }
+            Log.i("jjugap", "fixes loaded " + got.size());
+        }
+    }
 
     static void setAppVisible(boolean v) {
         appVisible = v;
@@ -118,8 +173,9 @@ public class TrackService extends Service implements LocationListener {
 
     static void saved(String t) { TrackService s = self; if (s != null) s.h.post(() -> s.savedNote(t)); }
 
-    /** 모아 둔 GPS를 [[위도, 경도, 오차m, 시각ms], ...] 글자로 넘기고 비운다 */
-    static String takeFixes() {
+    /** 모아 둔 GPS를 [[위도, 경도, 오차m, 시각ms], ...] 글자로 넘기고 비운다 (파일에 써 둔 것까지) */
+    static String takeFixes(Context c) {
+        loadFixes(c);
         StringBuilder b = new StringBuilder("[");
         synchronized (fixes) {
             for (int i = 0; i < fixes.size(); i++) {
@@ -127,7 +183,9 @@ public class TrackService extends Service implements LocationListener {
                 if (i > 0) b.append(',');
                 b.append(String.format(Locale.US, "[%.6f,%.6f,%.0f,%d]", f[0], f[1], f[2], (long) f[3]));
             }
+            if (!fixes.isEmpty()) Log.i("jjugap", "fixes taken " + fixes.size());
             fixes.clear();
+            try { store(c).delete(); } catch (Exception ignored) { }
         }
         return b.append(']').toString();
     }
@@ -139,6 +197,8 @@ public class TrackService extends Service implements LocationListener {
         super.onCreate();
         self = this;
         h = new Handler(Looper.getMainLooper());
+        if (MainActivity.live == null) appVisible = false;   // 앱이 닫힌 채 다시 켜진 경우: 화면이 없으니 여기서 GPS를 받는다
+        loadFixes(this);
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CH, "선상 모드 · 자동 기록", NotificationManager.IMPORTANCE_LOW));
         NotificationChannel c2 = new NotificationChannel(CH2, "자동 기록 알림", NotificationManager.IMPORTANCE_DEFAULT);
@@ -185,12 +245,19 @@ public class TrackService extends Service implements LocationListener {
 
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
-        if (i != null && "STOP".equals(i.getAction())) {
+        if (i != null && "STOP".equals(i.getAction())) {   // 알림줄 '선상 모드 끄기'
+            prefs().edit().putBoolean("board", false).apply();
+            clearFixes(this);
             stopSelf();
             return START_NOT_STICKY;
         }
+        if ((i == null || "RESTART".equals(i.getAction())) && !prefs().getBoolean("board", false)) {   // 휴대폰이 다시 켰는데 그사이 꺼 둔 경우
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (i == null || "RESTART".equals(i.getAction())) Log.i("jjugap", "service restarted " + (i == null ? "sticky" : "alarm"));
         goForeground();
-        return START_NOT_STICKY;
+        return START_STICKY;   // 휴대폰이 서비스를 꺼도 다시 켜지게 (사용자가 끄기 전까지)
     }
 
     @Override
@@ -205,6 +272,21 @@ public class TrackService extends Service implements LocationListener {
         Loc.clearHelped(this);   // 선상 모드가 끝나도 위치를 끄라고 묻지 않는다 (사용자 요청)
         Log.i("jjugap", "service stopped");
         super.onDestroy();
+    }
+
+    /** '최근 앱'에서 앱을 닫음: 선상 모드는 그대로 두고 위치를 계속 모은다. 휴대폰이 서비스까지 꺼 버리면 잠시 뒤 다시 켠다 */
+    @Override
+    public void onTaskRemoved(Intent root) {
+        Log.i("jjugap", "task removed");
+        if (!prefs().getBoolean("board", false)) return;
+        appVisible = false;
+        applyMode(); syncBubble();
+        status = "앱을 닫아도 위치는 계속 모아요 · 앱을 열면 자동 기록을 정리해요";
+        post();
+        try {
+            PendingIntent pi = PendingIntent.getForegroundService(this, 11, new Intent(this, TrackService.class).setAction("RESTART"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            getSystemService(AlarmManager.class).set(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + 5000, pi);
+        } catch (Exception e) { Log.w("jjugap", "restart alarm", e); }
     }
 
     @Override
@@ -298,10 +380,15 @@ public class TrackService extends Service implements LocationListener {
                 Location.distanceBetween(lastLat, lastLon, l.getLatitude(), l.getLongitude(), d);
                 if (t <= lastT || (t - lastT < 8000 && d[0] < 25)) return;
             }
-            fixes.add(new double[]{l.getLatitude(), l.getLongitude(), l.hasAccuracy() ? l.getAccuracy() : 30, t});
+            double[] f = new double[]{l.getLatitude(), l.getLongitude(), l.hasAccuracy() ? l.getAccuracy() : 30, t};
+            fixes.add(f);
             if (fixes.size() > 20000) fixes.remove(0);
             lastT = t; lastLat = l.getLatitude(); lastLon = l.getLongitude();
+            // 파일에도 (앱이나 서비스가 꺼져도 남게)
+            try (FileWriter w = new FileWriter(store(this), true)) { w.write(String.format(Locale.US, "%.6f,%.6f,%.0f,%d\n", f[0], f[1], f[2], t)); } catch (Exception e) { Log.w("jjugap", "save fix", e); }
         }
+        long now = System.currentTimeMillis();
+        if (now - lastSeenSave > 300000) { lastSeenSave = now; prefs().edit().putLong("boardSeen", now).apply(); }   // 살아 있던 때 (다시 열었을 때 이어서 켤지)
         if (LocationManager.GPS_PROVIDER.equals(l.getProvider()) || flp != null) { lastFixEl = SystemClock.elapsedRealtime(); setNet(false); }
         judgeSpeed(l, t);
     }

@@ -115,6 +115,7 @@ public class MainActivity extends Activity {
         if (!stale && getIntent().getBooleanExtra("locon", false)) web.postDelayed(this::askLocationOn, 1200);
         if (stale) Log.i("jjugap", "launch from history: act ignored");
         getIntent().removeExtra("locon");   // 화면을 다시 만들 때 또 열리지 않게
+        if (!stale && getIntent().getBooleanExtra("testclose", false)) web.postDelayed(this::finishAndRemoveTask, 4000);   // 가상 휴대폰 시험용: '최근 앱'에서 닫은 것처럼
         try { getSystemService(android.app.NotificationManager.class).cancel(TrackService.NID4); } catch (Exception ignored) { }   // 예전 판의 '위치를 꺼 주세요' 알림이 남아 있으면 지운다
     }
 
@@ -337,7 +338,7 @@ public class MainActivity extends Activity {
 
     /** 웹 앱에서 부르는 것들 (window.JjugapNative) */
     class Bridge {
-        @JavascriptInterface public String version() { return "5"; }   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
+        @JavascriptInterface public String version() { return "6"; }   // 6: 앱을 닫아도 선상 모드·GPS가 이어짐 (boardWasOn)   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
         @JavascriptInterface public void shareText(String t, String name) { CardShare.shareText(MainActivity.this, t, name); }
         @JavascriptInterface public void shareImage(String b64, String name) { CardShare.share(MainActivity.this, b64, name); }
         @JavascriptInterface public String saveImage(String b64, String name) { return CardShare.save(MainActivity.this, b64, name); }
@@ -352,7 +353,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void update() { runOnUiThread(() -> Updater.start(MainActivity.this)); }
         @JavascriptInterface public void setMapOpen(boolean on) { runOnUiThread(() -> MainActivity.this.setMapOpen(on)); }
         @JavascriptInterface public boolean isTracking() { return TrackService.running(); }
-        @JavascriptInterface public String takeFixes() { return TrackService.takeFixes(); }
+        @JavascriptInterface public String takeFixes() { return TrackService.takeFixes(MainActivity.this); }
+        @JavascriptInterface public boolean boardWasOn() { return TrackService.boardWasOn(MainActivity.this); }
         @JavascriptInterface public void setStatus(String s) { TrackService.setStatus(s); }
         @JavascriptInterface public void saved(String s) { TrackService.saved(s); }
         @JavascriptInterface public boolean bubbleOn() { return prefs().getBoolean("bubble", true) && Settings.canDrawOverlays(MainActivity.this); }

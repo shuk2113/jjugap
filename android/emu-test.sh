@@ -1,5 +1,5 @@
 #!/bin/bash
-# 가상 휴대폰 시험: 설치 → 지도 열기 → 홈 화면으로 → 같은 자리 6분 → 알림·떠 있는 단추 확인 → 단추 누르기
+# 가상 휴대폰 시험: 설치 → 지도 열기 → 홈 화면으로 → 같은 자리 6분 → 알림·떠 있는 단추 확인 → 단추 누르기 → 최근 앱에서 닫기·다시 열기
 set -x
 OUT=out; P=io.github.shuk2113.jjugap
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
@@ -35,6 +35,27 @@ adb shell input keyevent KEYCODE_WAKEUP; sleep 2; adb shell wm dismiss-keyguard;
 adb shell cmd statusbar expand-notifications; sleep 4; shot 7-lock-noti; adb shell cmd statusbar collapse; sleep 2
 adb shell am start -n $P/.MainActivity --es act map; sleep 6; shot 8-after-lock
 adb logcat -d -s jjugap:I | grep -E "gps |service |saved|stay" > "$OUT/gps.txt"   # GPS 간격 바뀜·모아 받기 기록
+# ---------- (S) '최근 앱'에서 앱을 닫아도 선상 모드·자동 기록이 이어지는지 (사용자 2026-12-05)
+# 닫기 → 다른 자리(C)에서 머묾 → 휴대폰이 앱을 꺼 버림(crash) → 다시 켜짐 → 더 머묾 → 앱 강제 종료 → 그냥 다시 열기
+# → 선상 모드가 이어서 켜지고, 닫혀 있던 동안의 C가 자동 기록돼야 한다
+adb logcat -c
+adb shell am start -n $P/.MainActivity --es act map; sleep 8
+for i in $(seq 1 5); do adb emu geo fix 126.4${i}00 37.1500; sleep 6; done   # 달려서 C로
+adb shell am start -n $P/.MainActivity --ez testclose true; sleep 12     # 최근 앱에서 닫은 것처럼 (finishAndRemoveTask)
+if adb shell dumpsys activity services $P | grep -q TrackService; then echo "S1 after close: service alive (ok)"; else echo "S1 SERVICE DIED AFTER CLOSE"; fi | tee -a "$OUT/close.txt"
+for i in $(seq 1 20); do adb emu geo fix 126.450$((RANDOM%9)) 37.150$((RANDOM%9)); sleep 9; done   # C에서 3분 (앱 화면 없음)
+adb shell cmd statusbar expand-notifications; sleep 4; shot S2-closed-noti; adb shell cmd statusbar collapse; sleep 2
+adb shell am crash $P 2>&1 | tail -1; sleep 25                        # 휴대폰이 앱(서비스)을 꺼 버린 경우
+adb shell input keyevent KEYCODE_BACK; sleep 1                        # 혹시 뜬 '앱이 중단됨' 창 닫기
+if adb shell dumpsys activity services $P | grep -q TrackService; then echo "S2 after kill: service restarted (ok)"; else echo "S2 SERVICE NOT RESTARTED AFTER KILL"; fi | tee -a "$OUT/close.txt"
+for i in $(seq 1 26); do adb emu geo fix 126.450$((RANDOM%9)) 37.150$((RANDOM%9)); sleep 9; done   # C에서 4분 더
+adb shell am force-stop $P; sleep 4                                     # 앱 강제 종료 (서비스까지)
+adb shell am start -n $P/.MainActivity; sleep 18                        # 그냥 열기 (알림·바로가기 아님)
+shot S3-reopen
+if adb shell dumpsys activity services $P | grep -q TrackService; then echo "S3 reopen: board resumed (ok)"; else echo "S3 BOARD NOT RESUMED"; fi | tee -a "$OUT/close.txt"
+adb logcat -d -s jjugap:I jjugap:W | grep -E "task removed|restarted|fixes |saved note|service |restart alarm" | tee -a "$OUT/close.txt"
+adb logcat -d -s jjugap:I | grep -q "saved note" && echo "S4 auto point from closed time (ok)" | tee -a "$OUT/close.txt" || echo "S4 NO AUTO POINT FROM CLOSED TIME" | tee -a "$OUT/close.txt"
+adb logcat -d | grep -E "FATAL|AndroidRuntime: java" | head -5 | tee -a "$OUT/close.txt"
 # ---------- 휴대폰 위치(GPS) 꺼짐
 # 화면의 글자(알림·창·웹 단추 이름)를 찾아 누른다: tapText <정규식> <이름>
 tapText() {
