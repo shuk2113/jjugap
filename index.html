@@ -854,6 +854,14 @@ a.mv-row-btn{text-decoration:none; gap:10px} .mv-row-btn span{font-size:calc(20p
 .sim-row .v{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-weight:700} .sim-row .v i{display:inline-flex; align-items:center; gap:3px; font-style:normal} .sim-row .v svg{height:24px; width:auto}
 .sim-list{margin:2px 0 0; padding:0; list-style:none} .sim-list li{display:flex; flex-direction:column; gap:2px; padding:9px 0 8px; border-top:1px solid var(--line); font-size:calc(13px * var(--k))}
 .sim-list li span{color:var(--ink-2); font-size:calc(12px * var(--k))} .sim-list li em{font-style:normal; font-size:calc(11.5px * var(--k)); font-weight:700; color:var(--acc, #2F7DF6)}
+.sim-why{margin:-4px 0 0; font-size:calc(12px * var(--k)); font-weight:700; color:var(--acc, #2F7DF6)}
+.sim-more{margin-top:2px; border-top:1px solid var(--line)}
+.sim-more summary{list-style:none; cursor:pointer; padding:10px 0 2px; font-size:calc(13px * var(--k)); font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:6px}
+.sim-more summary::-webkit-details-marker{display:none}
+.sim-more summary::after{content:'▾'; margin-left:auto; transition:transform .2s}
+.sim-more[open] summary::after{transform:rotate(180deg)}
+.sim-more summary b{color:var(--ink); font-weight:800}
+.sim-more .sim-list li:first-child{border-top:0}
 .sim-one{margin:0; font-size:calc(12px * var(--k)); font-weight:700; color:var(--ink-2)}
 .sim-none{margin:0; padding:12px 14px; border:1px dashed var(--line); border-radius:16px; font-size:calc(13px * var(--k)); line-height:1.55; color:var(--ink-2)}
 .mv-empty{margin:6px 0 12px; font-size:calc(13px * var(--k)); color:var(--ink-2); line-height:1.5; font-weight:500}
@@ -9678,15 +9686,17 @@ const TideHarm = (() => {
     function simHTML(n) {
       const md = spNow(), N = BK_N[md] || '에기', L = simFind(n);
       const head = `<div class="block-head"><h2>지난번 이런 날엔</h2><span class="hint">내 기록 · ${SPECIES[md] ? SPECIES[md].full : ''}</span></div>`;
-      if (!L.length) return head + (L.far ? '<p class="sim-none">이 바다 기록은 아직 없어요. 다른 바다 기록은 물살·물색이 달라서 섞지 않아요.</p>' : '<p class="sim-none">비슷한 날 기록이 쌓이면 여기 보여요. 같은 바다에서 물때·철이 비슷했던 내 출조를 모아 보여줘요.</p>');
+      if (!L.length) return '';   // 비슷한 날 기록이 없으면 칸을 아예 숨긴다 (안내 글만 있는 칸이 화면을 길게 함 · 사용자 2026-12-05)
       const T = L.slice(0, 5), sm = simSum(T), y0 = ymd(today).y;
-      const row = x => { const cd = x.cd; return `<li><b>${cd.y !== y0 ? cd.y + '년 ' : ''}${cd.m}월 ${cd.d}일${cd.boat ? ' · ' + esc(cd.boat) : ''} · ${cd.tot}마리</b><span>${[cd.mul, cd.wt != null ? `수온 ${cd.wt.toFixed(1)}℃` : '', seaTxt(x.sq), cd.port ? esc(cd.port) : '', sinkTxt(cd.sink), cd.egi.filter(e => e.s).map(starTxt).join(' ')].filter(Boolean).join(' · ')}</span><em>${x.why.join(' · ')}</em></li>`; };
+      const row = x => { const cd = x.cd; return `<li><b>${cd.y !== y0 ? cd.y + '년 ' : ''}${cd.m}월 ${cd.d}일${cd.boat ? ' · ' + esc(cd.boat) : ''} · ${cd.tot}마리</b><span>${[cd.mul, cd.wt != null ? `수온 ${cd.wt.toFixed(1)}℃` : '', seaTxt(x.sq), cd.port ? esc(cd.port) : '', sinkTxt(cd.sink), cd.egi.filter(e => e.s).map(starTxt).join(' ')].filter(Boolean).join(' · ')}</span></li>`; };   // 왜 비슷한지(같은 물때·같은 출항지…)는 줄마다 되풀이돼 빼고 위에 한 번만
       const pick = sm.star.length ? `<div class="sim-row"><span class="k">★ 잘 먹힌 ${N}</span><span class="v">${sm.star.map(([nm, q]) => `<i>${simIc(q)}${esc(nm)} ${q.c}번</i>`).join('')}</span></div>`
         : sm.used.length ? `<div class="sim-row"><span class="k">써 본 ${N}</span><span class="v">${sm.used.map(([nm, q]) => `<i>${simIc(q)}${esc(nm)} ${q.c}번</i>`).join('')}</span></div>` : '';
       const sink = (sm.tm.length ? `<div class="sim-row"><span class="k">때별 ★</span><span class="v tmv">${sm.tm.join('')}</span></div>` : '')
         + (sm.sink ? `<div class="sim-row"><span class="k">봉돌</span><span class="v">주로 ${sm.sink}호</span></div>` : '');
-      if (L.length === 1) return head + `<div class="sim-card"><p class="sim-one">비슷한 날 기록 1번 · 참고만 해 주세요</p><ul class="sim-list">${row(L[0])}</ul></div>`;
-      return head + `<div class="sim-card"><p class="sim-top">비슷했던 내 출조 ${L.length}번 <span>· 평균 ${Math.round(T.reduce((a, x) => a + x.cd.tot, 0) / T.length)}마리</span></p>${pick}${sink}<ul class="sim-list">${T.map(row).join('')}</ul></div>`;
+      const whyC = new Map(); for (const x of T) for (const w of x.why) whyC.set(w, (whyC.get(w) || 0) + 1);
+      const why = [...whyC].filter(([, c]) => c * 2 >= T.length).map(([w]) => w).slice(0, 3).join(' · ');   // 절반 넘게 겹치는 이유만 한 번
+      if (L.length === 1) return head + `<div class="sim-card"><p class="sim-one">비슷한 날 기록 1번 · 참고만 해 주세요${why ? ` · ${why}` : ''}</p><ul class="sim-list">${row(L[0])}</ul></div>`;
+      return head + `<div class="sim-card"><p class="sim-top">비슷했던 내 출조 ${L.length}번 <span>· 평균 ${Math.round(T.reduce((a, x) => a + x.cd.tot, 0) / T.length)}마리</span></p>${why ? `<p class="sim-why">${why}</p>` : ''}${pick}${sink}<details class="sim-more"><summary>그날들 보기 <b>${T.length}번</b></summary><ul class="sim-list">${T.map(row).join('')}</ul></details></div>`;
     }
     // 선상 모드를 켤 때 한 줄
     function simLine() {
