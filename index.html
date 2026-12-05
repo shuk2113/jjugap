@@ -671,6 +671,9 @@ html.mv-on .app *{animation-play-state:paused !important} html.mv-hide .app{visi
 .mv-grp .n{flex:none; font-size:calc(11.5px * var(--k)); font-weight:600}
 .mv-grp svg{flex:none; width:15px; height:15px; transition:transform .2s} .mv-tg.fold .mv-grp svg{transform:rotate(-90deg)}
 .mv-tg.fold .mv-list{display:none}
+.mv-grpw{display:flex; align-items:center; gap:2px} .mv-grpw .mv-grp{flex:1; min-width:0}
+.mv-eye{flex:none; width:38px; height:34px; display:grid; place-items:center; border:0; border-radius:9px; background:none; color:var(--accent, #2F7DF6); -webkit-tap-highlight-color:transparent; touch-action:manipulation} .mv-eye svg{width:21px; height:21px}
+.mv-tg.off .mv-grp{opacity:.45} .mv-tg.off .mv-eye{color:var(--ink-2); opacity:.75}
 .mv-row{position:relative; overflow:hidden; border-radius:12px; touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:height .22s ease, opacity .22s ease, margin .22s ease}
 .mv-row.gone{height:0 !important; opacity:0; margin-bottom:-6px}
 .mv-trash{position:absolute; top:0; right:0; bottom:0; width:76px; display:grid; place-items:center; padding:0; border:0; border-radius:0 12px 12px 0; background:#E5484D; color:#fff; opacity:0; -webkit-tap-highlight-color:transparent}
@@ -4338,7 +4341,7 @@ const TideHarm = (() => {
     let isOpen = false, skipPop = false, W = 0, H = 0, dpr = 1;
     let onBoard = false, board = null, natStartT = 0, seaFrom = 0;   // 선상 모드 (지도 화면이 닫혀 있어도 켜져 있을 수 있다)
     let viewMode = false, dayFilter = null;   // '내 기록' 보기(선상 모드를 켜지 않고 지도만) · 그날 기록만 보기
-    const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id) && !(flt === 'today' && dayFilter == null && !isTodayTr(tripGroups().by.get(p.id).tr));   // '오늘만'이면 지난 기록은 누를 수도 없게   // 그날 · 지금 방식 기록만
+    const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id) && !boatHid(tripGroups().by.get(p.id).tr) && !(flt === 'today' && dayFilter == null && !isTodayTr(tripGroups().by.get(p.id).tr));   // '오늘만'이면 지난 기록은 누를 수도 없게   // 그날 · 지금 방식 기록만
     const kstDayOf = t => Math.floor((t + 9 * 3600000) / 86400000);
     let v = { lon: 126.4, lat: 36.45, s: 900 };          // 지도 가운데와 배율(1도당 화면 점 수)
     let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
@@ -5087,7 +5090,12 @@ const TideHarm = (() => {
       try { todayMul = infoAt(c, Date.now()).dd.name || ''; } catch (_) { todayMul = ''; }
       todayMulD = d; return todayMul;
     }
+    // 출조(날짜·배 줄)마다 지도에 보이기/숨기기 (눈 단추 · 사용자 2026-12-05) · 기록은 지우지 않음
+    const trBoat = tr => (tr.pts.find(p => p.boat) || {}).boat || '';
+    let boatOff = new Set(); try { boatOff = new Set(JSON.parse(localStorage.getItem('jjukgap-trip-off') || '[]')); } catch (_) {}
+    const boatHid = tr => boatOff.size > 0 && boatOff.has(tr.key);
     function fltOk(tr, i) {
+      if (boatHid(tr)) return false;
       if (dayFilter != null || flt === 'all') return true;
       if (isTodayTr(tr)) return true;   // 오늘 출조는 늘 또렷하게
       if (flt === 'today') return false;
@@ -5543,10 +5551,10 @@ const TideHarm = (() => {
       const depMarks = new Map();
       // 기록 정리: 고른 출조만 또렷하게, 나머지는 흐린 점 · 멀리 보면 가까운 것끼리 묶음 (오늘 출조와 고른 포인트의 출조는 늘 그대로)
       if (TG.list.length !== fltN || dayFilter !== fltDF) fltPaint(TG);
-      const shownS = new Set(); TG.list.forEach((tr, i) => { if (tr === selTr || fltOk(tr, i)) shownS.add(tr); });
+      const shownS = new Set(); TG.list.forEach((tr, i) => { if ((tr === selTr && !boatHid(tr)) || fltOk(tr, i)) shownS.add(tr); });
       if (shownS.size < TG.list.length) {
         ctx.save(); ctx.fillStyle = C.ink;
-        for (const tr of TG.list) { if (shownS.has(tr) || flt === 'today') continue; for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue; ctx.globalAlpha = 0.42; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 2 * Math.PI); ctx.fill(); } }
+        for (const tr of TG.list) { if (shownS.has(tr) || flt === 'today' || boatHid(tr)) continue; for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue; ctx.globalAlpha = 0.42; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 2 * Math.PI); ctx.fill(); } }
         ctx.restore();
       }
       clL = null; clIds = null; let clSet = null;
@@ -10554,8 +10562,9 @@ const TideHarm = (() => {
             + `<button class="mv-item" data-act="pick" data-id="${p.id}"><b>${tr.pts.length > 1 ? `<em class="mv-no" style="color:${tr.color};border-color:${tr.color}">${ti.n}</em>` : ''}${ampm(kstMin(p.t))} · ${esc(catchTxt(p))}${ti.best ? '<em class="mv-best">이날 최고</em>' : ''}${p.good ? '<em class="mv-goodt" title="잘 나온 곳">👍</em>' : ''}${p.auto ? '<em class="mv-autot">자동</em>' : ''}</b>`
             + `<span>${esc(whereTxt(p, TideHarm.STATIONS[p.port] ? p.port : nearest(p).k))} · ${p.mul} · 조류 ${pctTxt(p)}${p.wt == null ? '' : ` · 수온 ${p.wt.toFixed(1)}℃`}</span></button></li>`;
         }).join('');
-        return `<section class="mv-tg${fold ? ' fold' : ''}"><button class="mv-grp" data-act="fold" data-k="${esc(tr.key)}" aria-expanded="${!fold}">`
-          + `<i style="background:${tr.color}"></i><span class="t">${md(kstDay(first.t))} · ${tripTxt(first) || '배·출항지 기록 없음'}</span><span class="n">${tr.pts.length}곳 · ${tot}마리</span>${ICON_CHEV}</button>`
+        const off = boatHid(tr);
+        return `<section class="mv-tg${fold ? ' fold' : ''}${off ? ' off' : ''}"><div class="mv-grpw"><button class="mv-grp" data-act="fold" data-k="${esc(tr.key)}" aria-expanded="${!fold}">`
+          + `<i style="background:${tr.color}"></i><span class="t">${md(kstDay(first.t))} · ${tripTxt(first) || '배·출항지 기록 없음'}</span><span class="n">${tr.pts.length}곳 · ${tot}마리</span>${ICON_CHEV}</button><button type="button" class="mv-eye" data-act="boateye" data-b="${esc(tr.key)}" aria-pressed="${!off}" aria-label="${md(kstDay(first.t))} 출조 지도에 ${off ? '숨김 · 눌러서 보이기' : '보임 · 눌러서 숨기기'}">${off ? EYE_OFF : EYE_ON}</button></div>`
           + `<ul class="mv-list">${sumLi}${items}</ul></section>`;
       }).join('');
       const VN = TG.list.reduce((a, tr) => a + tr.pts.length, 0), spF = SPECIES[spNow()].full, hidTxt = TG.oth && !spAll ? `${spF} 기록만 · 다른 방식 ${TG.oth}곳 숨김` : '';
@@ -10574,6 +10583,8 @@ const TideHarm = (() => {
         + `<div class="mv-btns"><button data-act="back">닫기</button></div>`;
       panel.scrollTop = keepTop;
     }
+    const EYE_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+    const EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
     // ---------- 기록 설정: 포인트 목록 맨 아래 '기록 설정'을 누르면 열린다 · 설명은 한 줄, 긴 설명은 'ⓘ 자세히'를 눌러야 펼쳐진다
     const ICON_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5l1.6 1.2-1.8 3.1-1.9-.6a7.6 7.6 0 0 1-1.7 1l-.3 2H10.7l-.3-2a7.6 7.6 0 0 1-1.7-1l-1.9.6L5 14.7l1.6-1.2a7.4 7.4 0 0 1 0-2.9L5 9.3l1.8-3.1 1.9.6a7.6 7.6 0 0 1 1.7-1l.3-2h3.6l.3 2a7.6 7.6 0 0 1 1.7 1l1.9-.6 1.8 3.1-1.6 1.2a7.4 7.4 0 0 1 0 2.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     const ICON_MOVE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -10803,6 +10814,7 @@ const TideHarm = (() => {
     panel.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
       if (a === 'fold') return toggleFold(b);
+      if (a === 'boateye') { const k = b.dataset.b; if (boatOff.has(k)) boatOff.delete(k); else boatOff.add(k); try { localStorage.setItem('jjukgap-trip-off', JSON.stringify([...boatOff])); } catch (_) {} fltPaint(); showList(); draw(); const T = tripGroups().list.find(t => t.key === k); toast(`${T ? md(kstDay(T.pts[0].t)) + ' ' + (trBoat(T) || '') : ''} 출조 ${boatOff.has(k) ? '지도에서 숨겼어요' : '다시 보여요'}`.replace('  ', ' ')); return; }
       if (a === 'auto-tog') return setAuto(!autoOn);
       if (a === 'set-open') return showSet();
       if (a === 'book') return bookOpen(spNow());
