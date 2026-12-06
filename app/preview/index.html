@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<head>
 <meta name="robots" content="noindex,nofollow">
 <script>(function(){try{var P='pv2:',L=window.localStorage,S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
 if(!g.call(L,P+'__init')){var ks=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(k&&k.indexOf(P)!==0)ks.push(k);}ks.forEach(function(k){s.call(L,P+k,g.call(L,k));});s.call(L,P+'__init',String(Date.now()));}
@@ -12,6 +11,7 @@ function pos(){var s=(Date.now()-t0)/1000,v=0.25,d=v*s,la=36.3300+d*0.6/111195+(
 return{coords:{latitude:la,longitude:lo,accuracy:6,altitude:null,altitudeAccuracy:null,heading:null,speed:v+(Math.random()-.5)*.1},timestamp:Date.now()};}
 var W={},n=0;g.getCurrentPosition=function(ok){setTimeout(function(){ok(pos());},50);};
 g.watchPosition=function(ok){var id=++n;ok(pos());W[id]=setInterval(function(){ok(pos());},2000);return id;};
+g.clearWatch=function(id){clearInterval(W[id]);delete W[id];};}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D1819">
@@ -4355,7 +4355,7 @@ const TideHarm = (() => {
     const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id) && !boatHid(tripGroups().by.get(p.id).tr) && !(flt === 'today' && dayFilter == null && !isTodayTr(tripGroups().by.get(p.id).tr));   // '오늘만'이면 지난 기록은 누를 수도 없게   // 그날 · 지금 방식 기록만
     const kstDayOf = t => Math.floor((t + 9 * 3600000) / 86400000);
     let v = { lon: 126.4, lat: 36.45, s: 900 };          // 지도 가운데와 배율(1도당 화면 점 수)
-    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
+    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, focKey = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
     let landState = 'idle';
     let points = [], tripCache = null, goldOn = false;
     const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -5570,10 +5570,17 @@ const TideHarm = (() => {
       }
       clL = null; clIds = null; let clSet = null;
       { const R2 = clStep(TG, shownS, selTr, C, font); if (R2) { clSet = R2.set; clL = R2.list; clIds = R2.ids; } }
+      // 한 번에 출조 하나만 또렷하게 (사용자 2026-12-07: 전체가 복잡함) · 고른 출조는 포인트를 닫아도 유지
+      if (selTr) focKey = selTr.key;
+      const focOk = t => shownS.has(t) && !(clSet && clSet.has(t)) && !(dayFilter != null && kstDayOf(t.pts[0].t) !== dayFilter);
+      const focTr = selTr || drawOrder.find(t => t.key === focKey && focOk(t)) || [...drawOrder].reverse().find(focOk);
       for (const tr of drawOrder) {
         if (dayFilter != null && kstDayOf(tr.pts[0].t) !== dayFilter) continue;   // '이날 내 기록'이면 그날 것만
         if (!shownS.has(tr) || (clSet && clSet.has(tr))) continue;   // 흐린 점이나 묶음으로 그린 출조
-        const A = selTr && tr !== selTr ? 0.3 : 1;
+        if (tr !== focTr) {   // 다른 출조: 자기 색 작은 점만 (누르면 그 출조가 또렷해짐)
+          ctx.save(); for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; ctx.globalAlpha = 0.6; ctx.fillStyle = tr.color; ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fill(); ctx.globalAlpha = 0.9; ctx.lineWidth = 1.1; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); } ctx.restore(); continue;
+        }
+        const A = 1;
         const xy = tr.pts.map(p => { const [x, y] = toS(p.lon, p.lat), c = caughtOf(p); return { p, x, y, c, r: ptR(c) * zk + (p.id === selId ? 2 : 0), info: TG.by.get(p.id) }; });
         const p0 = xy[0], D0 = depPosOf(p0.p), dOk = D0 && distKm(D0, p0.p) < 80, [sx, sy] = dOk ? toS(D0.lon, D0.lat) : [p0.x, p0.y];
         const xs = [...xy.map(o => o.x), sx], ys = [...xy.map(o => o.y), sy];
