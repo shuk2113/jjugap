@@ -5573,7 +5573,7 @@ const TideHarm = (() => {
       // 한 번에 출조 하나만 또렷하게 (사용자 2026-12-07: 전체가 복잡함) · 고른 출조는 포인트를 닫아도 유지
       if (selTr) focKey = selTr.key;
       const focOk = t => shownS.has(t) && !(clSet && clSet.has(t)) && !(dayFilter != null && kstDayOf(t.pts[0].t) !== dayFilter);
-      const focTr = selTr || drawOrder.find(t => t.key === focKey && focOk(t)) || [...drawOrder].reverse().find(focOk);
+      const today0 = kstDayOf(Date.now()), focTr = selTr || drawOrder.find(t => t.key === focKey && focOk(t)) || [...drawOrder].reverse().find(t => focOk(t) && kstDayOf(t.pts[t.pts.length - 1].t) === today0);   // 처음엔 오늘 출조만 또렷하게 · 오늘 기록이 없으면 모두 작은 점 (사용자 2026-12-07: 최근 출조가 며칠 전·다른 지역일 수 있으니)
       focCur = focTr ? focTr.key : null;
       for (const tr of drawOrder) {
         if (dayFilter != null && kstDayOf(tr.pts[0].t) !== dayFilter) continue;   // '이날 내 기록'이면 그날 것만
