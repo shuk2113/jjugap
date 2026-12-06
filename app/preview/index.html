@@ -5581,7 +5581,7 @@ const TideHarm = (() => {
         if (!viewMode && tr !== focTr) {   // 다른 출조: 자기 색 작은 점만 (누르면 그 출조가 또렷해짐)
           ctx.save(); for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; ctx.globalAlpha = 0.6; ctx.fillStyle = tr.color; ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fill(); ctx.globalAlpha = 0.9; ctx.lineWidth = 1.1; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); } ctx.restore(); continue;
         }
-        const A = 1;
+        const A = viewMode && selTr && tr !== selTr ? 0.3 : 1;   // 내 기록: 고른 출조 말고는 흐리게 (예전 그대로)
         const xy = tr.pts.map(p => { const [x, y] = toS(p.lon, p.lat), c = caughtOf(p); return { p, x, y, c, r: ptR(c) * zk + (p.id === selId ? 2 : 0), info: TG.by.get(p.id) }; });
         const p0 = xy[0], D0 = depPosOf(p0.p), dOk = D0 && distKm(D0, p0.p) < 80, [sx, sy] = dOk ? toS(D0.lon, D0.lat) : [p0.x, p0.y];
         const xs = [...xy.map(o => o.x), sx], ys = [...xy.map(o => o.y), sy];
@@ -11151,6 +11151,7 @@ const TideHarm = (() => {
     // '내 기록'을 보다가 바로 출조 시작
     function goLive() {
       const wasOn = onBoard; viewMode = false; dayFilter = null; focKey = null;
+      if (wasOn && gps) setGps(`GPS ±${Math.round(gps.acc)}m · ${ampm(kstMin(gps.t))}`, gps.acc <= 50 ? 'ok' : 'warn');   // 기록 보기 안내 줄을 바로 GPS로
       boardOn(); startGps(); wakeOn(); paintView(); autoPill();
       mode = 'info'; selId = null; sheetDown(); paintPanel(true);
       if (me && !me.virtual) { follow = true; $('mv-me').classList.add('on'); fitMeAndPort(); }
