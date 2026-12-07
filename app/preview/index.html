@@ -5736,7 +5736,7 @@ const TideHarm = (() => {
       if (seaState !== 'loading' && (!SEA || Date.now() - seaAt > 20 * 60000 || (wantS && !seaS))) {
         seaState = 'loading';
         const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-        Promise.all([get('data/seagrid.json'), wantS ? get('data/seagrid-s.json') : null]).then(([a, b]) => {
+        Promise.all([get('/jjugap/data/seagrid.json'), wantS ? get('/jjugap/data/seagrid-s.json') : null]).then(([a, b]) => {
           let j = a && a.c && a.t0 ? a : null;
           if (b && b.c && b.t0) j = !j ? b : b.t0 === j.t0 ? { ...j, c: [...j.c, ...b.c] } : j;
           if (j) { SEA = j; seaAt = Date.now(); seaS = wantS && !!b; arrows = null; }
@@ -5755,7 +5755,7 @@ const TideHarm = (() => {
     function dpIndex() {
       if (dpiSt === 'loading' || (DPI && Date.now() - dpiAt < 6 * 3600000) || (dpiSt === 'err' && Date.now() - dpiAt < 60000)) return;
       dpiSt = 'loading'; dpiAt = Date.now();
-      const U = 'data/depth/index.json';
+      const U = '/jjugap/data/depth/index.json';
       new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('slow')), 5000);
         fetch(U, { cache: 'no-cache' }).then(r => { clearTimeout(t); if (!r.ok) throw new Error(r.status); res(r); }).catch(e => { clearTimeout(t); rej(e); }); })
         .then(async r => { const c = await dpBox(); if (c) c.put(U, r.clone()).catch(() => {}); return r.json(); })
@@ -5767,7 +5767,7 @@ const TideHarm = (() => {
     const dpDone = () => { clearTimeout(dpSoonT); dpSoonT = setTimeout(() => { if (DP_STY[mapSet.dp]) bkey = ''; draw(); if (isOpen && mode === 'info' && onBoard) paintPanel(true); }, 150); };   // 배 위 한 줄도 수심이 들어오면 바로   // 조각이 여러 개 들어와도 한 번에 다시 그리기
     const dpName = (ti, tj) => `${Math.round((DPI.lat0 + ti * DPI.tile) * 10)}_${Math.round((DPI.lon0 + tj * DPI.tile) * 10)}`;
     async function dpGet(nm, n) {   // 저장해 둔 조각 먼저, 없으면 받아서 저장
-      const U = `data/depth/${nm}.bin?n=${n}`, c = await dpBox();
+      const U = `/jjugap/data/depth/${nm}.bin?n=${n}`, c = await dpBox();
       let r = c && await c.match(U).catch(() => null);
       if (!r) { r = await fetch(U); if (!r.ok) throw new Error(r.status); if (c) await c.put(U, r.clone()).catch(() => {}); }
       return r;
