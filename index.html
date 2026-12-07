@@ -5093,13 +5093,13 @@ const TideHarm = (() => {
     const mapSet = (() => { const d = { cl: true, qz: true, zb: false, dp: 'off', dpMe: true }; try { return { ...d, ...(JSON.parse(localStorage.getItem(MAP_SET) || '{}') || {}) }; } catch (_) { return d; } })();
     const mapSetSave = () => { try { localStorage.setItem(MAP_SET, JSON.stringify(mapSet)); } catch (_) {} $('mv-map').classList.toggle('zbtn', !!mapSet.zb); };
     $('mv-map').classList.toggle('zbtn', !!mapSet.zb);
-    let flt = 'all'; try { const q = localStorage.getItem('jjukgap-map-flt'); if (['today', 'r3', 'mul', 'season', 'all'].includes(q)) flt = q; } catch (_) {}
+    let flt = 'all'; try { const q = localStorage.getItem('jjukgap-map-flt'); if (q === 'today') flt = q; } catch (_) {}   // 오늘만 · 전체 두 가지 (사용자 2026-12-07) · 예전에 고른 최근 3번·같은 물때·이맘때는 전체로
     let clL = null, clIds = null, fltN = -1, fltDF, todayMul = '', todayMulD = -1, fbEl = null, fmEl = null;
     const CL_S = 11000;   // 이보다 멀리 보면 묶음 (1km가 100px 남짓보다 작게 보일 때)
-    const FLTS = [['today', '오늘만'], ['r3', '최근 3번'], ['mul', '같은 물때'], ['season', '이맘때'], ['all', '전체']];   // 오늘만: 지난 기록은 흐린 점도 없이 숨김 (사용자 2026-12-02: 출조 중 예전 포인트가 거슬림)
+    const FLTS = [['today', '오늘만'], ['all', '전체']];   // 오늘만: 지난 기록은 흐린 점도 없이 숨김 (사용자 2026-12-02: 출조 중 예전 포인트가 거슬림)
     const FSHORT = { today: '오늘', r3: '최근3', mul: '물때', season: '이맘때', all: '전체' };
     const LAYER_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l8.4 4.4L12 12.4 3.6 8z"/><path d="M3.6 12.2l8.4 4.4 8.4-4.4"/><path d="M3.6 16.2l8.4 4.4 8.4-4.4" opacity=".55"/></g></svg>';
-    const fltName = k => k === 'mul' ? `같은 물때${todayMul ? ' ' + todayMul : ''}` : (FLTS.find(o => o[0] === k) || FLTS[4])[1];
+    const fltName = k => k === 'mul' ? `같은 물때${todayMul ? ' ' + todayMul : ''}` : (FLTS.find(o => o[0] === k) || FLTS[1])[1];
     const mulCache = new Map();
     const trMul = tr => { let m = mulCache.get(tr.key); if (m == null) { const p = tr.pts[0]; m = p.mul || ''; if (!m) { try { m = infoAt(p, p.t).dd.name || ''; } catch (_) { m = ''; } } mulCache.set(tr.key, m); } return m; };
     const doyOf = t => { const d = new Date(t + 9 * 3600000); return Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000); };
@@ -5146,7 +5146,7 @@ const TideHarm = (() => {
         : k === 'r3' ? `최근 출조 ${Math.min(3, TG.list.length)}번만 또렷하게 · 흐린 점은 톡 하면 보여요`
         : k === 'mul' ? (!todayMul ? '오늘 물때를 알 수 없어요' : n ? `오늘과 같은 ${todayMul}에 나간 출조 ${n}번` : `${todayMul}에 나간 출조는 아직 없어요`)
         : k === 'season' ? (n ? `해마다 이맘때(앞뒤 2주) 출조 ${n}번` : '이맘때 출조는 아직 없어요')
-        : `전체 출조 ${TG.list.length}번${mapSet.cl ? ' · 멀리 보면 묶여요' : ''}`);
+        : `전체 출조 ${TG.list.length}번`);
       if (n) fitPts(L.flatMap(t => t.pts));
       draw();
     }
@@ -5161,7 +5161,6 @@ const TideHarm = (() => {
         d.innerHTML = '<h4>지도에 또렷하게 보일 기록</h4>' + FLTS.map(([k, n]) => `<button type="button" class="fo${k === flt ? ' on' : ''}" role="radio" aria-checked="${k === flt}" data-f="${k}"><b>${n}${k === 'mul' && todayMul ? ` <em>${esc(todayMul)}</em>` : ''}</b><small>${esc(DESC[k])}</small><i aria-hidden="true">${k === flt ? '✓' : ''}</i></button>`).join('')
           + (flt === 'all' ? '' : flt === 'today' ? '<p>지난 기록은 숨겨져요 · 다시 보려면 다른 걸 고르세요</p>' : '<p>고르지 않은 기록은 흐린 점으로 남아요</p>')
           + (TG.oth ? `<button type="button" class="mv-sw${spAll ? ' on' : ''}" data-sw="sp" role="switch" aria-checked="${spAll}"><span><b>다른 방식 기록도 보기</b><small>${SPECIES[spNow()].full} 말고 ${TG.oth}곳 · 지도를 닫으면 꺼져요</small></span><i></i></button>` : '')
-          + `<button type="button" class="mv-sw${mapSet.cl ? ' on' : ''}" data-sw="cl" role="switch" aria-checked="${!!mapSet.cl}"><span><b>멀리 보면 묶기</b><small>멀리 볼 때 가까운 기록을 동그라미로</small></span><i></i></button>`
           + `<button type="button" class="lnk" data-sty="1">지도 모양 <span><em>${esc(styName(mapSty))}</em> ›</span></button>`
           + '<button type="button" class="lnk" data-more="1">지도 설정 더 보기 <span aria-hidden="true">›</span></button>';
       };
@@ -5178,7 +5177,6 @@ const TideHarm = (() => {
           if (mode === 'list') showList();
           toast(spAll ? '다른 방식 기록도 함께 보여요 · 지도를 닫으면 다시 꺼져요' : `${SPECIES[spNow()].full} 기록만 보여요`); draw(); return;
         }
-        if (e.target.closest('[data-sw]')) { mapSet.cl = !mapSet.cl; mapSetSave(); paint(); toast(mapSet.cl ? '멀리 보면 가까운 기록끼리 묶여요' : '멀리 봐도 묶지 않아요'); draw(); return; }
         if (e.target.closest('[data-sty]')) { fltMenuOff(); styOpen(); return; }
         if (e.target.closest('[data-more]')) { fltMenuOff(); showSet(); requestAnimationFrame(() => { const h = [...panel.querySelectorAll('.mv-setg')].find(x => x.textContent === '지도'); if (h) panel.scrollTop = Math.max(0, h.offsetTop - 56); }); }
       });
@@ -5223,7 +5221,7 @@ const TideHarm = (() => {
     function clStep(TG, shownS, selTr, C, font) {
       if (!interacting) {
         const T = TG.list.filter(tr => shownS.has(tr) && tr !== selTr && !isTodayTr(tr));
-        const on = mapSet.cl && dayFilter == null && v.s < CL_S && T.length >= 4, L = on ? Math.floor(Math.log2(v.s / CL_S)) : 0;
+        const on = false && dayFilter == null   /* 멀리 보면 묶기 뺌 (사용자 2026-12-07: 포인트마다 마릿수를 안 적으면 0으로 나와 의미 없음) */ && v.s < CL_S && T.length >= 4, L = on ? Math.floor(Math.log2(v.s / CL_S)) : 0;
         const key = on ? L + '|' + T.map(t => t.key + ':' + t.pts.length + ':' + t.pts.reduce((a, q) => a + caughtOf(q), 0)).join(',') : '';
         if (key !== (clCur ? clCur.key : '')) { clPrev = clCur; clCur = on ? Object.assign(clBuild(T, L), { key }) : null; clT0 = performance.now(); }
       }
@@ -10640,7 +10638,6 @@ const TideHarm = (() => {
         + `<div class="mv-dset"><div class="h"><b>수심 색칠</b><small>국립해양조사원 수심 · 서해 중부(인천~군산·부안 앞바다)</small></div><div class="mv-dseg" role="group" aria-label="수심 색칠">${DP_OPTS.map(([k, n]) => `<button type="button" data-act="dp-sty" data-v="${k}" class="${(mapSet.dp || 'off') === k ? 'on' : ''}" aria-pressed="${(mapSet.dp || 'off') === k}">${n}</button>`).join('')}</div>${dpKeyHtml(mapSet.dp)}</div>`
         + sw('chg-tog', !mapSet.chgOnce, '야광은 올릴 때마다 충전', '켜면 늘 막 충전한 밝기로 · 끄면 처음 한 번만', 'chg', '에기 추천에서 야광 밝기를 어떻게 셈할지예요. 켜 두면 채비를 올릴 때마다 축광기로 충전한다고 보고, 늘 막 충전한 밝기(충전 뒤 10분쯤)로 셈해요. 끄면 낚시 시작 때 한 번만 충전했다고 보고 시간이 지날수록 약해지게 셈해요.')
         + sw('dpme-tog', mapSet.dpMe !== false, '내 위치 수심 숫자', '선상 모드에서 파란 점 옆에 ‘약 7m’', 'dpme', '선상 모드에서 GPS로 움직일 때 내 위치 옆에 지금 수심을 작게 보여요. 지도를 꾹 누르면 그 자리 수심이 말풍선으로 떠요. 지도 수심(평균 물높이 기준)에 지금 물 높이를 더한 값이에요. 국립해양조사원 격자 수심(150m 간격)이라 작은 여는 안 보이고, 덕적도 위쪽~연평도 쪽은 자료가 없어요. 해도가 아니니 항해·안전에는 쓰지 마세요.')
-        + sw('mapcl-tog', mapSet.cl, '멀리 보면 묶기', '멀리 볼 때 가까운 기록을 동그라미 하나로', 'mapcl', '출조가 4번 넘게 보일 때 지도를 멀리 보면, 가까운 포인트끼리 동그라미 하나로 묶고 총 마릿수를 적어요. 제일 많이 잡은 곳은 금색이에요. 동그라미를 톡 하면 그 자리로 확대돼요. 끄면 멀리 볼 때도 경로와 포인트가 그대로 보여요.')
         + sw('mapqz-tog', mapSet.qz, '한 손 확대·축소', '두 번 톡 한 뒤 위아래로 끌기', 'mapqz', '지도를 톡 한 번 누르고, 바로 한 번 더 누른 채 손가락을 떼지 않고 아래로 끌면 확대, 위로 끌면 축소돼요. 끄면 두 번 톡은 확대만 해요.')
         + sw('mapzb-tog', mapSet.zb, '+ − 단추 보이기', '오른쪽에 확대·축소 단추', 'mapzb', '지도 오른쪽에 확대(+)·축소(−) 단추를 보여요. 손가락으로 확대·축소하는 것보다 단추가 편할 때 켜요.')
         + `</div>`
@@ -10859,7 +10856,7 @@ const TideHarm = (() => {
       if (a === 'dp-sty') { mapSet.dp = DP_STY[b.dataset.v] ? b.dataset.v : 'off'; mapSetSave(); bkey = ''; draw(); return showSet(); }
       if (a === 'chg-tog') { mapSet.chgOnce = !mapSet.chgOnce; mapSetSave(); gdG = null; try { guideCalc(true); } catch (_) {} return showSet(); }
       if (a === 'dpme-tog') { mapSet.dpMe = mapSet.dpMe === false; mapSetSave(); draw(); return showSet(); }
-      if (a === 'mapcl-tog' || a === 'mapqz-tog' || a === 'mapzb-tog') { const k = a.slice(3, 5); mapSet[k] = !mapSet[k]; mapSetSave(); draw(); return showSet(); }
+      if (a === 'mapqz-tog' || a === 'mapzb-tog') { const k = a.slice(3, 5); mapSet[k] = !mapSet[k]; mapSetSave(); draw(); return showSet(); }
       if (a === 'bubble-tog') { try { NAT.setBubble(!natBubble()); } catch (_) {} return setTimeout(refreshList, 300); }
       if (a === 'move') return showMove();
       if (a === 'app-upd') { try { NAT.update(); } catch (_) {} return; }
