@@ -5250,15 +5250,15 @@ const TideHarm = (() => {
       flyTo((w + e) / 2, (a + b) / 2, s, top + hh / 2);
     }
     // ---------- 지도 모양: 기본 + 열두 가지 (설정 > 지도 · 겹친 종이 창에서 고른다 · 이 폰에 기억)
-    const STYS = [['base', '기본', '#A6C9D3', '#F2D9BF'], ['water', '그림책 수채화', '#D3ECF4', '#FADABA'], ['note', '공책 낙서', '#FDFCF4', '#FFEC3C'], ['pencil', '연필 스케치', '#FAFAF7', '#FFFFFF'], ['ink', '한지 수묵', '#F3EDE0', '#E4DCC8'], ['grid', '모눈 해도', '#F5F9FC', '#E3EBF1'], ['pastel', '색연필 파스텔', '#E6F3F2', '#F7EBDB'], ['mono', '신문 망점', '#F1EFEA', '#D8D4CB']];   // 포인트가 잘 보이는 밝은 모양만 (사용자 2026-12-07)
+    const STYS = [['base', '기본', '#A6C9D3', '#F2D9BF'], ['water', '그림책 수채화', '#D3ECF4', '#FADABA'], ['note', '공책 낙서', '#FDFCF4', '#FFEC3C'], ['pencil', '연필 스케치', '#E8EEF2', '#FFFFFF'], ['ink', '한지 수묵', '#ECEEE8', '#E0D2B4'], ['grid', '모눈 해도', '#EFF6FC', '#EFE6D3'], ['pastel', '색연필 파스텔', '#DCEFEE', '#F8E4CC'], ['mono', '신문 망점', '#F1EFEA', '#C9C4B9']];   // 포인트가 잘 보이는 밝은 모양만 (사용자 2026-12-07)
     const STY_VARS = {
       base: { sea: '#2B4A55', shallow: 'rgba(170,222,230,.12)', land: '#5A574D', shade: 'rgba(0,0,0,.16)', coast: '#86816F', flat: '#2E4A4C', isl: '#DAD9CF', bay: '#A3D8E0', lab: '#D3DEDA', cur: '#8EE3E8', port: '#E2ECE8', card: '#132223', ink: '#E2ECE8' },
       water: { sea: '#D3ECF4', land: '#FADABA', lab: '#6A4B3A', isl: '#7A5A45', bay: '#3D7C95', cur: '#3D7C95', port: '#6A4B3A', card: '#F8FBF8', ink: '#12282A' },
-      pencil: { sea: '#FAFAF7', land: '#FFFFFF', lab: '#3A3A3A', isl: '#3A3A3A', bay: '#5A6B78', cur: '#5A6B78', port: '#333333', card: '#F8FBF8', ink: '#12282A' },
-      ink: { sea: '#F3EDE0', land: '#E4DCC8', lab: '#2B2620', isl: '#2B2620', bay: '#55606A', cur: '#55606A', port: '#2B2620', card: '#F8FBF8', ink: '#12282A' },
-      grid: { sea: '#F5F9FC', land: '#E3EBF1', lab: '#1F3A5A', isl: '#1F3A5A', bay: '#2F5D8A', cur: '#2F5D8A', port: '#1F3A5A', card: '#F8FBF8', ink: '#12282A' },
-      pastel: { sea: '#E6F3F2', land: '#F7EBDB', lab: '#6B5444', isl: '#6B5444', bay: '#4F8A88', cur: '#4F8A88', port: '#6B5444', card: '#F8FBF8', ink: '#12282A' },
-      mono: { sea: '#F1EFEA', land: '#D8D4CB', lab: '#1A1A1A', isl: '#1A1A1A', bay: '#444444', cur: '#444444', port: '#1A1A1A', card: '#F8FBF8', ink: '#12282A' },
+      pencil: { sea: '#E8EEF2', land: '#FFFFFF', lab: '#3A3A3A', isl: '#3A3A3A', bay: '#5A6B78', cur: '#5A6B78', port: '#333333', card: '#F8FBF8', ink: '#12282A' },
+      ink: { sea: '#ECEEE8', land: '#E0D2B4', lab: '#2B2620', isl: '#2B2620', bay: '#55606A', cur: '#55606A', port: '#2B2620', card: '#F8FBF8', ink: '#12282A' },
+      grid: { sea: '#EFF6FC', land: '#EFE6D3', lab: '#1F3A5A', isl: '#1F3A5A', bay: '#2F5D8A', cur: '#2F5D8A', port: '#1F3A5A', card: '#F8FBF8', ink: '#12282A' },
+      pastel: { sea: '#DCEFEE', land: '#F8E4CC', lab: '#6B5444', isl: '#6B5444', bay: '#4F8A88', cur: '#4F8A88', port: '#6B5444', card: '#F8FBF8', ink: '#12282A' },
+      mono: { sea: '#F1EFEA', land: '#C9C4B9', lab: '#1A1A1A', isl: '#1A1A1A', bay: '#444444', cur: '#444444', port: '#1A1A1A', card: '#F8FBF8', ink: '#12282A' },
       note: { sea: '#FDFCF4', land: '#FFEC3C', lab: '#2D3A8C', isl: '#2D3A8C', bay: '#2D4DB3', cur: '#2D4DB3', port: '#2D3A8C', card: '#F8FBF8', ink: '#12282A' } };
     let mapSty = STYS.some(o => o[0] === mapSet.sty) ? mapSet.sty : 'base';
     const styName = k => (STYS.find(o => o[0] === k) || STYS[0])[1];
@@ -5372,43 +5372,43 @@ const TideHarm = (() => {
         g.strokeStyle = 'rgba(120,90,70,.55)'; zEach(g, (z, a) => { g.lineWidth = Math.max(0.9 * z, 0.5) * U; g.stroke(coastP); g.save(); g.translate(0.8 * z * U, -0.6 * z * U); g.globalAlpha = 0.35 * a; g.stroke(coastP); g.restore(); }, 1);
         if (waterP) { g.fillStyle = '#C6E6F2'; g.fill(waterP, 'evenodd'); }
       } else if (MS === 'pencil') {
-        scr(); full('#FAFAF7');
+        scr(); full('#E8EEF2');
         yield* cells(40, (x, y, h, lat, lon) => { if (h % 3 || onLand(lat, lon) === true) return; g.strokeStyle = 'rgba(90,90,90,.16)'; g.lineWidth = 0.9; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - 7 + k * 3, y + 5); g.lineTo(x - 1 + k * 3, y - 5); g.stroke(); } });
-        yield; geo(); g.strokeStyle = 'rgba(80,80,80,.10)'; zStroke(g, coastP, 10 * U);
+        yield; geo(); g.strokeStyle = 'rgba(255,255,255,.75)'; zStroke(g, coastP, 10 * U);
         if (flatP) { g.fillStyle = 'rgba(200,200,195,.45)'; g.fill(flatP, 'evenodd'); }
         g.fillStyle = '#FFFFFF'; g.fill(landP, 'evenodd');
         g.save(); g.clip(landP, 'evenodd'); scr(); patFill(g, R, 'pencil', 9, 9, q => { q.strokeStyle = 'rgba(70,70,70,.16)'; q.lineWidth = 0.8; q.beginPath(); q.moveTo(0, 9); q.lineTo(9, 0); q.stroke(); }); g.restore(); geo();
         g.strokeStyle = '#4A4A4A'; zEach(g, (z, a) => { g.lineWidth = Math.max(1.1 * z, 0.5) * U; g.stroke(coastP); g.save(); g.translate(0.9 * z * U, 0.6 * z * U); g.globalAlpha = 0.35 * a; g.stroke(coastP); g.restore(); }, 1);
-        if (waterP) { g.fillStyle = '#FAFAF7'; g.fill(waterP, 'evenodd'); g.stroke(waterP); }
+        if (waterP) { g.fillStyle = '#E8EEF2'; g.fill(waterP, 'evenodd'); g.stroke(waterP); }
       } else if (MS === 'ink') {
-        scr(); full('#F3EDE0');
+        scr(); full('#ECEEE8');
         yield* cells(22, (x, y, h) => { if (h % 4) return; g.strokeStyle = 'rgba(150,130,100,.16)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x - 4, y); g.quadraticCurveTo(x, y - 2 + (h % 5), x + 5, y + 1); g.stroke(); });
         yield; geo(); g.strokeStyle = 'rgba(40,36,30,.05)'; zStroke(g, coastP, 26 * U); g.strokeStyle = 'rgba(40,36,30,.07)'; zStroke(g, coastP, 14 * U); g.strokeStyle = 'rgba(40,36,30,.10)'; zStroke(g, coastP, 6 * U);
         if (flatP) { g.fillStyle = 'rgba(205,195,170,.6)'; g.fill(flatP, 'evenodd'); }
-        g.fillStyle = '#E4DCC8'; g.fill(landP, 'evenodd');
+        g.fillStyle = '#E0D2B4'; g.fill(landP, 'evenodd');
         g.strokeStyle = '#2B2620'; zStroke(g, coastP, 1.5 * U, 0.5 * U);
-        if (waterP) { g.fillStyle = '#F3EDE0'; g.fill(waterP, 'evenodd'); }
+        if (waterP) { g.fillStyle = '#ECEEE8'; g.fill(waterP, 'evenodd'); }
       } else if (MS === 'grid') {
-        scr(); full('#F5F9FC');
+        scr(); full('#EFF6FC');
         gridLines(g, 24, 'rgba(70,130,190,.16)', true);
-        yield; geo(); ring('rgba(31,58,90,.22)', 9, '#F5F9FC'); ring('rgba(31,58,90,.12)', 17, '#F5F9FC');
+        yield; geo(); ring('rgba(31,58,90,.22)', 9, '#EFF6FC'); ring('rgba(31,58,90,.12)', 17, '#EFF6FC');
         if (flatP) { g.fillStyle = 'rgba(214,224,230,.9)'; g.fill(flatP, 'evenodd'); }
-        g.fillStyle = '#E3EBF1'; g.fill(landP, 'evenodd'); g.strokeStyle = '#1F3A5A'; zStroke(g, coastP, 1.2 * U, 0.5 * U);
-        if (waterP) { g.fillStyle = '#F5F9FC'; g.fill(waterP, 'evenodd'); g.stroke(waterP); }
+        g.fillStyle = '#EFE6D3'; g.fill(landP, 'evenodd'); g.strokeStyle = '#1F3A5A'; zStroke(g, coastP, 1.2 * U, 0.5 * U);
+        if (waterP) { g.fillStyle = '#EFF6FC'; g.fill(waterP, 'evenodd'); g.stroke(waterP); }
       } else if (MS === 'pastel') {
-        scr(); full('#E6F3F2');
+        scr(); full('#DCEFEE');
         yield* cells(44, (x, y, h, lat, lon) => { if (h % 3 === 0 || onLand(lat, lon) === true) return; g.strokeStyle = 'rgba(110,190,185,.22)'; g.lineWidth = 2; g.lineCap = 'round'; for (let k = 0; k < 2; k++) { g.beginPath(); g.moveTo(x - 8 + k * 5, y + 4); g.lineTo(x + 3 + k * 5, y - 5); g.stroke(); } });
         yield; geo(); g.strokeStyle = 'rgba(255,255,255,.7)'; zStroke(g, coastP, 9 * U);
         if (flatP) { g.fillStyle = 'rgba(245,225,195,.85)'; g.fill(flatP, 'evenodd'); }
-        g.fillStyle = '#F7EBDB'; g.fill(landP, 'evenodd');
+        g.fillStyle = '#F8E4CC'; g.fill(landP, 'evenodd');
         g.strokeStyle = 'rgba(200,150,110,.75)'; zEach(g, z => { g.lineWidth = Math.max(1.6 * z, 0.5) * U; for (const [dx, dy] of [[0, 0], [0.7, -0.5]]) { g.save(); g.translate(dx * z * U, dy * z * U); g.stroke(coastP); g.restore(); } }, 1);
-        if (waterP) { g.fillStyle = '#E6F3F2'; g.fill(waterP, 'evenodd'); }
+        if (waterP) { g.fillStyle = '#DCEFEE'; g.fill(waterP, 'evenodd'); }
       } else if (MS === 'mono') {
         scr(); full('#F1EFEA');
         patFill(g, R, 'mono', 6, 6, q => { q.fillStyle = 'rgba(60,60,60,.13)'; q.beginPath(); q.arc(3, 3, 0.9, 0, 7); q.fill(); });
         yield; geo(); g.fillStyle = 'rgba(0,0,0,.18)'; zEach(g, z => { g.save(); g.translate(2 * z * U, 2 * z * U); g.fill(landP, 'evenodd'); g.restore(); }, 1);
         if (flatP) { g.fillStyle = '#E6E3DC'; g.fill(flatP, 'evenodd'); }
-        g.fillStyle = '#D8D4CB'; g.fill(landP, 'evenodd'); g.strokeStyle = '#1A1A1A'; zStroke(g, coastP, 1.6 * U, 0.5 * U);
+        g.fillStyle = '#C9C4B9'; g.fill(landP, 'evenodd'); g.strokeStyle = '#1A1A1A'; zStroke(g, coastP, 1.6 * U, 0.5 * U);
         if (waterP) { g.fillStyle = '#F1EFEA'; g.fill(waterP, 'evenodd'); g.stroke(waterP); }
       } else if (MS === 'note') {
         scr(); full('#FDFCF4');
