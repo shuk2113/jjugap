@@ -351,7 +351,7 @@ html.mv-on .app *{animation-play-state:paused !important} html.mv-hide .app{visi
 /* 이 일대 지난 기록: 지도 아래 판 바로 위 조용한 한 줄 (누르면 화면 전체 카드) */
 .mv-area{position:absolute; left:10px; bottom:42px; z-index:1; transform:translate3d(0,calc(-1 * var(--sheet-h, 0px)),0); transition:transform .28s cubic-bezier(.2,.85,.25,1); max-width:calc(100% - 104px); display:flex; align-items:center; gap:6px; min-height:36px; padding:6px 12px 6px 10px; border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--ink); font:inherit; font-size:calc(12.5px * var(--k)); font-weight:700; text-align:left; box-shadow:0 4px 14px rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent}
 .mv-area span{display:flex; flex-direction:column; min-width:0} .mv-area b, .mv-area small{overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .mv-area b{font-weight:800} .mv-area small{font-size:calc(12px * var(--k)); font-weight:700; color:var(--accent, #2F7DF6)} .mv-area i{flex:none; font-style:normal; color:var(--ink-2)}
-.mv-area small.warn{color:var(--strong)} .gspd.est{opacity:.55} .mv-plan{bottom:42px; padding:0; gap:0; overflow:hidden} .mv-plan .gd-main{flex:1; min-width:0; display:flex; align-items:center; gap:6px; min-height:40px; padding:6px 8px 6px 10px; border:0; background:none; color:inherit; font:inherit; text-align:left; -webkit-tap-highlight-color:transparent} .mv-plan .gd-off{flex:none; align-self:stretch; width:38px; display:grid; place-items:center; border:0; border-left:1px solid var(--line); background:none; color:var(--ink-2); padding:0} .mv-plan .gd-off svg{width:17px; height:17px} .mv-plan .gd-off[hidden]{display:none} .mv-plan.sw .gd-main{min-height:38px; padding:5px 12px 5px 10px} .mv-plan .gp{display:flex !important; flex-direction:row !important; align-items:center; gap:7px} .mv-plan .gp b.pk{font-size:calc(15px * var(--k))} .mv-plan .gsw{display:inline-flex; border-radius:7px} .mv-plan .gsw .pl-sw{width:26px; height:13px; margin:0} .mv-plan .gsw.gl{box-shadow:0 0 0 2px rgba(182,240,58,.6)} .mv-plan .gsw.kei{box-shadow:0 0 0 2px rgba(120,150,255,.6)} .mv-plan .mv-plan .gp .gspd{display:inline-flex !important; flex-direction:row !important} .gspd{display:inline-flex; align-items:center; gap:3px; padding-left:7px; border-left:1px solid rgba(255,255,255,.18); font-size:calc(11.5px * var(--k)); font-weight:800; color:var(--ink-2); white-space:nowrap}
+.mv-area small.warn{color:var(--strong)} .gspd.est{opacity:.55} .gspd.pv small{font-size:.78em; opacity:.75; margin-left:3px; font-weight:600} .mv-plan{bottom:42px; padding:0; gap:0; overflow:hidden} .mv-plan .gd-main{flex:1; min-width:0; display:flex; align-items:center; gap:6px; min-height:40px; padding:6px 8px 6px 10px; border:0; background:none; color:inherit; font:inherit; text-align:left; -webkit-tap-highlight-color:transparent} .mv-plan .gd-off{flex:none; align-self:stretch; width:38px; display:grid; place-items:center; border:0; border-left:1px solid var(--line); background:none; color:var(--ink-2); padding:0} .mv-plan .gd-off svg{width:17px; height:17px} .mv-plan .gd-off[hidden]{display:none} .mv-plan.sw .gd-main{min-height:38px; padding:5px 12px 5px 10px} .mv-plan .gp{display:flex !important; flex-direction:row !important; align-items:center; gap:7px} .mv-plan .gp b.pk{font-size:calc(15px * var(--k))} .mv-plan .gsw{display:inline-flex; border-radius:7px} .mv-plan .gsw .pl-sw{width:26px; height:13px; margin:0} .mv-plan .gsw.gl{box-shadow:0 0 0 2px rgba(182,240,58,.6)} .mv-plan .gsw.kei{box-shadow:0 0 0 2px rgba(120,150,255,.6)} .mv-plan .mv-plan .gp .gspd{display:inline-flex !important; flex-direction:row !important} .gspd{display:inline-flex; align-items:center; gap:3px; padding-left:7px; border-left:1px solid rgba(255,255,255,.18); font-size:calc(11.5px * var(--k)); font-weight:800; color:var(--ink-2); white-space:nowrap}
 .pl-hh .spd, .pl-hr .spd{display:flex; flex-direction:column; align-items:center; gap:3px} .spd small{color:var(--ink-2); font-size:calc(10px * var(--k))}
 .gd2{padding:4px 2px 8px} .gd2 .pl-hours{gap:0} .gd2 .pl-wb, .gd2 .pl-hours .why{display:none} .gd2-detbox{position:relative; margin-top:12px; padding:12px 10px 6px; border-radius:16px; background:rgba(47,125,246,.07)} .gd2-detbox::before{content:''; position:absolute; top:-9px; left:calc(25% - 9px); border:9px solid transparent; border-top:0; border-bottom-color:rgba(47,125,246,.07)} .gd2-dett{margin:0 4px 8px; font-size:14px; font-weight:800; color:var(--accent, #2F7DF6)} .gd2-dett small{font-weight:400; color:var(--ink-2)} .gd2 [data-pl=gdet][aria-pressed=true]{background:rgba(47,125,246,.07)} .gd2 .pl-hr2, .gd2 .pl-hr2.on{border:0; border-radius:0; background:none; border-bottom:1px solid var(--line)} .gd2 .pl-hr2:last-child{border-bottom:0} .gd2 .pl-hr2.on{background:var(--card); border-radius:12px; border-bottom-color:transparent} .gd2-k{margin:14px 2px 8px; font-size:14px; color:var(--ink-2)} .gd2-pair{display:flex; gap:10px}
 .gd2-egi{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 6px; border-radius:16px; background:var(--well)} .gd2-sw{--k:2.6; display:flex} .gd2-egi b{font-size:18px; text-align:center} .gd2-egi em{font-style:normal; font-size:12.5px; padding:2px 9px; border-radius:9px; background:color-mix(in srgb, var(--acc) 18%, transparent)} .gd2-egi em.no{background:transparent; color:var(--ink-2)}
@@ -6952,7 +6952,7 @@ const TideHarm = (() => {
       if (s.live && s.live.h === x.h && s.live.sk) { const q = s.live.sk, heavy = q.cur && q.std && q.cur >= q.std, light = q.cur && q.std && q.cur < q.ho * 0.9;
         // 선장님이 정한 호수(단 봉돌)가 앱 최소보다 무거우면 단 호수를 크게 · 앱 셈은 참고로 (사용자 2026-11-23: 선장은 16호, 앱은 12호만 나오면 헷갈림)
         const opts = [...new Set([...skOpts(), 12, 14, 15, 16, 18, 20, 25, ...(q.cur ? [q.cur] : [])])].filter(n => n > 0).sort((a, b) => a - b); s.skOptsNow = opts; s.skCur = q.cur;
-        h += `<div class="pl-dg"><div class="pl-dt wide live"><small>${q.b ? `지금 배 위 (GPS ${q.b.win}분으로 셈)` : '지금 배 위 (조류로 짐작 · 흐르기 시작하면 2~5분 뒤 GPS로)'}</small><b>${plDot(q.vcat)}<button type="button" class="pl-skbig" data-pl="skpick" aria-label="단 봉돌 고르기">${heavy ? q.cur + '호' : q.std ? q.std + '호' : '40호↑'}<i class="pl-pen" aria-hidden="true">✎</i></button><span style="white-space:nowrap">· 바닥 초속 ${q.v.toFixed(2)}m</span></b>`
+        h += `<div class="pl-dg"><div class="pl-dt wide live"><small>${q.b ? `지금 배 위 (GPS ${q.b.win}분으로 셈)` : q.pv ? '지금 배 위 · 속도는 휴대폰 속도로 먼저 (재는 중 · 봉돌은 2~5분 뒤 GPS로)' : '지금 배 위 (조류로 짐작 · 흐르기 시작하면 2~5분 뒤 GPS로)'}</small><b>${plDot(q.vcat)}<button type="button" class="pl-skbig" data-pl="skpick" aria-label="단 봉돌 고르기">${heavy ? q.cur + '호' : q.std ? q.std + '호' : '40호↑'}<i class="pl-pen" aria-hidden="true">✎</i></button><span style="white-space:nowrap">· 바닥 초속 ${q.v.toFixed(2)}m</span></b>`
           + `<span>${heavy ? `${q.cur}호 단 채 · 줄이 똑바로 내려가요 (똑바로 내려가는 가장 가벼운 무게 ${q.std}호) · ` : light ? `지금 단 ${q.cur}호는 줄이 비스듬히 나가 엉킬 수 있어요 → ${q.std}호면 똑바로 · ` : !q.std ? '배가 너무 빨리 흘러 40호로도 줄이 비스듬히 나가요 · ' : '줄이 똑바로 내려가는 가장 가벼운 무게 · '}에기는 배 속도로 지나가요 · ${esc(SK_VTXT[s.sp === 'gp' ? 'gp' : 'jj'][q.vcat].split(' · ')[0])}${skStopTxt(q.v)}</span>`
           + `${q.cur ? '' : '<em class="pl-wchint">호수를 눌러 단 봉돌 넣기</em>'}</div>`
           + `<div class="pl-dt wide"><small>방법 (가설)</small><span>${esc(SK_METH[s.sp === 'gp' ? 'gp' : 'jj'][q.vcat])}</span></div></div>`; }
@@ -7038,31 +7038,49 @@ const TideHarm = (() => {
     function planPaintMain() { try { window.jjugapPlanPaint && window.jjugapPlanPaint(); } catch (_) {} }
     window.jjugapPlan = planHTML; window.jjugapPlanOpen = n => planOpen(n);
     // ---------- 배 위 한 줄 (선상 모드 지도): 이 시간 계획 + 지금 실제로 배가 흐르는 속도(GPS)로 다시 셈한 봉돌
+    let bvWhy = '', bvErr = null;   // 위치로 못 잰 이유·가장 작은 오차 (기록용)
     function boatVel() {   // GPS 위치로 직선을 맞춘 배 속도 (사용자 2026-11-27 최종안): 2분부터 재고, 믿을 만하지 않으면 3·4·5분까지 늘림 · 그래도 안 되면 없음(조류로 짐작)
+      bvWhy = 'off'; bvErr = null;
       if (!onBoard || !me || me.virtual || !autoOn) return null;
       const t = Date.now(); let k = track.length - 1; while (k > 0 && !track[k - 1].run) k--;   // 마지막으로 달린 뒤부터만
       if (track[k] && track[k].run) k++;
       const T = track.slice(k), S = T.filter(q => q.spd != null && t - q.t <= 60000), dop = S.length >= 5 ? S.reduce((u, q) => u + q.spd, 0) / S.length : null;
       for (const W of [120, 180, 240, 300]) {
-        const Q = T.filter(q => t - q.t <= W * 1000); if (Q.length < 6) return null;
-        const a = Q[0], span = (Q[Q.length - 1].t - a.t) / 1000; if (span < W * 0.75) return null;   // 그만큼 오래 머문 기록이 아직 없음
+        const Q = T.filter(q => t - q.t <= W * 1000); if (Q.length < 6) { bvWhy = 'few'; return null; }
+        const a = Q[0], span = (Q[Q.length - 1].t - a.t) / 1000; if (span < W * 0.75) { bvWhy = W === 120 ? 'short' : 'err'; return null; }   // 그만큼 오래 머문 기록이 아직 없음
         const kx = 111195 * Math.cos(a.lat * Math.PI / 180), P = Q.map(q => [(q.t - a.t) / 1000, (q.lon - a.lon) * kx, (q.lat - a.lat) * 111195, 1 / Math.pow(Math.max(q.acc || 10, 3), 2)]);
         let sw = 0, st = 0, se = 0, sn = 0, stt = 0, ste = 0, stn = 0;
         for (const [x, e, n, w] of P) { sw += w; st += w * x; se += w * e; sn += w * n; stt += w * x * x; ste += w * x * e; stn += w * x * n; }
-        const D = sw * stt - st * st; if (D <= 0) return null;
+        const D = sw * stt - st * st; if (D <= 0) { bvWhy = 'fit'; return null; }
         const ve = (sw * ste - st * se) / D, vn = (sw * stn - st * sn) / D, e0 = (se - ve * st) / sw, n0 = (sn - vn * st) / sw;
         const res = Math.sqrt(P.reduce((u, [x, e, n]) => u + (e - e0 - ve * x) ** 2 + (n - n0 - vn * x) ** 2, 0) / (2 * P.length));   // 직선에서 벗어난 정도(m, 한 방향)
         const nEff = Math.max(3, span / 15), err = 2 * res * Math.sqrt(12 / nEff) / span;   // GPS 오차는 이어지는 성질 → 15초마다 하나만 따로 친 셈 · 2배 엄격 (기록이 쌓이면 다시 맞춤)
-        const sp = Math.hypot(ve, vn); if (sp > 2) return null;
-        if (err <= 0.05) return { e: ve, n: vn, sp, dop, win: W / 60, err };
+        const sp = Math.hypot(ve, vn); if (sp > 2) { bvWhy = 'fast'; return null; }
+        if (bvErr == null || err < bvErr) bvErr = err;
+        if (err <= 0.05) { bvWhy = ''; return { e: ve, n: vn, sp, dop, win: W / 60, err }; }
+        bvWhy = 'err';
       }
       return null;
     }
+    // 잠정 바닥 속도 (사용자 2026-12-07): 위치로 재기 전, 흘리기 시작하고 30초 동안 휴대폰 속도(도플러)가 꾸준히 초속 0.15m 이상이면 먼저 보여 준다
+    //  12/2 기록: 0.15 이상일 때 위치 값과 차이 최대 0.04 · 그보다 낮을 때 크게 틀림(낮게·0) → 아래는 안 보여 줌. 봉돌 추천은 확정(위치) 값이 나온 뒤에만 바뀜
+    function boatProv() {
+      if (!onBoard || !me || me.virtual || !autoOn) return null;
+      const t = Date.now(); let k = track.length - 1; while (k > 0 && !track[k - 1].run) k--;
+      if (track[k] && track[k].run) k++;
+      const T = track.slice(k); if (!T.length || t - T[0].t < 30000) return null;   // 흘리기 시작하고 30초 뒤부터
+      const S = T.filter(q => q.spd != null && t - q.t <= 30000).map(q => q.spd); if (S.length < 5) return null;
+      const lo = Math.min(...S), hi = Math.max(...S), av = S.reduce((u, x) => u + x, 0) / S.length;
+      if (lo < 0.15 || hi > 2 || hi - lo > Math.max(0.08, av * 0.35)) return null;   // 꾸준하지 않으면 안 보여 줌
+      return { sp: av, n: S.length };
+    }
     // 휴대폰 속도(도플러) vs 위치 직선 속도 견주기 기록 — 바다 기록이 쌓이면 휴대폰 속도가 믿을 만한지 보고 재는 시간을 더 줄인다 (30초마다 · 최근 3000개)
     const SPD_LOG = 'jjukgap-spdlog'; let spdLogT = 0;
-    function spdLog(b) {
-      if (!b || b.dop == null || Date.now() - spdLogT < 30000) return; spdLogT = Date.now();
-      try { const L = JSON.parse(localStorage.getItem(SPD_LOG) || '[]'); L.push([spdLogT, +b.sp.toFixed(3), +b.dop.toFixed(3), me ? +me.acc.toFixed(0) : null, b.win, +b.err.toFixed(3)]); while (L.length > 3000) L.shift(); localStorage.setItem(SPD_LOG, JSON.stringify(L)); } catch (_) {}
+    function spdLog(b, pv) {   // [시각, 위치 속도|null, 휴대폰 속도(1분 평균)|null, 정확도, 잰 분|null, 오차|null, 잠정 속도|null, 못 잰 이유] (사용자 2026-12-07: 못 잰 때도 남김)
+      if (!onBoard || !me || me.virtual || !autoOn || Date.now() - spdLogT < 30000) return; spdLogT = Date.now();
+      const t = Date.now(), S = track.filter(q => q.spd != null && t - q.t <= 60000), dop = b ? b.dop : S.length >= 5 ? S.reduce((u, q) => u + q.spd, 0) / S.length : null;
+      const f = x => (x == null ? null : +x.toFixed(3));
+      try { const L = JSON.parse(localStorage.getItem(SPD_LOG) || '[]'); L.push([spdLogT, b ? f(b.sp) : null, f(dop), me ? +me.acc.toFixed(0) : null, b ? b.win : null, b ? f(b.err) : f(bvErr), pv ? f(pv.sp) : null, b ? '' : bvWhy]); while (L.length > 3000) L.shift(); localStorage.setItem(SPD_LOG, JSON.stringify(L)); } catch (_) {}
     }
     let lvC = null;
     function liveCalc(at) {   // 20초마다 · 자리가 바뀌면 다시
@@ -7078,10 +7096,11 @@ const TideHarm = (() => {
       let sk = null;
       const cc = SP && spotCur(me), D = depthAt(me, at), depth = D.st === 'ok' ? Math.max(0.5, D.dn) : null;
       if (cc && depth != null) {
-        const q = curNow(cc.c, at), b = boatVel(); spdLog(b);
+        const q = curNow(cc.c, at), b = boatVel(), pv = b ? null : boatProv(); spdLog(b, pv);
         // GPS 배 속도(바닥 위) · 그 자리 조류 → 줄이 30° 안으로 서는 호수 · GPS가 없으면 물 따라 흐른다고 본다
         const L = skLive(depth, { sp: q.sp / 100, dir: q.dir }, b, pe, 'jj');
         sk = { need: L.box, std: L.std, ho: L.ho, v: L.v, vcat: L.vcat, b, depth, cur: skAt(at) };
+        if (pv) { sk.v = pv.sp; sk.vcat = skVcat(pv.sp, 'jj'); sk.pv = pv; }   // 속도만 먼저 (봉돌은 그대로 조류 짐작)
       }
       const val = { n, h, P, row, live, sk, pe };
       lvC = SP && DPI && D.st !== 'load' ? { k: k0, t: at, v: val } : null;   // 자료가 아직 덜 들어왔으면 다음에 다시
@@ -7146,7 +7165,7 @@ const TideHarm = (() => {
       const sws = E ? E.list.slice(0, 2).map(e => `<span class="gsw${ring(e.best)}">${plSw(e.id)}</span>`).join('') : '';
       const atT = soon ? ampm((gdG.nextAt - dayStartOf(gdG.n)) / 60000).replace(/^오[전후] /, '') : '', tag = warn ? `→${s.std}호` : fast ? '빠름' : atT;
       el.classList.toggle('soon', !!(soon || warn || fast)); el.classList.add('sw'); ob.hidden = true;
-      const spdW = vc != null ? `<span class="gspd${s.b ? '' : ' est'}"><i class="pl-dot d${vc}" aria-hidden="true"></i>${['느림', '보통', '빠름'][vc]}</span>` : '';   // 바닥 속도는 봉돌과 따로 (사용자 2026-11-23: 12호 옆 빨간 점이 봉돌 점수처럼 보임)
+      const spdW = vc != null ? `<span class="gspd${s.b ? '' : s.pv ? ' pv' : ' est'}"><i class="pl-dot d${vc}" aria-hidden="true"></i>${['느림', '보통', '빠름'][vc]}${s.pv ? '<small>재는 중</small>' : ''}</span>` : '';   // 바닥 속도는 봉돌과 따로 (사용자 2026-11-23: 12호 옆 빨간 점이 봉돌 점수처럼 보임)
       const tag2 = warn ? `→${s.std}호` : (fast ? '' : atT);
       const t = `<span class="gp">${skT ? `<b class="pk">${esc(skT)}</b>` : ''}${sws}${spdW}${tag2 ? `<em class="gt2">${esc(tag2)}</em>` : ''}</span>`;
       put(t, ['길잡이', `봉돌 ${skT}`, vc != null && !s.b ? '속도는 조류로 짐작' : '', cols, warn ? `봉돌이 가벼워요 ${s.std}호로` : fast ? '에기가 빨라요' : nx ? '다음: ' + nx : '', '누르면 자세히'].filter(Boolean).join('. ')); show();
