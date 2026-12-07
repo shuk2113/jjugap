@@ -4355,7 +4355,7 @@ const TideHarm = (() => {
     const recVis = p => (dayFilter == null || kstDayOf(p.t) === dayFilter) && tripGroups().by.has(p.id) && !boatHid(tripGroups().by.get(p.id).tr) && !(flt === 'today' && dayFilter == null && !isTodayTr(tripGroups().by.get(p.id).tr));   // '오늘만'이면 지난 기록은 누를 수도 없게   // 그날 · 지금 방식 기록만
     const kstDayOf = t => Math.floor((t + 9 * 3600000) / 86400000);
     let v = { lon: 126.4, lat: 36.45, s: 900 };          // 지도 가운데와 배율(1도당 화면 점 수)
-    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, focKey = null, focCur = null, form = null, formSnap = null, raf = 0, lastPanel = 0;
+    let me = null, gps = null, follow = true, watchId = null, wake = null, mode = 'info', selId = null, focKey = null, focCur = new Set(), form = null, formSnap = null, raf = 0, lastPanel = 0;
     let landState = 'idle';
     let points = [], tripCache = null, goldOn = false;
     const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -5571,14 +5571,16 @@ const TideHarm = (() => {
       clL = null; clIds = null; let clSet = null;
       { const R2 = clStep(TG, shownS, selTr, C, font); if (R2) { clSet = R2.set; clL = R2.list; clIds = R2.ids; } }
       // 한 번에 출조 하나만 또렷하게 (사용자 2026-12-07: 전체가 복잡함) · 고른 출조는 포인트를 닫아도 유지
-      if (selTr) focKey = selTr.key;
+      // 또렷한 건 이번 선상 모드의 출조 (켠 뒤 저장한 포인트 · 자정을 넘겨도 이어서) · 선상 모드가 끝나면 예전 기록 (사용자 2026-12-07)
+      const since0 = onBoard && board ? board.since || 0 : Infinity, curT = t => t.pts.some(p => p.t >= since0);
+      if (selTr && !curT(selTr)) focKey = selTr.key;
       const focOk = t => shownS.has(t) && !(clSet && clSet.has(t)) && !(dayFilter != null && kstDayOf(t.pts[0].t) !== dayFilter);
-      const today0 = kstDayOf(Date.now()), focTr = selTr || drawOrder.find(t => t.key === focKey && focOk(t)) || [...drawOrder].reverse().find(t => focOk(t) && kstDayOf(t.pts[t.pts.length - 1].t) === today0);   // 처음엔 오늘 출조만 또렷하게 · 오늘 기록이 없으면 모두 작은 점 (사용자 2026-12-07: 최근 출조가 며칠 전·다른 지역일 수 있으니)
-      focCur = focTr ? focTr.key : null;
+      const focPick = selTr && !curT(selTr) ? selTr : drawOrder.find(t => t.key === focKey && focOk(t)), isFoc = t => (focPick ? t === focPick : curT(t));
+      focCur = new Set(drawOrder.filter(isFoc).map(t => t.key));
       for (const tr of drawOrder) {
         if (dayFilter != null && kstDayOf(tr.pts[0].t) !== dayFilter) continue;   // '이날 내 기록'이면 그날 것만
         if (!shownS.has(tr) || (clSet && clSet.has(tr))) continue;   // 흐린 점이나 묶음으로 그린 출조
-        if (!viewMode && tr !== focTr) {   // 다른 출조: 자기 색 작은 점만 (누르면 그 출조가 또렷해짐)
+        if (!viewMode && !isFoc(tr)) {   // 다른 출조: 자기 색 작은 점만 (누르면 그 출조가 또렷해짐)
           ctx.save(); for (const p of tr.pts) { const [x, y] = toS(p.lon, p.lat); if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; ctx.globalAlpha = 0.6; ctx.fillStyle = tr.color; ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fill(); ctx.globalAlpha = 0.9; ctx.lineWidth = 1.1; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); } ctx.restore(); continue;
         }
         const A = viewMode && selTr && tr !== selTr ? 0.3 : 1;   // 내 기록: 고른 출조 말고는 흐리게 (예전 그대로)
@@ -11827,8 +11829,8 @@ const TideHarm = (() => {
         for (const p of points) { if (!recVis(p) || (clIds && clIds.has(p.id))) continue; const [x, y] = toS(p.lon, p.lat), d = Math.hypot(x - g.x0, y - g.y0); if (d < Math.max(18, ptR(caughtOf(p)) + 6) && d < hd) { hd = d; hit = p; } }
         const lHit = !hit && lblHits.filter(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1).sort((a, b) => Math.abs((a.y0 + a.y1) / 2 - g.y0) - Math.abs((b.y0 + b.y1) / 2 - g.y0))[0], tr0 = lHit && tripByKey(lHit.key);   // 이름표를 누르면 그 출조 정리 (포인트를 누른 게 아닐 때)
         if (hit && mode === 'detail' && selId === hit.id) { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); }   // 열린 포인트를 다시 누르면 닫기 (사용자 2026-11-29)
-        else if (hit && !viewMode && tripGroups().by.has(hit.id) && tripGroups().by.get(hit.id).tr.key !== focCur) {   // 예전 출조 점: 먼저 그 출조만 또렷하게, 한 번 더 누르면 포인트 창 (사용자 2026-12-07)
-          focKey = tripGroups().by.get(hit.id).tr.key; if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); } draw(); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
+        else if (hit && !viewMode && tripGroups().by.has(hit.id) && !focCur.has(tripGroups().by.get(hit.id).tr.key)) {   // 예전 출조 점: 먼저 그 출조만 또렷하게, 한 번 더 누르면 포인트 창 (사용자 2026-12-07)
+          { const T = tripGroups().by.get(hit.id).tr, s0 = onBoard && board ? board.since || 0 : Infinity; focKey = T.pts.some(q => q.t >= s0) ? null : T.key; } if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); } draw(); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
         }
         else if (hit) showDetail(hit.id);
         else if (tr0 && mode === 'sum' && sumTr && sumTr.key === tr0.key) { sheetAtLeast('open'); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }   // 손잡이로 내려 둔 같은 출조 정리 → 다시 펼치기 (사용자 2026-11-29)
