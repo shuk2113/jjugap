@@ -2049,9 +2049,29 @@ const TideHarm = (() => {
     return `<span class="fam-say ${st}">${img}<span class="fb">${(FAM_SAY[st] || FAM_SAY.empty)[k] || FAM_SAY[st].oc}</span></span>` + (t ? `<span class="fam-t">${e(t)}</span>` : '');
   }
   // 포인트가 어느 낚시 방식 기록인지: 포인트에 적힌 방식 → 없으면 그 출조를 정리할 때 고른 방식 → 없으면 쭈갑 (어종 모드 전 기록은 모두 쭈갑)
+  // 출조 묶음 열쇠: '날짜|배|출항지' · 같은 배·출항지로 자정을 넘겨 이어진 포인트(앞 포인트와 4시간 안)는 시작한 날 출조로 (사용자 2026-12-07: 밤샘 출조가 둘로 나뉘지 않게)
+  const TK = { get: null, map: null, src: null, n: -1 };
+  function trKeyOf(p) {
+    const dk = [Math.floor((p.t + 9 * 3600000) / 86400000), p.boat || '', p.depName || ''].join('|');
+    const P = TK.get && TK.get(); if (!P || !p || p.id == null) return dk;
+    if (!TK.map || TK.src !== P || TK.n !== P.length) tkBuild(P);
+    return TK.map.get(p.id) || dk;
+  }
+  function tkBuild(P) {
+    const m = new Map(), last = new Map(), mv = new Map();
+    for (const q of P.slice().sort((a, b) => a.t - b.t)) {
+      const bd = (q.boat || '') + '|' + (q.depName || ''), dk = Math.floor((q.t + 9 * 3600000) / 86400000) + '|' + bd, pr = last.get(bd);
+      const k = pr && q.t - pr.t <= 4 * 3600000 ? pr.k : dk;
+      if (k !== dk) mv.set(dk, k);
+      m.set(q.id, k); last.set(bd, { k, t: q.t });
+    }
+    TK.map = m; TK.src = P; TK.n = P.length;
+    // 예전에 둘로 나뉜 채 정리한 출조 기록은 합친 출조로 옮긴다 (그 날짜로 따로 남은 출조가 없고, 합친 쪽이 비어 있을 때만)
+    if (mv.size) try { const keys = new Set(m.values()), S = JSON.parse(localStorage.getItem('jjukgap-sums') || '{}') || {}; let ch = false; for (const [a, b] of mv) if (!keys.has(a) && S[a] && !S[b]) { S[b] = S[a]; delete S[a]; ch = true; } if (ch) localStorage.setItem('jjukgap-sums', JSON.stringify(S)); } catch (_) {}
+  }
   function ptSpOf(p, S) {
     if (p && SPECIES[p.sp]) return p.sp;
-    const x = p && S && S[[Math.floor((p.t + 9 * 3600000) / 86400000), p.boat || '', p.depName || ''].join('|')];
+    const x = p && S && S[trKeyOf(p)];
     return x && SPECIES[x.sp] ? x.sp : 'jg';
   }
   const sumsAll = () => { try { return JSON.parse(localStorage.getItem('jjukgap-sums') || '{}') || {}; } catch (e) { return {}; } };   // 지금 고른 낚시 방식 · 지도 쪽에는 이름이 같은 SP(조류 자료)가 따로 있어서 거기서는 꼭 이걸로 읽는다
@@ -4360,9 +4380,10 @@ const TideHarm = (() => {
     let points = [], tripCache = null, goldOn = false;
     const RM = matchMedia('(prefers-reduced-motion: reduce)');
     try { points = JSON.parse(localStorage.getItem(PT_KEY) || '[]') || []; } catch (_) { points = []; }
+    TK.get = () => points;
     let spAll = false;   // 다른 낚시 방식 기록도 보기 (골라 보기 창 · 지도를 닫거나 방식을 바꾸면 다시 꺼짐)
     const ptCount = () => { if (spAll) return points.length; const S = sumsAll(), k = spNow(); return points.filter(p => ptSpOf(p, S) === k).length; };
-    const savePts = () => { tripCache = null; try { localStorage.setItem(PT_KEY, JSON.stringify(points)); } catch (_) {} $('mv-pts-n').textContent = ptCount(); paintBoardBtn(); dispatchEvent(new Event('jjugap-points')); };
+    const savePts = () => { tripCache = null; TK.map = null; try { localStorage.setItem(PT_KEY, JSON.stringify(points)); } catch (_) {} $('mv-pts-n').textContent = ptCount(); paintBoardBtn(); dispatchEvent(new Event('jjugap-points')); };
     $('mv-pts-n').textContent = ptCount();
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     const short = k => (TideHarm.STATIONS[k].custom ? TideHarm.STATIONS[k].name : TideHarm.STATIONS[k].name.split(' ').pop());
@@ -6743,7 +6764,7 @@ const TideHarm = (() => {
       const by = new Map();
       for (const p of points) {
         if (!(p.port === k || p.dep === k || (distKm(p, S) <= 25 && nearest(p).k === k))) continue;
-        const key = [kstDay(p.t), p.boat || '', p.depName || ''].join('|'); if (!by.has(key)) by.set(key, []); by.get(key).push(p);
+        const key = trKeyOf(p); if (!by.has(key)) by.set(key, []); by.get(key).push(p);
       }
       const trips = [...by.values()].sort((a, b) => b[0].t - a[0].t).slice(0, 3);
       if (trips.length) {
@@ -7636,7 +7657,7 @@ const TideHarm = (() => {
       const m = new Map(), S = sumsAll(), spk = spNow(); let oth = 0;
       for (const p of points) {
         if (ptSpOf(p, S) !== spk) { oth++; if (!spAll) continue; }   // 다른 방식 기록은 숨김 (스위치를 켜면 함께)
-        const k = [kstDay(p.t), p.boat || '', p.depName || ''].join('|'); if (!m.has(k)) m.set(k, []); m.get(k).push(p);
+        const k = trKeyOf(p); if (!m.has(k)) m.set(k, []); m.get(k).push(p);
       }
       const list = [...m.entries()].map(([key, pts]) => ({ key, pts: pts.slice().sort((a, b) => a.t - b.t) })).sort((a, b) => a.pts[0].t - b.pts[0].t);
       const by = new Map();
@@ -7649,7 +7670,7 @@ const TideHarm = (() => {
     }
     function tripByKey(k) {
       const tr = tripGroups().list.find(t => t.key === k); if (tr) return tr;
-      const pts = points.filter(p => [kstDay(p.t), p.boat || '', p.depName || ''].join('|') === k).sort((a, b) => a.t - b.t);
+      const pts = points.filter(p => trKeyOf(p) === k).sort((a, b) => a.t - b.t);
       return pts.length ? { key: k, pts, color: TRIP_COLORS[0], max: Math.max(0, ...pts.map(caughtOf)) } : null;
     }
     const tripTxt = p => (p.boat || p.depName ? `${p.boat ? esc(p.boat) : '배 기록 없음'}${p.depName ? ` · ${esc(p.depName)} 출항` : ''}` : '');
@@ -9593,7 +9614,7 @@ const TideHarm = (() => {
     const BK_N = { jg: '에기', gw: '웜', ur: '미끼' }, BK_SEEN = 'jjukgap-book-seen';
     const bkOfMode = (id, md) => (md === 'gw' ? id[0] === 'w' && id[1] === '-' : md === 'ur' ? id[0] === 'b' && id[1] === '-' : !isLure(id));
     function bookData(md) {
-      const keys = [...new Set(points.map(p => [kstDay(p.t), p.boat || '', p.depName || ''].join('|')))], st = new Map();
+      const keys = [...new Set(points.map(p => trKeyOf(p)))], st = new Map();
       for (const k of keys) {
         const cd = cardData(k); if (!cd || cd.mode !== md) continue;
         const t = Date.UTC(cd.y, cd.m - 1, cd.d);
@@ -9630,7 +9651,7 @@ const TideHarm = (() => {
       const tNow = (n === today || n === today + 1) && ob && ob.wtem > 0.5 && (Date.now() - obAt) / 3600000 <= 12 ? ob.wtem : null;
       const r0 = rainOfDay(n), rp0 = rainOfDay(n - 1);
       const L = []; let far = 0;   // far: 다른 바다라서 뺀 출조 수
-      for (const k of new Set(points.map(p => [kstDay(p.t), p.boat || '', p.depName || ''].join('|')))) {
+      for (const k of new Set(points.map(p => trKeyOf(p)))) {
         const n2 = +k.split('|')[0]; if (n2 === n) continue;
         const cd = cardData(k); if (!cd || cd.mode !== md) continue;
         const f = (tripByKey(k) || { pts: [] }).pts[0] || {}; let sc = 0; const why = [];
@@ -9691,7 +9712,7 @@ const TideHarm = (() => {
           await loadSpots(); dpIndex(); await wqReady();
           for (let i = 0; i < 40 && !DPI && dpiSt !== 'err'; i++) await new Promise(r => setTimeout(r, 150));
           const E = []; let dirty = false;
-          const keys = new Set(points.filter(p => !p.virtual).map(p => [kstDay(p.t), p.boat || '', p.depName || ''].join('|')));
+          const keys = new Set(points.filter(p => !p.virtual).map(p => trKeyOf(p)));
           for (const k of keys) {
             const cd = cardData(k); if (!cd || cd.mode !== 'jg' || !cd.egi || !cd.egi.some(e => e.s)) continue;
             const tp = ((tripByKey(k) || { pts: [] }).pts || []).filter(p => !p.virtual); if (!tp.length) continue;
@@ -9824,7 +9845,7 @@ const TideHarm = (() => {
     const arBand = pct => pct == null ? null : pct < 30 ? 0 : pct < 60 ? 1 : 2;
     const arTm = t => tmOfT(t);   // 새벽 = 해 뜨기 전 · 오전 = 해 뜬 뒤~정오 · 오후 = 정오 뒤
     const arDoy = t => { const d = new Date(t + 9 * 3600000); return Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / DAY); };
-    const arTk = p => [kstDay(p.t), p.boat || '', p.depName || ''].join('|');
+    const arTk = p => trKeyOf(p);
     function arStage(k, t) {   // 그 시각 물 단계: 앞뒤 만조·간조 사이를 셋으로 나눠 초·중·끝 들물/날물
       if (!k || !TideHarm.STATIONS[k]) return null;
       const n = kstDay(t), ex = [n - 1, n, n + 1].flatMap(d => TideHarm.extremes(k, d)).sort((a, b) => a.ms - b.ms);
