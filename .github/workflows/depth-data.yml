@@ -2,6 +2,9 @@
 name: 수심 자료 만들기
 
 on:
+  push:   # 빈 조각 다시 받기: depth-kick 가지에 .github/depth_recheck.txt 를 올리면 (사용자 2026-12-08)
+    branches: [depth-kick]
+    paths: ['.github/depth_recheck.txt']
   workflow_dispatch:
     inputs:
       mode:
@@ -28,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: 앱 칸(gh-pages) 받기
-        if: ${{ github.event_name == 'schedule' || inputs.mode == 'full' }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'full' }}
         uses: actions/checkout@v5
         with:
           ref: gh-pages
@@ -45,8 +48,13 @@ jobs:
         run: |
           if [ -f site/data/depth/index.json ] && python3 -c "import json,sys;d=json.load(open('site/data/depth/index.json'));n=d['nt'][0]*d['nt'][1];sys.exit(0 if len(d['tiles'])+len(d['none'])>=n else 1)"; then echo '다 받았음'; exit 0; fi
           if [ -n "${{ inputs.only }}" ]; then python3 .github/scripts/depth.py site/data --only "${{ inputs.only }}"; else python3 .github/scripts/depth.py site/data; fi
+      - name: 빈 조각 다시 받기
+        if: ${{ github.event_name == 'push' }}
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 .github/scripts/depth.py site/data --recheck "$(tr -d ' \n' < .github/depth_recheck.txt)"
       - name: 앱 칸에 올리기
-        if: ${{ (github.event_name == 'schedule' || inputs.mode == 'full') && always() }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'full') && always() }}
         working-directory: site
         run: |
           git config user.name "github-actions[bot]"

@@ -156,7 +156,35 @@ def main(out, only=None):
     return 0
 
 
+def recheck(out, names):
+    """'값 없음'이었던 조각만 다시 받아 보기 (사용자 2026-12-08: 영종도 북쪽 수심 빈칸). 값이 오면 채우고, 결과를 recheck.json에 남긴다.
+    (값을 일부러 막아 둔 해역이면 그대로 비워 둔다 — 다른 길로 구하지 않음)"""
+    if not KEY: print('인증키 없음'); return 1
+    d = os.path.join(out, 'depth'); idx_path = os.path.join(d, 'index.json'); idx = json.load(open(idx_path))
+    res = []
+    for name in names:
+        la, lo = (int(x) / 10 for x in name.split('_')); ti, tj = round((la - LAT0) / TILE), round((lo - LON0) / TILE)
+        try:
+            txt = call(la, la + TILE, lo, lo + TILE, page=1)
+            it, total, raw = items_of(txt)
+            hd = raw.get('header') or raw.get('response', {}).get('header') or {}
+            pts, _ = fetch_tile(ti, tj) if total else ([], 0)
+            blob, n = pack(pts, ti, tj) if pts else (None, 0)
+            if n:
+                open(os.path.join(d, name + '.bin'), 'wb').write(blob); idx['tiles'][name] = n
+                if name in idx['none']: idx['none'].remove(name)
+            res.append({'t': name, 'total': total, 'cells': n, 'code': hd.get('resultCode'), 'msg': hd.get('resultMsg')})
+        except Exception as e:
+            res.append({'t': name, 'err': mask(str(e))[:200]})
+        print(res[-1])
+    idx['v'] = int(time.time())
+    json.dump(idx, open(idx_path, 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'at': int(time.time()), 'res': res}, open(os.path.join(d, 'recheck.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    return 0
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == '--test': sys.exit(test())
+    if '--recheck' in a: sys.exit(recheck(a[0], a[a.index('--recheck') + 1].split(',')))
     sys.exit(main(a[0], a[a.index('--only') + 1] if '--only' in a else None))
