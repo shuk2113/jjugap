@@ -7541,15 +7541,17 @@ const TideHarm = (() => {
     }
     function tripFor(at) {
       const trip = loadJ(TRIP_KEY, null);
-      if (trip && trip.d === kstDay(at)) { const n = trip.depName || depLabel(trip.dep); return { boat: trip.boat || '', depName: n, depPos: trip.depLat != null ? { n, lat: trip.depLat, lon: trip.depLon } : null, hint: '' }; }
-      const depName = depLabel(tideSt), b = boatsMem().find(x => boatDep(x) === depName);
-      return { boat: b ? b.n : '', depName, depPos: null, hint: b ? `오늘 첫 저장이라 지난번 ${esc(short(tideSt))}에서 탄 배를 넣어 두었어요. 다르면 바꿔 주세요.`
-        : '탄 배와 출항지는 오늘 한 번만 적으면 그 뒤 포인트에는 저절로 붙어요.' };
+      // 새 출항(이번 선상 모드를 켜기 전에 적은 출조)은 이어 쓰지 않는다 (사용자 2026-12-08: 자동 기록이 지난번 배 이름으로 붙어 헷갈림)
+      const stale = trip && onBoard && board && board.since && !(trip.t && trip.t >= board.since - 30 * 60000);
+      if (trip && trip.d === kstDay(at) && !stale) { const n = trip.depName || depLabel(trip.dep); return { boat: trip.boat || '', depName: n, depPos: trip.depLat != null ? { n, lat: trip.depLat, lon: trip.depLon } : null, hint: '' }; }
+      const depName = depLabel(tideSt), had = boatsMem().length > 0;   // 지난 배 이름은 넣지 않음 · 고르면 그때까지 저절로 기록된 포인트에도 붙음
+      return { boat: '', depName, depPos: null, hint: had ? '새 출항이라 배 이름은 비워 두었어요. 오늘 탄 배를 골라 주시면 그때까지 저절로 기록된 포인트에도 붙어요.'
+        : '탄 배와 출항지는 한 번만 적으면 그 뒤 포인트에는 저절로 붙어요.' };
     }
     function rememberTrip(at, boat, depName, dp) {
       const today = kstDay(Date.now()), pos = dp && dp.depLat != null ? { depLat: dp.depLat, depLon: dp.depLon } : {};
       if (kstDay(at) === today) {
-        saveJ(TRIP_KEY, { d: today, boat, depName, ...pos });
+        saveJ(TRIP_KEY, { d: today, boat, depName, ...pos, t: Date.now() });
         const depPos0 = pos.depLat != null ? { n: depName, lat: pos.depLat, lon: pos.depLon } : null;
         let ch = false; for (const q of points) if (q.tripGuess && kstDay(q.t) === today) { Object.assign(q, tripOf({ boat, depName, depPos: depPos0 }, q)); delete q.tripGuess; ch = true; }
         if (ch) savePts();
