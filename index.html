@@ -6797,7 +6797,7 @@ const TideHarm = (() => {
       let x = 0; const st = e.p.map(pt => { const c = pt.h || PL_HEX[pt.c] || '#999', a0 = x; x += pt.a * 100; return `${c} ${a0.toFixed(0)}% ${x.toFixed(0)}%`; });
       return `<span class="pl-sw" style="background:linear-gradient(90deg,${st.join(',')})"></span>`;
     }
-    const plFn = (f, lc) => f && f[0] === 'n' ? '누드' + (f.length > 1 ? '·' + plFn(f.slice(1)) : '') : (f === 'g' ? '야광' : f === 'k' ? '케이무라' : f === 'gk' ? '야광+케이' : f === 'lz' ? `레이저 ${lc || ''}`.trim() : '');
+    const plFn = (f, lc) => f && f[0] === 'n' ? '누드' + (f.length > 1 ? '·' + plFn(f.slice(1)) : '') : (f === 'g' ? '야광' : f === 'k' ? '케이무라' : f === 'gk' ? '야광+케이무라' : f === 'lz' ? `레이저 ${lc || ''}`.trim() : '');
     const plChip = e => `<span class="pl-ch">${plSw(e.id)}<b>${esc(e.n)}</b>${plFn(e.best, e.fn && e.fn.lz.lc) ? `<em>${esc(plFn(e.best, e.fn.lz.lc))}</em>` : ''}</span>`;
     const plDot = c => `<i class="pl-dot d${c}" aria-label="${['따라옴', '지나갈 때 잡음', '틈 짧음'][c] || ''}"></i>`;
     const plVc = (x, s) => (x.sink ? (s.sp === 'gp' ? x.sink.vcatGp : x.sink.vcat) : null);
@@ -6887,7 +6887,7 @@ const TideHarm = (() => {
     function plRecName(x) {
       let n = x.c === 'laser' ? `${PL_LZN[x.lc] || ''}레이저` : x.c === 'glow' ? '야광' : (PL_CM[x.c] || {}).n;
       if (!n) { try { const m = JSON.parse(localStorage.getItem('jjukgap-egi-mine') || '[]').find(q => q.id === x.c); n = m && m.n; } catch (_) {} }
-      const f = [x.g ? '야광' : '', x.k ? '케이' : '', x.lz ? `${PL_LZN[x.lc] || ''}레이저` : ''].filter(Boolean).join('·');
+      const f = [x.g ? '야광' : '', x.k ? '케이무라' : '', x.lz ? `${PL_LZN[x.lc] || ''}레이저` : ''].filter(Boolean).join('·');
       return (n || '에기') + (f ? ' ' + f : '');
     }
     function plActual(n) {
@@ -6927,7 +6927,7 @@ const TideHarm = (() => {
           + `<span class="bar"><i style="width:${Math.max(3, Math.round(e.sc / Math.max(top, 40) * 100))}%"></i></span><span class="sc">${e.sc}<small>${plCm(e.r)}</small>${e.rec ? `<small class="rc">기록 ${e.rec > 0 ? '+' : ''}${e.rec}</small>` : ''}</span>`
           + `<em class="fn">${e.best !== bf ? esc(plFn(e.best, e.fn.lz.lc)) : ''}</em>`
           + (e.rec && e.recW && e.recW.length ? `<small class="pl-rw">기록 근거 · ${e.recW.map(o => { const v = ymd(o.d); return `${v.m}/${v.d} ${TM_N[o.tm] || ''} ${o.y ? '★잘 먹힘' : '써 봄'}`; }).join(' · ')}</small>` : '')
-          + (fnOn ? `<small class="fx">기본 ${e.fn[''].sc} · 야광 ${e.fn.g.sc} · 케이 ${e.fn.k.sc} · 둘다 ${e.fn.gk.sc} · 레이저 ${e.fn.lz.sc}${e.fn.n ? ` · 누드 ${Math.max(e.fn.n.sc, e.fn.ng.sc, e.fn.nk.sc, e.fn.ngk.sc)}` : ''}</small>` : '') + `</div>`;
+          + (fnOn ? `<small class="fx">기본 ${e.fn[''].sc} · 야광 ${e.fn.g.sc} · 케이무라 ${e.fn.k.sc} · 둘다 ${e.fn.gk.sc} · 레이저 ${e.fn.lz.sc}${e.fn.n ? ` · 누드 ${Math.max(e.fn.n.sc, e.fn.ng.sc, e.fn.nk.sc, e.fn.ngk.sc)}` : ''}</small>` : '') + `</div>`;
       }
       h += `</div><div class="pl-bt"><button type="button" data-pl="more" data-h="${x.h}">${all ? '6색만' : `${L.length}색 모두`}</button><button type="button" data-pl="fn" data-h="${x.h}" aria-pressed="${fnOn}">기능별 점수</button></div>`;
       const pr = x.EG.pairs[0];
@@ -7770,7 +7770,7 @@ const TideHarm = (() => {
     // 5단계: 상자에는 색만 · 기록할 때 그 에기의 기능(야광·케이무라·레이저+색)을 켠다 · 같은 색을 기능 다르게 두 번 담을 수 있다(d: 2, 3…)
     const ek = x => x.c + (x.d ? '~' + x.d : '');   // 상자 칸 열쇠
     const egiBase = x => { const e = egiGet(x.c); if (!e) return ''; if (e.c[0] === 'laser') { const l = LASER_BY[x.lc || 'silver']; return `${l ? l.n + ' ' : ''}레이저`; } return e.n; };   // 상자 칸: 색 이름만 (기능은 아래 작은 줄)
-    const egiFnTxt = x => [x.nd ? '누드' : '', x.g ? '야광' : '', x.k ? '케이' : '', x.lz ? `${(LASER_BY[x.lc || 'silver'] || {}).n || ''}레이저` : ''].filter(Boolean).join('·');
+    const egiFnTxt = x => [x.nd ? '누드' : '', x.g ? '야광' : '', x.k ? '케이무라' : '', x.lz ? `${(LASER_BY[x.lc || 'silver'] || {}).n || ''}레이저` : ''].filter(Boolean).join('·');
     const EFN_KEY = 'jjukgap-egi-fn'; let egiFnMem = loadJ(EFN_KEY, {});   // 색마다 마지막에 켠 기능
     const egiFnInit = c => { const m = egiFnMem[c], e0 = egiGet(c); if (e0 && e0.c[0] === 'laser') return {}; return m ? { ...(m.g ? { g: 1 } : {}), ...(m.k ? { k: 1 } : {}), ...(m.nd ? { nd: 1 } : {}) } : {}; };
     const egiFnSave = x => { egiFnMem[x.c] = { g: x.g ? 1 : 0, k: x.k ? 1 : 0, nd: x.nd ? 1 : 0 }; saveJ(EFN_KEY, egiFnMem); };
@@ -9589,7 +9589,7 @@ const TideHarm = (() => {
         if (r0 && sq.rain === 1) { sc += 1; why.push('비 오는 날'); }
         if (rp0 && sq.rainPrev === 1) { sc += 1; why.push('비 온 다음 날'); }
         if ((r0 || rp0) && sq.water === 'murky') { sc += 1; why.push('탁한 물'); }   // 비가 오면 물이 탁해지기 쉬워서
-        if (sc >= 4 && (dl <= 1 || ds <= 15)) L.push({ k, n2, cd, sc, why, sq });
+        if (sc >= 4 && dl <= 1) L.push({ k, n2, cd, sc, why, sq });   // 물때가 같거나 하루 차이인 날만 (사용자 2026-12-08: 5물인데 무시 날이 같은 출항지라고 나옴)
       }
       L.sort((a, b) => b.sc - a.sc || b.n2 - a.n2); L.far = far;
       simC = { k: ck, L }; return L;
