@@ -1151,6 +1151,7 @@ html.scrolling .wxb-rays, html.scrolling .wxb-cloud, html.scrolling .wxb-drop, h
 .pcal .c-wv{width:calc(12.5px * var(--k)); height:calc(10.2px * var(--k))}
 .c-v{display:flex; align-items:center; justify-content:center; gap:1.5px; height:13px; font-size:calc(10px * var(--k)); font-weight:700; line-height:13px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink-2)}
 .c-v.w1{color:var(--mid)} .c-v.w2{color:var(--strong)}
+@media (max-width: 380px){ .c-v{font-size:calc(9px * var(--k)); gap:1px; letter-spacing:-.3px} .c-wv{width:calc(11px * var(--k)); height:calc(9px * var(--k))} }   /* 좁은 화면에서 파도 '2.5m'이 칸 밖으로 잘리던 것 (2026-12-09 하루 점검) */
 .c-v.c-air{position:relative; color:var(--ink-2)} .c-deg{position:absolute; left:100%; top:0; font-style:normal} .c-v.c-air.f1{color:var(--ink)} .c-v.c-air.f2{color:#3A8DDE} .c-v.c-air.f3{color:#7A5CFA; font-weight:800}   /* 기온 5° 이하 · 0° 이하 · -5° 이하 */
 .cell.wx-bad{box-shadow:inset 0 0 0 2.5px var(--strong)}   /* 출조 어려움: 또렷한 빨간 테두리 (전엔 흐려서 안 보였음) · 고른 날은 바깥 흰 테두리 + 안쪽 빨강 */
 
@@ -7078,6 +7079,7 @@ const TideHarm = (() => {
     const SPD_LOG = 'jjukgap-spdlog'; let spdLogT = 0;
     function spdLog(b, pv) {   // [시각, 위치 속도|null, 휴대폰 속도(1분 평균)|null, 정확도, 잰 분|null, 오차|null, 잠정 속도|null, 못 잰 이유] (사용자 2026-12-07: 못 잰 때도 남김)
       if (!onBoard || !me || me.virtual || !autoOn || Date.now() - spdLogT < 30000) return; spdLogT = Date.now();
+      if (!board || !board.sea || nearAnyPort(me)) return;   // 항구에서 기다리는 동안은 남기지 않음 (2026-12-09 하루 점검: 항구 30분이 기록을 채움)
       const t = Date.now(), S = track.filter(q => q.spd != null && t - q.t <= 60000), dop = b ? b.dop : S.length >= 5 ? S.reduce((u, q) => u + q.spd, 0) / S.length : null;
       const f = x => (x == null ? null : +x.toFixed(3));
       try { const L = JSON.parse(localStorage.getItem(SPD_LOG) || '[]'); L.push([spdLogT, b ? f(b.sp) : null, f(dop), me ? +me.acc.toFixed(0) : null, b ? b.win : null, b ? f(b.err) : f(bvErr), pv ? f(pv.sp) : null, b ? '' : bvWhy]); while (L.length > 3000) L.shift(); localStorage.setItem(SPD_LOG, JSON.stringify(L)); } catch (_) {}
@@ -11019,6 +11021,10 @@ const TideHarm = (() => {
       // 머무는 동안 직접 저장한 포인트가 있으면 그것으로 (겹쳐 남기지 않는다)
       const mine = points.find(q => !q.auto && q.t >= from - 60000 && distKm(q, c) * 1000 <= LEAVE_R);
       if (mine) { stay.id = mine.id; stay.saved = t; if (!mine.stayFrom) { mine.stayFrom = from; mine.stayTo = t; savePts(); } return; }
+      // 앱을 닫았다 다시 열어 같은 자리를 다시 센 경우: 방금(15분 안) 이 근처에서 자동으로 남긴 포인트를 이어 쓴다 (겹쳐 남기지 않음 · 2026-12-09 하루 점검)
+      const near = q => Math.min(distKm(q, c), q.eLat != null ? distKm({ lat: q.eLat, lon: q.eLon }, c) : 9) * 1000 <= LEAVE_R;
+      const prev = points.find(q => q.auto && q.stayTo && t - q.stayTo <= 15 * 60000 && q.t >= ((board && board.since) || 0) && near(q));
+      if (prev) { stay = { lat: prev.lat, lon: prev.lon, from: prev.stayFrom || prev.t, last: t, id: prev.id, saved: t }; prev.stayTo = t; savePts(); return; }
       const i = infoAt(c, t), tr = tripFor(t), id = String(t);
       points.unshift({ id, t, lat: +lat.toFixed(6), lon: +lon.toFixed(6), acc: Math.round((me && me.acc) || 0), virtual: false, auto: true, stayFrom: from, stayTo: t,
         ...tripOf(tr), ...(tr.hint ? { tripGuess: true } : {}), ...condOf(i), ...skStamp(from, tkOf(tr.boat, tr.depName)), ...gdStamp(t, c), jj: 0, gap: 0, etc: [], memo: '', ...(spNow() !== 'jg' ? { sp: spNow() } : {}) });
