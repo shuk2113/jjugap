@@ -7079,7 +7079,7 @@ const TideHarm = (() => {
     const SPD_LOG = 'jjukgap-spdlog'; let spdLogT = 0;
     function spdLog(b, pv) {   // [시각, 위치 속도|null, 휴대폰 속도(1분 평균)|null, 정확도, 잰 분|null, 오차|null, 잠정 속도|null, 못 잰 이유] (사용자 2026-12-07: 못 잰 때도 남김)
       if (!onBoard || !me || me.virtual || !autoOn || Date.now() - spdLogT < 30000) return; spdLogT = Date.now();
-      if (!board || !board.sea || nearAnyPort(me)) return;   // 항구에서 기다리는 동안은 남기지 않음 (2026-12-09 하루 점검: 항구 30분이 기록을 채움)
+      if (!board || !board.sea || inPortNow(me)) return;   // 항구에서 기다리는 동안은 남기지 않음 (2026-12-09 하루 점검: 항구 30분이 기록을 채움)
       const t = Date.now(), S = track.filter(q => q.spd != null && t - q.t <= 60000), dop = b ? b.dop : S.length >= 5 ? S.reduce((u, q) => u + q.spd, 0) / S.length : null;
       const f = x => (x == null ? null : +x.toFixed(3));
       try { const L = JSON.parse(localStorage.getItem(SPD_LOG) || '[]'); L.push([spdLogT, b ? f(b.sp) : null, f(dop), me ? +me.acc.toFixed(0) : null, b ? b.win : null, b ? f(b.err) : f(bvErr), pv ? f(pv.sp) : null, b ? '' : bvWhy]); while (L.length > 3000) L.shift(); localStorage.setItem(SPD_LOG, JSON.stringify(L)); } catch (_) {}
@@ -10958,10 +10958,19 @@ const TideHarm = (() => {
       return LF.some(c => X >= c.x0 && X <= c.x1 && Y >= c.y0 && Y <= c.y1 && landCtx.isPointInPath(c.p, X, Y, 'evenodd'));
     }
     // 항구 안인가: 기본·고른 출항지, 항·포구 목록 전체, 오늘 출조의 출항지에서 500m 안
-    function nearAnyPort(p) {
-      if (Object.keys(TideHarm.STATIONS).some(k => distKm(p, TideHarm.STATIONS[k]) < 0.5)) return true;
-      if (portsList && portsList.some(r => distKm(p, { lat: r[1], lon: r[2] }) < 0.5)) return true;
-      const tr = tripFor(Date.now()); return !!(tr.depPos && distKm(p, tr.depPos) < 0.5);
+    function nearAnyPort(p, R = 0.5) {
+      if (Object.keys(TideHarm.STATIONS).some(k => distKm(p, TideHarm.STATIONS[k]) < R)) return true;
+      if (portsList && portsList.some(r => distKm(p, { lat: r[1], lon: r[2] }) < R)) return true;
+      const tr = tripFor(Date.now()); return !!(tr.depPos && distKm(p, tr.depPos) < R);
+    }
+    // 바다에 나간 뒤 '항구에 있음' (사용자 2026-12-09 회의): 출항한 항구 500m 안 · 다른 항구는 150m 안에서 배가 거의 안 움직일 때(3분 동안 초속 5cm 미만 = 배를 댐)만
+    //  → 섬 선착장 옆에서 흘리며 낚시해도 기록되고 선상 모드가 꺼지지 않는다. 바다에 나가기 전에는 지금처럼 모든 항·포구 500m 안
+    const nearDep = p => { if (board && board.depAt) return distKm(p, board.depAt) < 0.5; const tr = tripFor(Date.now()); return !!(tr.depPos && distKm(p, tr.depPos) < 0.5); };
+    const stillSeg = Q => { if (!Q || Q.length < 2) return false; const a = Q[0], z = Q[Q.length - 1], dt = (z.t - a.t) / 1000; return dt >= 150 && distKm(a, z) * 1000 / dt < 0.05; };
+    let portBuf = [];   // 최근 4분 위치 (배를 댔나 보려고)
+    function inPortNow(p, Q) {
+      if (!board || !board.sea) return nearAnyPort(p);
+      return nearDep(p) || (nearAnyPort(p, 0.15) && stillSeg(Q || portBuf));
     }
     // 이 위치까지 달려왔나: 20초 넘게 앞선 위치와 비교 (GPS 튐은 오차 범위로 거른다)
     function runTo(fix, t) {
@@ -11017,7 +11026,7 @@ const TideHarm = (() => {
       const head = seg.filter(q => q.t - seg[0].t <= 30000), wq = q => 1 / Math.pow(Math.max(q.acc || 10, 5), 2), W = head.reduce((a, q) => a + wq(q), 0);
       const lat = head.reduce((a, q) => a + q.lat * wq(q), 0) / W, lon = head.reduce((a, q) => a + q.lon * wq(q), 0) / W, c = { lat, lon };
       stay = { lat, lon, from, last: t, id: null };
-      if (onLand(lat, lon) === true || nearAnyPort(c)) { stay.skip = true; return; }   // 항구(500m 안)나 육지에서 기다린 것은 빼기
+      if (onLand(lat, lon) === true || inPortNow(c, seg)) { stay.skip = true; return; }   // 육지나 항구에서 기다린 것은 빼기 (바다에 나간 뒤엔 출항한 항구 · 배를 댄 항구만)
       // 머무는 동안 직접 저장한 포인트가 있으면 그것으로 (겹쳐 남기지 않는다)
       const mine = points.find(q => !q.auto && q.t >= from - 60000 && distKm(q, c) * 1000 <= LEAVE_R);
       if (mine) { stay.id = mine.id; stay.saved = t; if (!mine.stayFrom) { mine.stayFrom = from; mine.stayTo = t; savePts(); } return; }
@@ -11155,7 +11164,10 @@ const TideHarm = (() => {
     function boardFeed(fix) {
       if (!onBoard || !board || !fix || fix.virtual || !(fix.acc <= 100)) return;
       try { dpIndex(); if (DPI) dpPrefetch(fix); } catch (_) {}   // 수심 조각 미리 받기 (바다에서 인터넷이 끊겨도 보이게)
-      const t = fix.t || Date.now(), land = onLand(fix.lat, fix.lon), inPort = land === true || nearAnyPort(fix);
+      const t = fix.t || Date.now(), land = onLand(fix.lat, fix.lon);
+      portBuf.push({ lat: fix.lat, lon: fix.lon, t }); while (portBuf.length > 2 && t - portBuf[0].t > 240000) portBuf.shift();
+      if (!board.sea && nearAnyPort(fix) && (!board.depAt || (stillSeg(portBuf) && distKm(fix, board.depAt) >= 0.05))) { board.depAt = { lat: +fix.lat.toFixed(5), lon: +fix.lon.toFixed(5) }; saveBoard(); }   // 출항한 항구 = 바다에 나가기 전 배가 서 있던 곳 (빠져나가는 길목이 아니라)
+      const inPort = land === true || inPortNow(fix);
       if (inPort) {
         seaFrom = 0;
         if (board.sea) {
