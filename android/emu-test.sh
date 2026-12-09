@@ -189,6 +189,15 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell am start -n $P/.MainActivity; sleep 5
 F=$(adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1); echo "back to app: $F" | tee -a "$OUT/port.txt"; shot 26-back
 adb logcat -d | grep -E "FATAL|AndroidRuntime: java" | head -5 | tee -a "$OUT/port.txt"
+# (B) 기록 자동 백업 (2026-12-09): 다운로드/쭈갑이 물때 에 7번 저장 → 최근 5개만 남는지 · 앱을 지워도 남는 자리인지
+adb logcat -c
+adb shell am start -n $P/.MainActivity --ez testbk true; sleep 20
+adb logcat -d -s jjugap:I jjugap:W | grep -E "testbk|auto backup|backup trim" | tee "$OUT/backup.txt"
+adb shell content query --uri content://media/external/downloads --projection _display_name:relative_path:_size 2>/dev/null | grep -i "jjugap-auto" | tee -a "$OUT/backup.txt"
+N=$(adb shell content query --uri content://media/external/downloads --projection _display_name 2>/dev/null | grep -c "jjugap-auto")
+[ "$N" = "5" ] && echo "auto backup kept 5 (ok)" | tee -a "$OUT/backup.txt" || echo "AUTO BACKUP COUNT $N (5 이어야 함)" | tee -a "$OUT/backup.txt"
+adb shell content query --uri content://media/external/downloads --projection _display_name:relative_path 2>/dev/null | grep "jjugap-auto-test-7" | grep -q "Download/쭈갑이 물때" && echo "newest in Download/쭈갑이 물때 (ok)" | tee -a "$OUT/backup.txt" || echo "NEWEST NOT IN DOWNLOAD FOLDER" | tee -a "$OUT/backup.txt"
+adb logcat -d | grep -E "FATAL|AndroidRuntime: java" | head -5 | tee -a "$OUT/backup.txt"
 # 앱 안에서 업데이트: 같은 파일을 받아 설치 화면을 여는지
 adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
 adb shell am start -n $P/.MainActivity --es act update

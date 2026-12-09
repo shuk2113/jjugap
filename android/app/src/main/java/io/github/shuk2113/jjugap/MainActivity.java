@@ -116,6 +116,10 @@ public class MainActivity extends Activity {
         if (stale) Log.i("jjugap", "launch from history: act ignored");
         getIntent().removeExtra("locon");   // 화면을 다시 만들 때 또 열리지 않게
         if (!stale && getIntent().getBooleanExtra("testclose", false)) web.postDelayed(this::finishAndRemoveTask, 4000);   // 가상 휴대폰 시험용: '최근 앱'에서 닫은 것처럼
+        if (!stale && getIntent().getBooleanExtra("testbk", false)) new Thread(() -> {   // 가상 휴대폰 시험용: 자동 백업 7번 → 5개만 남는지
+            for (int i = 1; i <= 7; i++) { String r = CardShare.saveBackup(this, "{\"app\":\"jjukgap\",\"n\":" + i + "}", "jjugap-auto-test-" + i + ".json"); android.util.Log.i("jjugap", "testbk " + i + " " + r); try { Thread.sleep(1100); } catch (InterruptedException ignored) {} }
+            android.util.Log.i("jjugap", "testbk count " + CardShare.backupCount(this));
+        }).start();
         try { getSystemService(android.app.NotificationManager.class).cancel(TrackService.NID4); } catch (Exception ignored) { }   // 예전 판의 '위치를 꺼 주세요' 알림이 남아 있으면 지운다
     }
 
@@ -338,11 +342,13 @@ public class MainActivity extends Activity {
 
     /** 웹 앱에서 부르는 것들 (window.JjugapNative) */
     class Bridge {
-        @JavascriptInterface public String version() { return "6"; }   // 6: 앱을 닫아도 선상 모드·GPS가 이어짐 (boardWasOn)   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
+        @JavascriptInterface public String version() { return "7"; }   // 7: 기록 자동 백업 (다운로드 폴더)   // 6: 앱을 닫아도 선상 모드·GPS가 이어짐 (boardWasOn)   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
         @JavascriptInterface public void shareText(String t, String name) { CardShare.shareText(MainActivity.this, t, name); }
         @JavascriptInterface public void shareImage(String b64, String name) { CardShare.share(MainActivity.this, b64, name); }
         @JavascriptInterface public String saveImage(String b64, String name) { return CardShare.save(MainActivity.this, b64, name); }
         @JavascriptInterface public void copyText(String t) { CardShare.copy(MainActivity.this, t); }
+        @JavascriptInterface public String saveBackup(String t, String name) { return CardShare.saveBackup(MainActivity.this, t, name); }
+        @JavascriptInterface public int backupCount() { return CardShare.backupCount(MainActivity.this); }
         @JavascriptInterface public boolean locationOn() { return Loc.on(MainActivity.this); }
         @JavascriptInterface public void askLocationOn() { runOnUiThread(MainActivity.this::askLocationOn); }
         @JavascriptInterface public void openLocationSettings() { runOnUiThread(() -> Loc.openSettings(MainActivity.this)); }

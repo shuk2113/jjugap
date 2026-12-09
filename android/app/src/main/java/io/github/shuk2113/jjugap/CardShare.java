@@ -161,4 +161,45 @@ public final class CardShare {
         @Override public int delete(Uri u, String s, String[] a) { throw new UnsupportedOperationException(); }
         @Override public int update(Uri u, ContentValues v, String s, String[] a) { throw new UnsupportedOperationException(); }
     }
+
+    // 기록 자동 백업 (2026-12-09): 출조가 끝날 때·출조 정리 뒤 휴대폰 '다운로드/쭈갑이 물때'에 저장 · 이 앱이 만든 자동 백업은 최근 5개만 남김
+    //  다운로드 폴더는 앱을 지워도 남는다. 안드로이드 10(Q) 아래는 저장소 권한 창이 떠서 자동으로는 하지 않음
+    static final String BK_DIR = Environment.DIRECTORY_DOWNLOADS + "/쭈갑이 물때/";
+    static String saveBackup(Activity a, String text, String name) {
+        if (Build.VERSION.SDK_INT < 29) return "old";
+        try {
+            ContentResolver cr = a.getContentResolver();
+            Uri col = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+            ContentValues v = new ContentValues();
+            String nm = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", ""); if (!nm.startsWith("jjugap-auto-")) nm = "jjugap-auto-" + nm; if (!nm.endsWith(".json")) nm += ".json";
+            v.put(MediaStore.Downloads.DISPLAY_NAME, nm);
+            v.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+            v.put(MediaStore.Downloads.RELATIVE_PATH, BK_DIR);
+            v.put(MediaStore.Downloads.IS_PENDING, 1);
+            Uri u = cr.insert(col, v);
+            if (u == null) return "";
+            byte[] b = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            try (OutputStream o = cr.openOutputStream(u)) { if (o == null) { cr.delete(u, null, null); return ""; } o.write(b); }
+            ContentValues done = new ContentValues(); done.put(MediaStore.Downloads.IS_PENDING, 0); cr.update(u, done, null, null);
+            // 오래된 자동 백업 지우기 (이 앱이 만든 것만 보이고 지울 수 있음)
+            int kept = 0;
+            try (Cursor c = cr.query(col, new String[]{MediaStore.Downloads._ID},
+                    MediaStore.Downloads.RELATIVE_PATH + "=? AND " + MediaStore.Downloads.DISPLAY_NAME + " LIKE ?",
+                    new String[]{BK_DIR, "jjugap-auto-%"}, MediaStore.Downloads.DATE_ADDED + " DESC, " + MediaStore.Downloads._ID + " DESC")) {
+                while (c != null && c.moveToNext()) {
+                    if (++kept <= 5) continue;
+                    try { cr.delete(android.content.ContentUris.withAppendedId(col, c.getLong(0)), null, null); } catch (Exception e) { Log.w("jjugap", "backup trim", e); }
+                }
+            }
+            Log.i("jjugap", "auto backup " + b.length + " kept " + Math.min(kept, 5));
+            return "ok";
+        } catch (Exception e) { Log.w("jjugap", "auto backup", e); return ""; }
+    }
+    static int backupCount(Activity a) {
+        if (Build.VERSION.SDK_INT < 29) return -1;
+        try (Cursor c = a.getContentResolver().query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, new String[]{MediaStore.Downloads._ID},
+                MediaStore.Downloads.RELATIVE_PATH + "=? AND " + MediaStore.Downloads.DISPLAY_NAME + " LIKE ?", new String[]{BK_DIR, "jjugap-auto-%"}, null)) {
+            return c == null ? 0 : c.getCount();
+        } catch (Exception e) { return -1; }
+    }
 }
