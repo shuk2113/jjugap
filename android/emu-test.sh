@@ -78,7 +78,7 @@ adb logcat -d -s jjugap:I | grep -q "saved note" && echo "S4 auto point from clo
 adb logcat -d | grep -E "FATAL|AndroidRuntime: java" | head -5 | tee -a "$OUT/close.txt"
 # ---------- (A) 바다 알림 (2026-12-10): 선상 모드가 켜진 채 앱을 닫아도 예약 시각에 뜨는지 · 같은 알림은 한 번만 · 지난 알림은 버림 · 잠금화면에 보이는지
 adb shell am force-stop $P; sleep 2; adb logcat -c
-adb shell am start -n $P/.MainActivity --ez testal true; sleep 14      # 새로 켜야 시험 신호를 읽는다 · 선상 모드 이어 켜지고 알림 예약 뒤 앱 닫힘
+adb shell am start -n $P/.MainActivity --ez testal true; sleep 24      # 새로 켜야 시험 신호를 읽는다 · 선상 모드 이어 켜지고 알림 예약 뒤 앱 닫힘
 if adb shell dumpsys activity services $P | grep -q TrackService; then echo "A board on after reopen (ok)"; else echo "A BOARD NOT ON"; fi | tee "$OUT/alert.txt"
 adb shell input keyevent KEYCODE_SLEEP; sleep 2                         # 화면 꺼짐 (주머니)
 for i in $(seq 1 10); do adb emu geo fix 126.450$((RANDOM%9)) 37.150$((RANDOM%9)); sleep 6; done
