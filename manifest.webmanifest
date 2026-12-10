@@ -31,19 +31,6 @@
   ],
   "shortcuts": [
     {
-      "name": "포인트 저장",
-      "short_name": "포인트 저장",
-      "description": "지금 자리를 바로 포인트로 저장",
-      "url": "./?act=save",
-      "icons": [
-        {
-          "src": "sc-save.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "선상 모드",
       "short_name": "선상 모드",
       "description": "바다에서 내 위치·조류 보기와 포인트 기록",
