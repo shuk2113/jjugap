@@ -58,7 +58,7 @@ import java.util.Locale;
  *   30초씩 모아서 한꺼번에 받는다 (그동안 휴대폰이 쉴 수 있게) · 통신망 위치는 GPS가 안 잡힐 때만 (구글 위치 서비스가 없는 폰)
  */
 public class TrackService extends Service implements LocationListener {
-    static final String CH = "track", CH2 = "saved", CH3 = "loc";
+    static final String CH = "track", CH2 = "saved", CH3 = "loc", CH5 = "sea";
     static final int NID = 7, NID2 = 8, NID3 = 9, NID4 = 10;
     static final long OFF_WAIT = 120000;   // 위치가 이만큼 꺼져 있으면 알림
     static final long SLOW_MS = 10000, FAST_MS = 30000, BATCH_MS = 30000;   // 흘리는 중 · 달리는 중 간격, 모아 받기
@@ -99,6 +99,7 @@ public class TrackService extends Service implements LocationListener {
             checkLoc();
             // 구글 위치 서비스가 없는 폰: GPS가 1분 넘게 안 잡히면 통신망 위치라도
             if (flp == null && gpsMode > 0 && Loc.on(TrackService.this)) setNet(SystemClock.elapsedRealtime() - lastFixEl > 60000);
+            checkAlerts();
             if (self != null) h.postDelayed(this, 15000);
         }
     };
@@ -123,7 +124,7 @@ public class TrackService extends Service implements LocationListener {
 
     /** 사용자가 선상 모드를 끔: 다시 켜지지 않게 표시를 지우고, 남은 GPS도 버린다 */
     static void stop(Context c) {
-        sp(c).edit().putBoolean("board", false).apply();
+        sp(c).edit().putBoolean("board", false).remove("alerts").apply();   // 선상 모드를 끄면 바다 알림도 모두 취소
         clearFixes(c);
         c.stopService(new Intent(c, TrackService.class));
     }
@@ -211,6 +212,12 @@ public class TrackService extends Service implements LocationListener {
         c3.enableVibration(true);
         c3.setVibrationPattern(new long[]{0, 400, 200, 400, 200, 400});
         nm.createNotificationChannel(c3);
+        NotificationChannel c5 = new NotificationChannel(CH5, "바다 알림 (물돌이·물살·날씨)", NotificationManager.IMPORTANCE_HIGH);
+        c5.setSound(null, null);
+        c5.enableVibration(true);
+        c5.setVibrationPattern(new long[]{0, 300, 150, 300});
+        c5.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(c5);
         goForeground();
         lm = getSystemService(LocationManager.class);
         try {
@@ -372,6 +379,7 @@ public class TrackService extends Service implements LocationListener {
 
     // 모아 두기 (웹 앱이 받아 가서 5분 머문 곳을 자동 기록한다)
     void onFix(Location l) {
+        if (SystemClock.elapsedRealtime() - alertChk > 10000) checkAlerts();
         if (l.hasAccuracy() && l.getAccuracy() > 100) return;
         long t = l.getTime() > 0 ? l.getTime() : System.currentTimeMillis();
         synchronized (fixes) {
@@ -469,6 +477,44 @@ public class TrackService extends Service implements LocationListener {
     */
 
     // ---------- 알림줄
+    // ---------- 바다 알림 (2026-12-10): 화면(웹)이 앞으로 12시간 치 알림 [{id, t, ti, tx}]을 넘겨 두면, 선상 모드 동안 그 시각에 진동과 함께 띄운다 (앱이 닫혀 있어도)
+    //  같은 id는 한 번만 · 시각이 10분 넘게 지난 것은 버림 (휴대폰이 오래 잠들어 놓친 것)
+    long alertChk;
+    static void setAlerts(Context c, String json) { sp(c).edit().putString("alerts", json == null ? "[]" : json).apply(); if (self != null) self.h.post(self::checkAlerts); }
+    void checkAlerts() {
+        alertChk = SystemClock.elapsedRealtime();
+        String js = prefs().getString("alerts", "[]");
+        if (js == null || js.length() < 3) return;
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(js);
+            long now = System.currentTimeMillis();
+            java.util.Set<String> done = new java.util.HashSet<>(prefs().getStringSet("alertsDone", new java.util.HashSet<>()));
+            boolean ch = false;
+            for (int i = 0; i < a.length(); i++) {
+                org.json.JSONObject o = a.getJSONObject(i);
+                String id = o.optString("id"); long t = o.optLong("t");
+                if (id.isEmpty() || done.contains(id) || t > now || now - t > 10 * 60000) continue;
+                done.add(id); ch = true;
+                Notification n = new Notification.Builder(this, CH5)
+                    .setSmallIcon(R.drawable.ic_stat)
+                    .setColor(0xFF2F7DF6)
+                    .setContentTitle(o.optString("ti"))
+                    .setContentText(o.optString("tx"))
+                    .setStyle(new Notification.BigTextStyle().bigText(o.optString("tx")))
+                    .setCategory(Notification.CATEGORY_REMINDER)
+                    .setVisibility(Notification.VISIBILITY_PUBLIC)
+                    .setAutoCancel(true)
+                    .setContentIntent(openApp("map", 6))
+                    .build();
+                try { getSystemService(NotificationManager.class).notify(20 + (id.hashCode() & 0x3ff), n); Log.i("jjugap", "sea alert " + id + " " + o.optString("ti")); } catch (Exception ignored) { }
+            }
+            if (ch) {
+                if (done.size() > 60) { java.util.Iterator<String> it = done.iterator(); while (done.size() > 40 && it.hasNext()) { it.next(); it.remove(); } }
+                prefs().edit().putStringSet("alertsDone", done).apply();
+            }
+        } catch (Exception e) { Log.w("jjugap", "alerts", e); }
+    }
+
     PendingIntent openApp(String act, int rc) {
         Intent i = new Intent(this, MainActivity.class).putExtra("act", act)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);

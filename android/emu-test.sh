@@ -56,6 +56,20 @@ if adb shell dumpsys activity services $P | grep -q TrackService; then echo "S3 
 adb logcat -d -s jjugap:I jjugap:W | grep -E "task removed|restarted|fixes |saved note|service |restart alarm" | tee -a "$OUT/close.txt"
 adb logcat -d -s jjugap:I | grep -q "saved note" && echo "S4 auto point from closed time (ok)" | tee -a "$OUT/close.txt" || echo "S4 NO AUTO POINT FROM CLOSED TIME" | tee -a "$OUT/close.txt"
 adb logcat -d | grep -E "FATAL|AndroidRuntime: java" | head -5 | tee -a "$OUT/close.txt"
+# ---------- (A) 바다 알림 (2026-12-10): 선상 모드가 켜진 채 앱을 닫아도 예약 시각에 뜨는지 · 같은 알림은 한 번만 · 지난 알림은 버림 · 잠금화면에 보이는지
+adb logcat -c
+adb shell am start -n $P/.MainActivity --ez testal true; sleep 8       # 알림 예약하고 앱 닫힘
+adb shell input keyevent KEYCODE_SLEEP; sleep 2                         # 화면 꺼짐 (주머니)
+for i in $(seq 1 10); do adb emu geo fix 126.450$((RANDOM%9)) 37.150$((RANDOM%9)); sleep 6; done
+adb shell input keyevent KEYCODE_WAKEUP; sleep 3; shot A1-lock-alert    # 잠금화면
+adb shell dumpsys notification --noredact > "$OUT/noti-dump.txt" 2>/dev/null
+adb logcat -d -s jjugap:I jjugap:W | grep -E "sea alert|alerts" | tee "$OUT/alert.txt"
+C1=$(grep -c "sea alert t1" "$OUT/alert.txt"); C2=$(grep -c "sea alert t2" "$OUT/alert.txt"); C3=$(grep -c "sea alert t3" "$OUT/alert.txt")
+[ "$C1" = "1" ] && [ "$C2" = "1" ] && [ "$C3" = "0" ] && echo "A sea alerts once each, old skipped (ok)" | tee -a "$OUT/alert.txt" || echo "A ALERT COUNTS t1=$C1 t2=$C2 t3=$C3 (1,1,0 이어야 함)" | tee -a "$OUT/alert.txt"
+grep -q "15분 뒤 물돌이" "$OUT/noti-dump.txt" && echo "A alert in notification list (ok)" | tee -a "$OUT/alert.txt" || echo "A ALERT NOT IN NOTIFICATION LIST" | tee -a "$OUT/alert.txt"
+grep -E "channel=sea|NotificationChannel\{mId='sea'" "$OUT/noti-dump.txt" | head -2 | tee -a "$OUT/alert.txt"
+adb shell input keyevent KEYCODE_MENU; sleep 1
+adb shell cmd statusbar expand-notifications; sleep 3; shot A2-noti-shade; adb shell cmd statusbar collapse; sleep 1
 # ---------- 휴대폰 위치(GPS) 꺼짐
 # 화면의 글자(알림·창·웹 단추 이름)를 찾아 누른다: tapText <정규식> <이름>
 tapText() {
