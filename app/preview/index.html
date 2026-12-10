@@ -10621,7 +10621,7 @@ const TideHarm = (() => {
         + sw('auto-tog', autoOn, '3분 머문 곳 자동 기록', '한자리에 3분 넘게 머물면 포인트로 남겨요', 'auto', NAT
           ? '선상 모드를 켜 두면 GPS로 배 위치를 계속 지켜봐요. 홈 화면에 나가 있거나 화면이 잠겨 있어도 한자리(반경 약 250m)에 3분 넘게 머문 곳을 포인트로 남기고 알림으로 알려 줘요. 알림줄에 \'선상 모드 켜짐\'이 떠 있는 동안 돼요. 포인트는 이렇게 자동으로만 생겨요(끄면 포인트가 안 남아요). 마릿수는 계수기로 넣거나, 지도에서 포인트를 눌러 고쳐요.'
           : '선상 모드가 켜져 있을 때 배가 한자리(반경 약 250m)에 3분 넘게 머물면 포인트로 남겨요. 포인트는 이렇게 자동으로만 생겨요(끄면 포인트가 안 남아요). 마릿수는 계수기로 넣거나, 지도에서 포인트를 눌러 고쳐요.')
-        + sw('cnt-tog', cnOn(), '쭈꾸미·갑오징어 세기', '지도에 계수기 두 개 · 실물 계수기 숫자를 맞춰 넣기', 'cnt', '실물 계수기 숫자(이번 출조 합계)를 그대로 넣으면, 늘어난 만큼이 그 포인트 마릿수로 들어가요. 낚시하는 동안 넣으면 지금 포인트, 다음 자리로 옮기는 동안 넣으면 방금 떠난 포인트예요. 숫자 창을 누르면 숫자판이 열리고, + − 로 한 마리씩 고쳐요. 광어·우럭 모드에서는 안 보여요.')
+        + sw('cnt-tog', cnOn(), '쭈꾸미·갑오징어 세기', '선상 지도에 쭈·갑 계수기 · 포인트마다 마릿수 자동 기록', 'cnt', '<b>이렇게 쓰는 걸 전제로 해요</b><br>· 계수기 숫자는 이번 출조 합계예요. 실물 계수기 숫자와 똑같이 맞춰요.<br>· 포인트를 옮길 때마다 한 번씩 맞춰 넣어요. 늘어난 만큼이 방금 떠난 포인트 마릿수가 돼요. 낚시하는 동안 넣으면 지금 포인트에 들어가요.<br>· 몇 포인트를 건너뛰고 한꺼번에 넣으면, 늘어난 마릿수가 모두 방금 떠난 포인트 하나에 들어가요. 앱은 어느 포인트에서 몇 마리였는지 나눌 수 없어요. 그럴 땐 지도에서 포인트를 눌러 직접 고쳐요.<br>· 포인트는 3분 머물러야 자동으로 생겨요. 그 전에 넣은 마릿수는 이번 출조의 첫 포인트가 생기면 거기에 들어가요.<br><br><b>넣는 법</b><br>· 숫자 창을 누르면 숫자판이 열려요. 실물 계수기 숫자를 그대로 쳐요.<br>· + − 는 한 마리씩 더하고 빼요.<br>· 앱 숫자보다 작은 숫자를 치면 \'새로 시작했어요(더하기)\' / \'잘못 셌어요(빼기)\'를 물어요.<br>· 광어·우럭 모드에서는 안 보여요. 끄면 계수기가 사라지고, 마릿수는 포인트를 눌러 넣어요.')
         + (NAT ? sw('bubble-tog', natBubble(), natV() >= 9 ? '홈 화면에 떠 있는 계수기' : '홈 화면에 떠 있는 저장 단추', natV() >= 9 ? '앱 밖에서도 + − 로 세기' : '앱 밖에서도 누르면 바로 저장 화면', 'bubble', natV() >= 9 ? '선상 모드를 켠 채 홈 화면으로 나가면 쭈·갑 계수기가 떠 있어요. 끌어서 옮기고, 숫자 창을 누르면 앱의 숫자판이 열려요. 아래 ×로 끌어 놓으면 숨겨요.' : '선상 모드를 켠 채 홈 화면으로 나가면 떠 있는 단추가 생겨요. 끌어서 옮기고, 누르면 바로 저장 화면이 열려요. 아래 ×로 끌어 놓으면 숨겨요.')
           : sw('noti-tog', notiOn, '앱을 나가면 알림줄에 바로가기', '알림에서 바로 선상 모드로', 'noti', '선상 모드를 켠 채 나가면 알림이 생겨요. 누르면 선상 모드로, \'포인트 저장\'을 누르면 바로 저장 화면이 열려요.'))
         + `</div>`
@@ -11090,7 +11090,7 @@ const TideHarm = (() => {
       stay.id = id; stay.saved = t; savePts(); draw();
       if (mode === 'list') showList(); else if (mode === 'detail' && selId) showDetail(selId);
       try { navigator.vibrate && navigator.vibrate([30, 70, 30]); } catch (_) {}
-      if (cnWant()) toast('3분 머문 곳을 포인트로 남겼어요 · 계수기 숫자가 이 포인트에 들어가요'); else snack('3분 머문 곳을 포인트로 남겼어요', '마릿수 넣기', () => showEdit(id), 9000);
+      if (cnWant()) toast('3분 머문 곳을 포인트로 남겼어요'); else snack('3분 머문 곳을 포인트로 남겼어요', '마릿수 넣기', () => showEdit(id), 9000);
       if (NAT) { try { NAT.saved(`${ampm(kstMin(t))} · 3분 머문 곳을 포인트로 남겼어요`); } catch (_) {} }
     }
     function endStay() {
@@ -11254,18 +11254,7 @@ const TideHarm = (() => {
       if (mode === 'list') showList(); else if (mode === 'detail' && selId) showDetail(selId);
       return { p, d };
     }
-    function cnToast(k, r) {
-      if (!r) return; const nm = CN_SP[k][1];
-      if (!r.p) { toast(r.d > 0 ? `${nm} ${r.d}마리 · 다음 포인트가 생기면 거기에 넣어요` : `${nm} ${-r.d}마리 뺐어요`); return; }
-      const when = ampm(kstMin(r.p.stayFrom || r.p.t));
-      if (r.d < 0) { toast(`${nm} ${-r.d}마리 뺐어요 · ${when} 포인트 ${r.p[k] || 0}마리`); return; }
-      const prev = sesPts().filter(q => q.t < r.p.t).pop(), msg = `${when} 포인트에 ${nm} +${r.d} → ${r.p[k]}마리`;
-      if (!prev) { toast(msg); return; }
-      snack(msg, '앞 포인트로', () => {
-        const u = Math.min(r.d, r.p[k] || 0); r.p[k] -= u; prev[k] = (prev[k] || 0) + u; savePts(); try { draw(); } catch (_) {}
-        if (mode === 'list') showList(); toast(`${ampm(kstMin(prev.stayFrom || prev.t))} 포인트로 옮겼어요 → ${prev[k]}마리`);
-      }, 7000);
-    }
+    const cnToast = () => {};   // 계수기 알림은 띄우지 않는다 (사용자 2026-12-11: 숫자가 굴러 바뀌고 진동으로 충분 · '앞 포인트로'는 마릿수를 나눌 수 없어 뺌)
     const cnEl = document.createElement('div'); cnEl.className = 'mv-cnt'; cnEl.hidden = true; box.appendChild(cnEl); let cnPrev = null;
     cnEl.addEventListener('pointerdown', e => e.stopPropagation());
     function cnPaint() {
@@ -11716,7 +11705,7 @@ const TideHarm = (() => {
       let cx2 = cx; if (hit && cy - FAB_R < tb.offsetTop + tb.offsetHeight + 4) cx2 = Math.max(L.x0, tb.offsetLeft - 6 - FAB_R);   // 그래도 겹치면 왼쪽으로
       fab.style.transition = anim ? EASE + ', opacity .18s' : 'opacity .18s';
       fab.style.transform = `translate3d(${Math.round(cx2 - FAB_R)}px,${Math.round(cy - FAB_R)}px,0)`;
-      if (!cnEl.hidden) { const h = cnEl.offsetHeight || 78; cnEl.style.transform = `translate3d(0,${Math.round(Math.max(8, L.y1 + FAB_R - h - 6))}px,0)`; }   // 계수기: 저장 단추가 있던 오른쪽 아래 (판·지도 출처 글씨 위)
+      if (!cnEl.hidden) { const h = cnEl.offsetHeight || 78, y = L.y1 + FAB_R - h - 6; cnEl.style.transform = `translate3d(0,${Math.round(Math.max(8, y))}px,0)`; cnEl.style.visibility = y < 64 ? 'hidden' : ''; }   // 판을 끌어올려 지도가 좁아지면 계수기를 잠깐 숨김 (지도 단추·출처 글씨와 겹치지 않게)   // 계수기: 저장 단추가 있던 오른쪽 아래 (판·지도 출처 글씨 위)
     }
     fab.addEventListener('contextmenu', e => e.preventDefault());
     fab.addEventListener('pointerdown', e => {
