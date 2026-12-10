@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
             TrackService.setAlerts(this, "[{\"id\":\"t1\",\"t\":" + (n + 20000) + ",\"ti\":\"15분 뒤 물돌이\",\"tx\":\"시험 알림 · 물살이 멈췄다가 방향이 바뀌어요\"},"
                 + "{\"id\":\"t1\",\"t\":" + (n + 25000) + ",\"ti\":\"겹침\",\"tx\":\"나오면 안 됨\"},{\"id\":\"t2\",\"t\":" + (n + 40000) + ",\"ti\":\"물살이 다시 세지고 있어요\",\"tx\":\"시험 알림 · 봉돌 호수를 확인하세요\"},"
                 + "{\"id\":\"t3\",\"t\":" + (n - 20 * 60000) + ",\"ti\":\"지난 알림\",\"tx\":\"나오면 안 됨\"}]");
-            web.postDelayed(this::finishAndRemoveTask, 3000);
+            web.postDelayed(this::finishAndRemoveTask, 12000);   // 웹이 선상 모드를 이어 켤 때까지 (느린 가상 휴대폰)
         }
         if (!stale && getIntent().getBooleanExtra("testcnt", false)) TrackService.setCounts(this, "{\"jj\":12,\"gap\":3}");   // 가상 휴대폰 시험용: 계수기 숫자 (새 웹이 올라가기 전에도 떠 있는 계수기를 시험)
         if (!stale && getIntent().getBooleanExtra("testbk", false)) new Thread(() -> {   // 가상 휴대폰 시험용: 자동 백업 7번 → 5개만 남는지
