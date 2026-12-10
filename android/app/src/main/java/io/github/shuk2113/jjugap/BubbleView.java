@@ -62,9 +62,9 @@ public class BubbleView extends View {
     int hit(float x, float y) {
         for (int i = 0; i < 2; i++) {
             float X = cx(i), Y = cy();
-            if (Math.hypot(x - (X - 13 * dp), y - (Y + 19 * dp)) < 15 * dp) return i * 2;
-            if (Math.hypot(x - (X + 13 * dp), y - (Y + 19 * dp)) < 15 * dp) return i * 2 + 1;
-            if (Math.abs(x - X) < 28 * dp && y > Y - 16 * dp && y < Y + 7 * dp) return 10 + i;
+            if (Math.hypot(x - (X - 12 * dp), y - (Y + 16 * dp)) < 14 * dp) return i * 2;
+            if (Math.hypot(x - (X + 12 * dp), y - (Y + 16 * dp)) < 14 * dp) return i * 2 + 1;
+            if (Math.abs(x - X) < 28 * dp && y > Y - 18 * dp && y < Y + 5 * dp) return 10 + i;
         }
         return -1;
     }
@@ -82,9 +82,9 @@ public class BubbleView extends View {
             rim.setColor(COL[i]);
             c.drawCircle(X, Y, R, rim);
             label.setColor(COL[i]);
-            c.drawText(AB[i], X, Y - 19 * dp, label);
+            c.drawText(AB[i], X, Y - 20 * dp, label);
             // 숫자 창 (흰 칸 세 개, 바뀐 자리는 굴러 내려온다)
-            float cw = 13 * dp, ch = 18 * dp, g = 1 * dp, ww = 3 * cw + 2 * g + 4 * dp, top = Y - 15 * dp;
+            float cw = 13 * dp, ch = 18 * dp, g = 1 * dp, ww = 3 * cw + 2 * g + 4 * dp, top = Y - 17 * dp;
             c.drawRoundRect(new RectF(X - ww / 2, top, X + ww / 2, top + ch + 4 * dp), 3 * dp, 3 * dp, win);
             String s = String.format("%03d", Math.max(0, Math.min(999, n[i]))), o = String.format("%03d", Math.max(0, Math.min(999, old[i])));
             float f = Math.min(1f, (SystemClock.uptimeMillis() - at[i]) / 220f); if (f < 1) anim = true;
@@ -104,10 +104,10 @@ public class BubbleView extends View {
             }
             // − + 단추
             for (int k = 0; k < 2; k++) {
-                float bx = X + (k == 0 ? -13 : 13) * dp, by = Y + 19 * dp, br = (k == 0 ? 10 : 11) * dp * (press == i * 2 + k ? 0.86f : 1f);
+                float bx = X + (k == 0 ? -12 : 12) * dp, by = Y + 16 * dp, br = (k == 0 ? 9 : 10) * dp * (press == i * 2 + k ? 0.86f : 1f);
                 if (k == 0) { btn.setColor(0xFF2A2D31); c.drawCircle(bx, by, br, btn); btnRim.setColor(COL[i]); c.drawCircle(bx, by, br, btnRim); }
                 else { btn.setColor(COL[i]); c.drawCircle(bx, by, br, btn); }
-                float a = 4.5f * dp;
+                float a = 4f * dp;
                 c.drawLine(bx - a, by, bx + a, by, sign);
                 if (k == 1) c.drawLine(bx, by - a, bx, by + a, sign);
             }

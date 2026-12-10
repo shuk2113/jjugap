@@ -17,12 +17,12 @@ W=$(echo "$B" | sed -E 's/.*bubble ([0-9]+),([0-9]+) ([0-9]+)x([0-9]+).*/\3/')
 if [ -n "$X" ] && [ "$X" -eq "$X" ] 2>/dev/null; then
   D=$((W * 1000 / 148))   # 1dp = D/1000 px (계수기 폭 148dp)
   CX0=$((X + 37 * D / 1000)); CX1=$((X + 111 * D / 1000)); CY=$((Y + 37 * D / 1000))
-  adb shell input tap $((CX0 + 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 1   # 쭈 +
-  adb shell input tap $((CX0 + 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 1   # 쭈 +
-  adb shell input tap $((CX1 - 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 2   # 갑 −
+  adb shell input tap $((CX0 + 12 * D / 1000)) $((CY + 16 * D / 1000)); sleep 1   # 쭈 +
+  adb shell input tap $((CX0 + 12 * D / 1000)) $((CY + 16 * D / 1000)); sleep 1   # 쭈 +
+  adb shell input tap $((CX1 - 12 * D / 1000)) $((CY + 16 * D / 1000)); sleep 2   # 갑 −
   shot 31-cnt-after
   adb shell run-as $P cat shared_prefs/jjugap.xml 2>/dev/null | grep -E "cnt" >> "$OUT/cnt.txt"
-  adb shell input tap $CX0 $((CY - 4 * D / 1000)); sleep 8; shot 32-cnt-open   # 쭈 숫자 창 → 앱
+  adb shell input tap $CX0 $((CY - 6 * D / 1000)); sleep 8; shot 32-cnt-open   # 쭈 숫자 창 → 앱
   adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 >> "$OUT/cnt.txt"
 else echo "NO COUNTER OVERLAY" >> "$OUT/cnt.txt"; fi
 adb logcat -d -s jjugap:I | grep -E "cnt |counts taken|act cnt" >> "$OUT/cnt.txt"
