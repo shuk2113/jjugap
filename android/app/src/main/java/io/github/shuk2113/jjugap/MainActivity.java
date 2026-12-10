@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
 
     static String actOf(Intent i) {
         String a = i == null ? null : i.getStringExtra("act");
-        return "save".equals(a) || "map".equals(a) || "card".equals(a) ? a : null;
+        return "save".equals(a) || "map".equals(a) || "card".equals(a) || "cnt-jj".equals(a) || "cnt-gap".equals(a) ? a : null;
     }
 
     @Override
@@ -123,6 +123,7 @@ public class MainActivity extends Activity {
                 + "{\"id\":\"t3\",\"t\":" + (n - 20 * 60000) + ",\"ti\":\"지난 알림\",\"tx\":\"나오면 안 됨\"}]");
             web.postDelayed(this::finishAndRemoveTask, 3000);
         }
+        if (!stale && getIntent().getBooleanExtra("testcnt", false)) TrackService.setCounts(this, "{\"jj\":12,\"gap\":3}");   // 가상 휴대폰 시험용: 계수기 숫자 (새 웹이 올라가기 전에도 떠 있는 계수기를 시험)
         if (!stale && getIntent().getBooleanExtra("testbk", false)) new Thread(() -> {   // 가상 휴대폰 시험용: 자동 백업 7번 → 5개만 남는지
             for (int i = 1; i <= 7; i++) { String r = CardShare.saveBackup(this, "{\"app\":\"jjukgap\",\"n\":" + i + "}", "jjugap-auto-test-" + i + ".json"); android.util.Log.i("jjugap", "testbk " + i + " " + r); try { Thread.sleep(1100); } catch (InterruptedException ignored) {} }
             android.util.Log.i("jjugap", "testbk count " + CardShare.backupCount(this));
@@ -166,6 +167,7 @@ public class MainActivity extends Activity {
         if ("update".equals(i.getStringExtra("act"))) { Updater.start(this); return; }
         if (i.getBooleanExtra("locon", false) && web != null) web.postDelayed(this::askLocationOn, 600);
         String act = actOf(i);
+        if (act != null) Log.i("jjugap", "act " + act);
         if (act != null && web != null) {
             web.evaluateJavascript("window.jjugapAct ? jjugapAct('" + act + "') : location.replace('" + HOME + "?act=" + act + "')", null);
         }
@@ -349,7 +351,7 @@ public class MainActivity extends Activity {
 
     /** 웹 앱에서 부르는 것들 (window.JjugapNative) */
     class Bridge {
-        @JavascriptInterface public String version() { return "8"; }   // 8: 바다 알림 (물돌이·물살·날씨)   // 7: 기록 자동 백업 (다운로드 폴더)   // 6: 앱을 닫아도 선상 모드·GPS가 이어짐 (boardWasOn)   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
+        @JavascriptInterface public String version() { return "9"; }   // 9: 홈 화면 쭈·갑 계수기 (포인트 저장 단추 대신)   // 8: 바다 알림 (물돌이·물살·날씨)   // 7: 기록 자동 백업 (다운로드 폴더)   // 6: 앱을 닫아도 선상 모드·GPS가 이어짐 (boardWasOn)   // 3: 조과 카드 보내기·저장·글 복사·사진 넣기 · 4: 길안내 앱(intent:) 열기, 없으면 플레이 스토어 · 5: 기록 백업 파일 보내기·고르기
         @JavascriptInterface public void shareText(String t, String name) { CardShare.shareText(MainActivity.this, t, name); }
         @JavascriptInterface public void shareImage(String b64, String name) { CardShare.share(MainActivity.this, b64, name); }
         @JavascriptInterface public String saveImage(String b64, String name) { return CardShare.save(MainActivity.this, b64, name); }
@@ -357,6 +359,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String saveBackup(String t, String name) { return CardShare.saveBackup(MainActivity.this, t, name); }
         @JavascriptInterface public int backupCount() { return CardShare.backupCount(MainActivity.this); }
         @JavascriptInterface public void setAlerts(String json) { TrackService.setAlerts(MainActivity.this, json); }
+        @JavascriptInterface public void setCounts(String json) { TrackService.setCounts(MainActivity.this, json); }
+        @JavascriptInterface public String takeCounts() { return TrackService.takeCounts(MainActivity.this); }
         @JavascriptInterface public boolean locationOn() { return Loc.on(MainActivity.this); }
         @JavascriptInterface public void askLocationOn() { runOnUiThread(MainActivity.this::askLocationOn); }
         @JavascriptInterface public void openLocationSettings() { runOnUiThread(() -> Loc.openSettings(MainActivity.this)); }

@@ -172,6 +172,35 @@ public class TrackService extends Service implements LocationListener {
         if (s != null) s.h.post(s::post);
     }
 
+    // ---------- 쭈·갑 계수기 (앱 9): 웹이 이번 출조 합계를 알려 주고(빈 글자 = 계수기 끔), 홈 화면에서 누른 것은 [시각, 종류, 합계]로 모아 둔다
+    static void setCounts(Context c, String json) {
+        sp(c).edit().putString("cnt", json == null ? "" : json).apply();
+        TrackService s = self; if (s != null) s.h.post(() -> { s.syncBubble(); s.paintCounts(); });
+    }
+    static int[] counts(Context c) {
+        String j = sp(c).getString("cnt", "");
+        int[] r = { 0, 0 };
+        try { org.json.JSONObject o = new org.json.JSONObject(j); r[0] = o.optInt("jj", 0); r[1] = o.optInt("gap", 0); } catch (Exception ignored) { }
+        return r;
+    }
+    static synchronized String takeCounts(Context c) {
+        SharedPreferences p = sp(c); String e = p.getString("cntEv", "[]");
+        p.edit().putString("cntEv", "[]").apply();
+        if (!"[]".equals(e)) Log.i("jjugap", "counts taken " + e);
+        return e;
+    }
+    static synchronized void addCount(Context c, int k, int v) {
+        SharedPreferences p = sp(c); int[] n = counts(c); n[k] = v;
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(p.getString("cntEv", "[]"));
+            a.put(new org.json.JSONArray().put(System.currentTimeMillis()).put(k == 0 ? "jj" : "gap").put(v));
+            while (a.length() > 500) a.remove(0);
+            p.edit().putString("cntEv", a.toString()).putString("cnt", "{\"jj\":" + n[0] + ",\"gap\":" + n[1] + "}").apply();
+        } catch (Exception ignored) { }
+        Log.i("jjugap", "cnt " + (k == 0 ? "jj" : "gap") + " " + v);
+    }
+    void paintCounts() { if (bubble != null) { int[] n = counts(this); bubble.setCounts(n[0], n[1]); } }
+
     static void saved(String t) { TrackService s = self; if (s != null) s.h.post(() -> s.savedNote(t)); }
 
     /** 모아 둔 GPS를 [[위도, 경도, 오차m, 시각ms], ...] 글자로 넘기고 비운다 (파일에 써 둔 것까지) */
@@ -533,7 +562,6 @@ public class TrackService extends Service implements LocationListener {
             .setShowWhen(false)
             .setCategory(Notification.CATEGORY_SERVICE)
             .setContentIntent(offSince != 0 ? locOnIntent(9) : openApp("map", 1))
-            .addAction(new Notification.Action.Builder(null, "포인트 저장", openApp("save", 2)).build())
             .addAction(new Notification.Action.Builder(null, "선상 모드 끄기", stop).build())
             .build();
     }
@@ -558,10 +586,10 @@ public class TrackService extends Service implements LocationListener {
         try { getSystemService(NotificationManager.class).notify(NID2, n); } catch (Exception ignored) { }
     }
 
-    // ---------- 홈 화면 위 '포인트 저장' 단추
+    // ---------- 홈 화면 위 쭈·갑 계수기 (예전 '포인트 저장' 단추 자리 · 포인트는 자동 기록으로만 · 사용자 2026-12-10)
     void syncBubble() {
-        if (appVisible) hidden = false;   // 앱에 들어왔다 나가면 숨긴 단추가 다시 생긴다
-        boolean want = !appVisible && !hidden && prefs().getBoolean("bubble", true) && Settings.canDrawOverlays(this);
+        if (appVisible) hidden = false;   // 앱에 들어왔다 나가면 숨긴 계수기가 다시 생긴다
+        boolean want = !appVisible && !hidden && prefs().getBoolean("bubble", true) && !prefs().getString("cnt", "").isEmpty() && Settings.canDrawOverlays(this);
         if (want && bubble == null) addBubble();
         else if (!want && bubble != null) removeBubble();
     }
@@ -572,13 +600,15 @@ public class TrackService extends Service implements LocationListener {
         DisplayMetrics dm = getResources().getDisplayMetrics();
         float dp = dm.density;
         bubble = new BubbleView(this);
-        int w = Math.round(84 * dp), hh = Math.round(92 * dp);
+        int w = Math.round(BubbleView.widthDp() * dp), hh = Math.round(BubbleView.heightDp() * dp);
+        int[] n0 = counts(this); bubble.n[0] = n0[0]; bubble.n[1] = n0[1];
         lp = new WindowManager.LayoutParams(w, hh, overlayType(),
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
         SharedPreferences sp = prefs();
-        lp.x = clampX(sp.getInt("bx", dm.widthPixels - w - Math.round(8 * dp)));
-        lp.y = clampY(sp.getInt("by", Math.round(dm.heightPixels * 0.62f)));
+        lp.width = w; lp.height = hh;
+        lp.x = clampX(sp.getInt("bx", dm.widthPixels - w - Math.round(4 * dp)));
+        lp.y = clampY(sp.getInt("by", Math.round(dm.heightPixels * 0.56f)));
         bubble.setOnTouchListener(new Drag());
         try {
             wm.addView(bubble, lp);
@@ -595,13 +625,13 @@ public class TrackService extends Service implements LocationListener {
 
     int clampX(int x) {
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        int w = lp != null ? lp.width : Math.round(84 * dm.density);
+        int w = lp != null ? lp.width : Math.round(BubbleView.widthDp() * dm.density);
         return Math.max(0, Math.min(dm.widthPixels - w, x));
     }
 
     int clampY(int y) {
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        int hh = lp != null ? lp.height : Math.round(92 * dm.density);
+        int hh = lp != null ? lp.height : Math.round(BubbleView.heightDp() * dm.density);
         return Math.max(Math.round(24 * dm.density), Math.min(dm.heightPixels - hh, y));
     }
 
@@ -625,24 +655,33 @@ public class TrackService extends Service implements LocationListener {
 
     boolean overTrash() {
         if (trash == null || lp == null) return false;
-        float bx = lp.x + lp.width / 2f, by = lp.y + lp.height * 0.38f;
+        float bx = lp.x + lp.width / 2f, by = lp.y + lp.height / 2f;
         float tx = tlp.x + tlp.width / 2f, ty = tlp.y + tlp.height / 2f;
         return Math.hypot(bx - tx, by - ty) < 80 * getResources().getDisplayMetrics().density;
     }
 
-    void openSave() {
+    void openAct(String act) {
         try {
-            startActivity(new Intent(this, MainActivity.class).putExtra("act", "save")
+            startActivity(new Intent(this, MainActivity.class).putExtra("act", act)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         } catch (Exception e) {
             Log.w("jjugap", "open", e);
-            try { openApp("save", 5).send(); } catch (Exception ignored) { }
+            try { openApp(act, 5).send(); } catch (Exception ignored) { }
         }
+    }
+
+    void tick() {
+        try {
+            android.os.Vibrator v = getSystemService(android.os.Vibrator.class);
+            if (v == null) return;
+            if (android.os.Build.VERSION.SDK_INT >= 29) v.vibrate(android.os.VibrationEffect.createPredefined(android.os.VibrationEffect.EFFECT_TICK));
+            else v.vibrate(android.os.VibrationEffect.createOneShot(14, 120));
+        } catch (Exception ignored) { }
     }
 
     class Drag implements View.OnTouchListener {
         float rx, ry;
-        int x0, y0;
+        int x0, y0, part;
         boolean drag;
         final int slop = ViewConfiguration.get(TrackService.this).getScaledTouchSlop();
 
@@ -651,11 +690,12 @@ public class TrackService extends Service implements LocationListener {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     rx = e.getRawX(); ry = e.getRawY(); x0 = lp.x; y0 = lp.y; drag = false;
-                    bubble.setDown(true);
+                    part = bubble.hit(e.getX(), e.getY());
+                    if (part >= 0 && part < 4) bubble.setPress(part);
                     return true;
                 case MotionEvent.ACTION_MOVE: {
                     float dx = e.getRawX() - rx, dy = e.getRawY() - ry;
-                    if (!drag && Math.hypot(dx, dy) > slop) { drag = true; showTrash(); }
+                    if (!drag && Math.hypot(dx, dy) > slop) { drag = true; bubble.setPress(-1); showTrash(); }
                     if (drag) {
                         lp.x = clampX(Math.round(x0 + dx)); lp.y = clampY(Math.round(y0 + dy));
                         try { wm.updateViewLayout(bubble, lp); } catch (Exception ignored) { }
@@ -664,20 +704,27 @@ public class TrackService extends Service implements LocationListener {
                     return true;
                 }
                 case MotionEvent.ACTION_UP: {
-                    bubble.setDown(false);
-                    if (!drag) { openSave(); return true; }
+                    bubble.setPress(-1);
+                    if (!drag) {
+                        if (part >= 0 && part < 4) {   // − + : 한 마리씩 (합계는 0 아래로 안 내려감)
+                            int k = part / 2, v = Math.max(0, Math.min(999, counts(TrackService.this)[k] + (part % 2 == 1 ? 1 : -1)));
+                            tick(); addCount(TrackService.this, k, v); paintCounts();
+                        } else if (part >= 10) openAct(part == 10 ? "cnt-jj" : "cnt-gap");   // 숫자 창 → 앱 숫자판
+                        else openAct("map");
+                        return true;
+                    }
                     boolean kill = overTrash();
                     hideTrash();
                     if (kill) {
                         hidden = true; removeBubble();
-                        Toast.makeText(TrackService.this, "단추를 숨겼어요. 앱에 들어갔다 나오면 다시 생겨요", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(TrackService.this, "계수기를 숨겼어요. 앱에 들어갔다 나오면 다시 생겨요", Toast.LENGTH_SHORT).show();
                     } else {
                         prefs().edit().putInt("bx", lp.x).putInt("by", lp.y).apply();
                     }
                     return true;
                 }
                 case MotionEvent.ACTION_CANCEL:
-                    bubble.setDown(false);
+                    bubble.setPress(-1);
                     hideTrash();
                     return true;
             }

@@ -221,4 +221,23 @@ shot 6-update
 adb shell dumpsys activity services $P > "$OUT/services.txt" 2>&1
 adb logcat -d > "$OUT/logcat-all.txt"
 grep -E "jjugap|AndroidRuntime|FATAL|chromium|Console" "$OUT/logcat-all.txt" | tail -500 > "$OUT/log.txt"
+# ---------- (C) 홈 화면 쭈·갑 계수기 (2026-12-10): + − 누르면 합계가 바뀌고 [시각, 종류, 합계]로 모이는지 · 숫자 창을 누르면 앱이 열리는지
+adb shell am force-stop $P; sleep 2; adb logcat -c
+adb shell am start -n $P/.MainActivity --es act map --ez testcnt true; sleep 25
+adb shell input keyevent KEYCODE_HOME; sleep 6; shot 30-cnt-home
+B=$(adb logcat -d -s jjugap:I | grep "bubble " | tail -1); echo "$B" > "$OUT/cnt.txt"
+X=$(echo "$B" | sed -E 's/.*bubble ([0-9]+),([0-9]+) ([0-9]+)x([0-9]+).*/\1/'); Y=$(echo "$B" | sed -E 's/.*bubble ([0-9]+),([0-9]+) ([0-9]+)x([0-9]+).*/\2/')
+W=$(echo "$B" | sed -E 's/.*bubble ([0-9]+),([0-9]+) ([0-9]+)x([0-9]+).*/\3/')
+if [ -n "$X" ] && [ "$X" -eq "$X" ] 2>/dev/null; then
+  D=$((W * 1000 / 148))   # 1dp = D/1000 px (계수기 폭 148dp)
+  CX0=$((X + 37 * D / 1000)); CX1=$((X + 111 * D / 1000)); CY=$((Y + 37 * D / 1000))
+  adb shell input tap $((CX0 + 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 1   # 쭈 +
+  adb shell input tap $((CX0 + 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 1   # 쭈 +
+  adb shell input tap $((CX1 - 13 * D / 1000)) $((CY + 19 * D / 1000)); sleep 2   # 갑 −
+  shot 31-cnt-after
+  adb shell run-as $P cat shared_prefs/jjugap.xml 2>/dev/null | grep -E "cnt" >> "$OUT/cnt.txt"
+  adb shell input tap $CX0 $((CY - 4 * D / 1000)); sleep 8; shot 32-cnt-open   # 쭈 숫자 창 → 앱
+  adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 >> "$OUT/cnt.txt"
+else echo "NO COUNTER OVERLAY" >> "$OUT/cnt.txt"; fi
+adb logcat -d -s jjugap:I | grep -E "cnt |counts taken|act cnt" >> "$OUT/cnt.txt"
 echo done > "$OUT/emu-done.txt"

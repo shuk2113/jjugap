@@ -2,68 +2,116 @@ package io.github.shuk2113.jjugap;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.os.SystemClock;
 import android.view.View;
 
-/** 홈 화면 위에 떠 있는 '포인트 저장' 단추: 파란 동그라미 안 흰 핀(+), 아래에 작은 글씨 */
+/** 홈 화면 위에 떠 있는 쭈·갑 계수기 두 개 (앱 안 계수기와 같은 '검정 무광' 모양 · 가로로 나란히) */
 public class BubbleView extends View {
     final float dp;
-    final Paint circle = new Paint(Paint.ANTI_ALIAS_FLAG), pin = new Paint(Paint.ANTI_ALIAS_FLAG),
-        pill = new Paint(Paint.ANTI_ALIAS_FLAG), text = new Paint(Paint.ANTI_ALIAS_FLAG);
-    final Path pinPath = new Path(), plus = new Path();
-    boolean down;
-    static final String LABEL = "포인트 저장";
+    final Paint body = new Paint(Paint.ANTI_ALIAS_FLAG), rim = new Paint(Paint.ANTI_ALIAS_FLAG), win = new Paint(Paint.ANTI_ALIAS_FLAG),
+        cell = new Paint(Paint.ANTI_ALIAS_FLAG), digit = new Paint(Paint.ANTI_ALIAS_FLAG), label = new Paint(Paint.ANTI_ALIAS_FLAG),
+        btn = new Paint(Paint.ANTI_ALIAS_FLAG), btnRim = new Paint(Paint.ANTI_ALIAS_FLAG), sign = new Paint(Paint.ANTI_ALIAS_FLAG);
+    static final String[] AB = { "쭈", "갑" };
+    static final int[] COL = { 0xFFE8604A, 0xFFB8803A };
+    final int[] n = { 0, 0 }, old = { 0, 0 };
+    final long[] at = { 0, 0 };
+    int press = -1;   // 누르고 있는 단추: 0 쭈− 1 쭈+ 2 갑− 3 갑+
+    static final float D = 66, GAP = 8, PAD = 4;   // 계수기 지름 · 사이 · 둘레 여백 (dp)
 
     public BubbleView(Context c) {
         super(c);
         dp = getResources().getDisplayMetrics().density;
         setLayerType(LAYER_TYPE_SOFTWARE, null);   // 그림자
-        circle.setColor(0xFF2F7DF6);
-        circle.setShadowLayer(6 * dp, 0, 2 * dp, 0x66000000);
-        pin.setColor(0xFFFFFFFF);
-        pin.setStyle(Paint.Style.STROKE);
-        pin.setStrokeJoin(Paint.Join.ROUND);
-        pin.setStrokeCap(Paint.Cap.ROUND);
-        pill.setColor(0xE60D1819);
-        pill.setShadowLayer(3 * dp, 0, 1 * dp, 0x44000000);
-        text.setColor(0xFFFFFFFF);
-        text.setTextSize(12 * dp);
-        text.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        text.setTextAlign(Paint.Align.CENTER);
-        // 24칸 기준 핀 모양 (웹 앱 단추와 같은 그림)
-        pinPath.moveTo(12f, 21.3f);
-        pinPath.cubicTo(9.5f, 18.9f, 5.4f, 14.6f, 5.4f, 10f);
-        pinPath.arcTo(new RectF(5.4f, 3.4f, 18.6f, 16.6f), 180f, 180f);
-        pinPath.cubicTo(18.6f, 14.6f, 14.5f, 18.9f, 12f, 21.3f);
-        pinPath.close();
-        plus.moveTo(12f, 7f); plus.lineTo(12f, 13f);
-        plus.moveTo(9f, 10f); plus.lineTo(15f, 10f);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(3 * dp);
+        win.setColor(0xFF0A0B0C);
+        digit.setColor(0xFF111111);
+        digit.setTextAlign(Paint.Align.CENTER);
+        digit.setTextSize(14 * dp);
+        digit.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        label.setTextAlign(Paint.Align.CENTER);
+        label.setTextSize(10 * dp);
+        label.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        btnRim.setStyle(Paint.Style.STROKE);
+        btnRim.setStrokeWidth(1.5f * dp);
+        sign.setColor(Color.WHITE);
+        sign.setStrokeWidth(2 * dp);
+        sign.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    void setDown(boolean d) { down = d; invalidate(); }
+    static int widthDp() { return Math.round(2 * D + GAP + 2 * PAD); }
+    static int heightDp() { return Math.round(D + 2 * PAD); }
+
+    void setCounts(int jj, int gap) {
+        int[] v = { jj, gap };
+        for (int i = 0; i < 2; i++) if (v[i] != n[i]) { old[i] = n[i]; n[i] = v[i]; at[i] = SystemClock.uptimeMillis(); }
+        invalidate();
+    }
+
+    float cx(int i) { return (PAD + D / 2 + i * (D + GAP)) * dp; }
+    float cy() { return (PAD + D / 2) * dp; }
+
+    /** 누른 자리: 0 쭈− 1 쭈+ 2 갑− 3 갑+ · 10 쭈 숫자 창 · 11 갑 숫자 창 · -1 몸통 (끌기) */
+    int hit(float x, float y) {
+        for (int i = 0; i < 2; i++) {
+            float X = cx(i), Y = cy();
+            if (Math.hypot(x - (X - 13 * dp), y - (Y + 19 * dp)) < 15 * dp) return i * 2;
+            if (Math.hypot(x - (X + 13 * dp), y - (Y + 19 * dp)) < 15 * dp) return i * 2 + 1;
+            if (Math.abs(x - X) < 28 * dp && y > Y - 16 * dp && y < Y + 7 * dp) return 10 + i;
+        }
+        return -1;
+    }
+
+    void setPress(int p) { if (p != press) { press = p; invalidate(); } }
 
     @Override
     protected void onDraw(Canvas c) {
-        float w = getWidth(), cx = w / 2f, r = 28 * dp * (down ? 0.93f : 1f), cy = 6 * dp + 28 * dp;
-        c.drawCircle(cx, cy, r, circle);
-        float s = 30 * dp / 24f * (down ? 0.93f : 1f);
-        Matrix m = new Matrix();
-        m.setScale(s, s);
-        m.postTranslate(cx - 12 * s, cy - 12.4f * s);
-        Path a = new Path(pinPath), b = new Path(plus);
-        a.transform(m); b.transform(m);
-        pin.setStrokeWidth(2.1f * s);
-        c.drawPath(a, pin);
-        pin.setStrokeWidth(2.3f * s);
-        c.drawPath(b, pin);
-        float tw = text.measureText(LABEL), ph = 20 * dp, top = cy + 28 * dp + 5 * dp;
-        RectF rr = new RectF(cx - tw / 2 - 8 * dp, top, cx + tw / 2 + 8 * dp, top + ph);
-        c.drawRoundRect(rr, ph / 2, ph / 2, pill);
-        Paint.FontMetrics fm = text.getFontMetrics();
-        c.drawText(LABEL, cx, top + ph / 2 - (fm.ascent + fm.descent) / 2, text);
+        boolean anim = false;
+        for (int i = 0; i < 2; i++) {
+            float X = cx(i), Y = cy(), R = D / 2 * dp - 1.5f * dp;
+            body.setShader(new RadialGradient(X, Y - R * 0.36f, R * 1.4f, 0xFF3A3E42, 0xFF16181A, Shader.TileMode.CLAMP));
+            body.setShadowLayer(5 * dp, 0, 2 * dp, 0x66000000);
+            c.drawCircle(X, Y, R, body);
+            rim.setColor(COL[i]);
+            c.drawCircle(X, Y, R, rim);
+            label.setColor(COL[i]);
+            c.drawText(AB[i], X, Y - 19 * dp, label);
+            // 숫자 창 (흰 칸 세 개, 바뀐 자리는 굴러 내려온다)
+            float cw = 13 * dp, ch = 18 * dp, g = 1 * dp, ww = 3 * cw + 2 * g + 4 * dp, top = Y - 15 * dp;
+            c.drawRoundRect(new RectF(X - ww / 2, top, X + ww / 2, top + ch + 4 * dp), 3 * dp, 3 * dp, win);
+            String s = String.format("%03d", Math.max(0, Math.min(999, n[i]))), o = String.format("%03d", Math.max(0, Math.min(999, old[i])));
+            float f = Math.min(1f, (SystemClock.uptimeMillis() - at[i]) / 220f); if (f < 1) anim = true;
+            for (int k = 0; k < 3; k++) {
+                float l = X - ww / 2 + 2 * dp + k * (cw + g), t = top + 2 * dp;
+                RectF r = new RectF(l, t, l + cw, t + ch);
+                cell.setShader(new LinearGradient(0, t, 0, t + ch, new int[] { 0xFFFFFFFF, 0xFFE4E4E0, 0xFFFFFFFF }, null, Shader.TileMode.CLAMP));
+                c.drawRoundRect(r, 2 * dp, 2 * dp, cell);
+                c.save(); c.clipRect(r);
+                float base = t + ch / 2 - (digit.ascent() + digit.descent()) / 2;
+                if (s.charAt(k) != o.charAt(k) && f < 1) {
+                    float e = 1 - (1 - f) * (1 - f) * (1 - f);
+                    c.drawText(String.valueOf(o.charAt(k)), l + cw / 2, base + e * ch, digit);
+                    c.drawText(String.valueOf(s.charAt(k)), l + cw / 2, base - (1 - e) * ch, digit);
+                } else c.drawText(String.valueOf(s.charAt(k)), l + cw / 2, base, digit);
+                c.restore();
+            }
+            // − + 단추
+            for (int k = 0; k < 2; k++) {
+                float bx = X + (k == 0 ? -13 : 13) * dp, by = Y + 19 * dp, br = (k == 0 ? 10 : 11) * dp * (press == i * 2 + k ? 0.86f : 1f);
+                if (k == 0) { btn.setColor(0xFF2A2D31); c.drawCircle(bx, by, br, btn); btnRim.setColor(COL[i]); c.drawCircle(bx, by, br, btnRim); }
+                else { btn.setColor(COL[i]); c.drawCircle(bx, by, br, btn); }
+                float a = 4.5f * dp;
+                c.drawLine(bx - a, by, bx + a, by, sign);
+                if (k == 1) c.drawLine(bx, by - a, bx, by + a, sign);
+            }
+        }
+        if (anim) postInvalidateOnAnimation();
     }
 }
