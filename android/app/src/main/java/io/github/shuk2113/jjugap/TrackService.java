@@ -707,8 +707,8 @@ public class TrackService extends Service implements LocationListener {
                     bubble.setPress(-1);
                     if (!drag) {
                         if (part >= 0 && part < 4) {   // − + : 한 마리씩 (합계는 0 아래로 안 내려감)
-                            int k = part / 2, v = Math.max(0, Math.min(999, counts(TrackService.this)[k] + (part % 2 == 1 ? 1 : -1)));
-                            tick(); addCount(TrackService.this, k, v); paintCounts();
+                            int k = part / 2, nv = Math.max(0, Math.min(999, counts(TrackService.this)[k] + (part % 2 == 1 ? 1 : -1)));
+                            tick(); addCount(TrackService.this, k, nv); paintCounts();
                         } else if (part >= 10) openAct(part == 10 ? "cnt-jj" : "cnt-gap");   // 숫자 창 → 앱 숫자판
                         else openAct("map");
                         return true;
