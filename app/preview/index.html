@@ -327,16 +327,16 @@ html.mv-on .app *{animation-play-state:paused !important} html.mv-hide .app{visi
 /* 쭈·갑 계수기 (2번 검정 무광 · 가로 두 개) */
 .mv-cnt{position:absolute; right:8px; top:0; z-index:2; display:flex; gap:8px; transition:transform .25s cubic-bezier(.2,.85,.25,1)}
 .mv-cnt .cn{position:relative; width:78px; height:78px; border-radius:50%; box-sizing:border-box; border:3px solid var(--c); background:radial-gradient(circle at 50% 32%, #3A3E42, #16181A 72%); box-shadow:0 4px 12px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08); display:flex; flex-direction:column; align-items:center}
-.mv-cnt .ab{margin-top:5px; font-size:11px; line-height:1; color:var(--c); font-weight:800}
-.mv-cnt .dg{display:flex; gap:1px; margin-top:3px; padding:2px; border:0; border-radius:4px; background:#0A0B0C; box-shadow:inset 0 1px 3px rgba(0,0,0,.8); cursor:pointer}
+.mv-cnt .ab{margin-top:4px; font-size:11px; line-height:1; color:var(--c); font-weight:800}
+.mv-cnt .dg{display:flex; gap:1px; margin-top:2px; padding:2px; border:0; border-radius:4px; background:#0A0B0C; box-shadow:inset 0 1px 3px rgba(0,0,0,.8); cursor:pointer}
 .mv-cnt .dg i{display:block; width:15px; height:21px; overflow:hidden; border-radius:2px; background:linear-gradient(#FFFFFF,#E4E4E0 50%,#FFFFFF); color:#111; font:800 16px/21px ui-monospace,Menlo,monospace; font-style:normal; text-align:center}
 .mv-cnt .dg i.roll{animation:cnRoll .22s cubic-bezier(.2,.85,.25,1)}
 @keyframes cnRoll{from{transform:translateY(-70%); opacity:.2} to{transform:none; opacity:1}}
-.mv-cnt .bt{display:flex; gap:12px; margin-top:4px}
-.mv-cnt .bt button{position:relative; width:22px; height:22px; padding:0; border-radius:50%; font:700 16px/1 system-ui,sans-serif; color:#fff; display:grid; place-items:center; -webkit-tap-highlight-color:transparent}
+.mv-cnt .bt{display:flex; gap:10px; margin-top:3px}
+.mv-cnt .bt button{position:relative; width:20px; height:20px; padding:0; border-radius:50%; font:700 15px/1 system-ui,sans-serif; color:#fff; display:grid; place-items:center; -webkit-tap-highlight-color:transparent}
 .mv-cnt .bt button::after{content:''; position:absolute; inset:-9px}
 .mv-cnt .bt .mi{border:1.5px solid var(--c); background:#2A2D31}
-.mv-cnt .bt .pl{border:0; background:var(--c); width:24px; height:24px; font-size:19px}
+.mv-cnt .bt .pl{border:0; background:var(--c); width:22px; height:22px; font-size:18px}
 .mv-cnt .bt button:active{transform:scale(.88)}
 .cn-kp{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center}
 .cn-kp .box{width:min(420px,100%); box-sizing:border-box; padding:16px 16px calc(14px + env(safe-area-inset-bottom)); border-radius:18px 18px 0 0; background:var(--card); color:var(--ink); border-top:4px solid var(--c)}
