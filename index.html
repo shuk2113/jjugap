@@ -11306,6 +11306,7 @@ const TideHarm = (() => {
       for (const e of L) if (e && (e[1] === 'jj' || e[1] === 'gap') && +e[0] >= s0 - 60000) cnApply(e[1], +e[2], +e[0], 'replay');   // 지난 출조 때 남은 것은 버림
     }
     addEventListener('jjugap-sp', () => { cnPaint(); natCnt(); });
+    if (window.__JJ_TEST) window.__jjFoc = () => focKey;
     if (window.__JJ_TEST) window.__jjCnt = { set: (k, v, how) => cnApply(k, v, Date.now(), how || 'set'), get: () => cnGet(), replay: (k, v, t) => cnApply(k, v, t, 'replay'), back: ms => { if (board) board.since -= ms; }, off: () => boardOff(), take: () => natCounts(), pts: () => sesPts().map(q => [q.id, q.jj, q.gap]), pend: () => board && board.pend };
     function boardOn() {
       if (onBoard) return;
@@ -11925,7 +11926,7 @@ const TideHarm = (() => {
       mode = mode === 'save' ? 'save' : 'info'; selId = null; paintPanel(true); kick(); draw();
     };
     // ---------- 손가락: 끌기 · 두 손가락 확대 · 두 번 톡 확대 · 길게 눌러 가상 위치 · 포인트 누르기
-    const ptrs = new Map(); let sharpT = 0, g = null, lastTap = 0, lastTapX = 0, lastTapY = 0, pressT = 0;
+    const ptrs = new Map(); let sharpT = 0, g = null, lastTap = 0, lastTapX = 0, lastTapY = 0, pressT = 0, unfocT = 0;
     const pinchInfo = () => { const [a, b] = [...ptrs.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
     cv.addEventListener('pointerdown', e => {
       cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -11978,13 +11979,21 @@ const TideHarm = (() => {
         const lHit = !hit && lblHits.filter(b => g.x0 >= b.x0 && g.x0 <= b.x1 && g.y0 >= b.y0 && g.y0 <= b.y1).sort((a, b) => Math.abs((a.y0 + a.y1) / 2 - g.y0) - Math.abs((b.y0 + b.y1) / 2 - g.y0))[0], tr0 = lHit && tripByKey(lHit.key);   // 이름표를 누르면 그 출조 정리 (포인트를 누른 게 아닐 때)
         if (hit && mode === 'detail' && selId === hit.id) { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); draw(); }   // 열린 포인트를 다시 누르면 닫기 (사용자 2026-11-29)
         else if (hit && !viewMode && tripGroups().by.has(hit.id) && !focCur.has(tripGroups().by.get(hit.id).tr.key)) {   // 예전 출조 점: 먼저 그 출조만 또렷하게, 한 번 더 누르면 포인트 창 (사용자 2026-12-07)
-          { const T = tripGroups().by.get(hit.id).tr, s0 = onBoard && board ? board.since || 0 : Infinity; focKey = T.pts.some(q => q.t >= s0) ? null : T.key; } if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); } draw(); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
+          clearTimeout(unfocT); { const T = tripGroups().by.get(hit.id).tr, s0 = onBoard && board ? board.since || 0 : Infinity; focKey = T.pts.some(q => q.t >= s0) ? null : T.key; } if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); } draw(); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
         }
         else if (hit) showDetail(hit.id);
         else if (tr0 && mode === 'sum' && sumTr && sumTr.key === tr0.key) { sheetAtLeast('open'); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }   // 손잡이로 내려 둔 같은 출조 정리 → 다시 펼치기 (사용자 2026-11-29)
         else if (tr0) { sumBack = 'map'; if (mainToastEl) { clearTimeout(mainToastT); mainToastEl.hidden = true; } showSum(tr0); try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} lastTap = 0; }
-        else if (now - lastTap < 320) { zoomAt(2, g.x0, g.y0); lastTap = 0; }
-        else { lastTap = now; lastTapX = g.x0; lastTapY = g.y0; }
+        else if (now - lastTap < 320) { clearTimeout(unfocT); zoomAt(2, g.x0, g.y0); lastTap = 0; }   // 두 번 누름 = 확대만 (펼친 출조는 그대로)
+        else {
+          lastTap = now; lastTapX = g.x0; lastTapY = g.y0;
+          // 빈 바다를 한 번 누르면 펼친 예전 출조를 다시 점으로 (사용자 2026-12-11) · 두 번 누름(확대)과 헷갈리지 않게 잠깐 기다렸다가
+          if (!viewMode && focKey) { clearTimeout(unfocT); unfocT = setTimeout(() => {
+            if (!focKey || viewMode) return; focKey = null;
+            if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); }
+            draw();
+          }, 330); }
+        }
       }
       if (g && g.qz && g.moved) lastTap = 0;
       g = null;
