@@ -11312,12 +11312,12 @@ const TideHarm = (() => {
     // 떠 있는 계수기(앱 9부터): 숫자를 알려 주고, 앱 밖에서 누른 것을 받아 누른 시각으로 넣는다
     function natCnt() { try { if (NAT && natV() >= 9 && NAT.setCounts) NAT.setCounts(cnWant() ? JSON.stringify(cnGet()) : ''); } catch (_) {} }
     function natCounts() {
-      if (!NAT || !onBoard || natV() < 9 || !NAT.takeCounts) return;
-      let L = []; try { L = JSON.parse(NAT.takeCounts() || '[]') || []; } catch (_) { L = []; }
-      for (const e of L) if (e && (e[1] === 'jj' || e[1] === 'gap')) cnApply(e[1], +e[2], +e[0], 'replay');
+      let L = []; try { if (!NAT || !onBoard || natV() < 9 || !NAT.takeCounts) return; L = JSON.parse(NAT.takeCounts() || '[]') || []; } catch (_) { return; }
+      const s0 = (board && board.since) || 0;
+      for (const e of L) if (e && (e[1] === 'jj' || e[1] === 'gap') && +e[0] >= s0 - 60000) cnApply(e[1], +e[2], +e[0], 'replay');   // 지난 출조 때 남은 것은 버림
     }
     addEventListener('jjugap-sp', () => { cnPaint(); natCnt(); });
-    if (window.__JJ_TEST) window.__jjCnt = { set: (k, v, how) => cnApply(k, v, Date.now(), how || 'set'), get: () => cnGet(), replay: (k, v, t) => cnApply(k, v, t, 'replay'), back: ms => { if (board) board.since -= ms; }, pts: () => sesPts().map(q => [q.id, q.jj, q.gap]), pend: () => board && board.pend };
+    if (window.__JJ_TEST) window.__jjCnt = { set: (k, v, how) => cnApply(k, v, Date.now(), how || 'set'), get: () => cnGet(), replay: (k, v, t) => cnApply(k, v, t, 'replay'), back: ms => { if (board) board.since -= ms; }, off: () => boardOff(), take: () => natCounts(), pts: () => sesPts().map(q => [q.id, q.jj, q.gap]), pend: () => board && board.pend };
     function boardOn() {
       if (onBoard) return;
       onBoard = true; seaFrom = 0; if (!board || !board.since) board = { since: Date.now(), sea: false, portFrom: 0, cnt: { jj: 0, gap: 0 }, pend: { jj: 0, gap: 0 } };
@@ -11326,6 +11326,7 @@ const TideHarm = (() => {
     }
     function boardOff(msg) {
       if (!onBoard) return;
+      natCounts();   // 끄기 전에 홈 화면 계수기에서 누른 것을 먼저 넣는다 (항구에 들어와 자동으로 꺼질 때 버려지지 않게)
       try {   // 오늘 다녀온 출조가 있으면 '오늘 출조 정리'를 띄운다
         const today = kstDay(Date.now()), tr = tripGroups().list.find(t => kstDay(t.pts[t.pts.length - 1].t) === today);
         const since = (board && board.since) || 0, fresh = tr && ((board && board.sea) || tr.pts.some(p => p.t >= since));   // 이번 선상 모드에서 바다에 나갔거나 기록이 생겼을 때만
