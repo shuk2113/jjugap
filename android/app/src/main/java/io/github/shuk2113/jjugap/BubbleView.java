@@ -23,11 +23,12 @@ public class BubbleView extends View {
     final int[] n = { 0, 0 }, old = { 0, 0 };
     final long[] at = { 0, 0 };
     int press = -1;   // 누르고 있는 단추: 0 쭈− 1 쭈+ 2 갑− 3 갑+
-    static final float D = 66, GAP = 8, PAD = 4;   // 계수기 지름 · 사이 · 둘레 여백 (dp)
+    static final float D = 66, GAP = 8, PAD = 4;   // 계수기 지름 · 사이 · 둘레 여백 (그림 단위)
+    static final float K = 1.5f;   // 실제 크기 = 그림 단위 × 1.5 dp (사용자 2026-12-11: 누르기 편하게 1.5배)
 
     public BubbleView(Context c) {
         super(c);
-        dp = getResources().getDisplayMetrics().density;
+        dp = getResources().getDisplayMetrics().density * K;
         setLayerType(LAYER_TYPE_SOFTWARE, null);   // 그림자
         rim.setStyle(Paint.Style.STROKE);
         rim.setStrokeWidth(3 * dp);
@@ -46,8 +47,8 @@ public class BubbleView extends View {
         sign.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    static int widthDp() { return Math.round(2 * D + GAP + 2 * PAD); }
-    static int heightDp() { return Math.round(D + 2 * PAD); }
+    static int widthDp() { return Math.round((2 * D + GAP + 2 * PAD) * K); }
+    static int heightDp() { return Math.round((D + 2 * PAD) * K); }
 
     void setCounts(int jj, int gap) {
         int[] v = { jj, gap };
@@ -60,13 +61,16 @@ public class BubbleView extends View {
 
     /** 누른 자리: 0 쭈− 1 쭈+ 2 갑− 3 갑+ · 10 쭈 숫자 창 · 11 갑 숫자 창 · -1 몸통 (끌기) */
     int hit(float x, float y) {
+        int best = -1; double bd = 17 * dp;   // − + 는 단추 둘레까지 넓게, 둘 중 가까운 쪽
         for (int i = 0; i < 2; i++) {
             float X = cx(i), Y = cy();
-            if (Math.hypot(x - (X - 12 * dp), y - (Y + 16 * dp)) < 14 * dp) return i * 2;
-            if (Math.hypot(x - (X + 12 * dp), y - (Y + 16 * dp)) < 14 * dp) return i * 2 + 1;
-            if (Math.abs(x - X) < 28 * dp && y > Y - 18 * dp && y < Y + 5 * dp) return 10 + i;
+            if (Math.abs(x - X) < 28 * dp && y > Y - 18 * dp && y < Y + 4 * dp) return 10 + i;
+            for (int k = 0; k < 2; k++) {
+                double d = Math.hypot(x - (X + (k == 0 ? -12 : 12) * dp), y - (Y + 16 * dp));
+                if (d < bd) { bd = d; best = i * 2 + k; }
+            }
         }
-        return -1;
+        return best;
     }
 
     void setPress(int p) { if (p != press) { press = p; invalidate(); } }
