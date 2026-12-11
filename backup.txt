@@ -1,0 +1,7 @@
+Row: 1 _display_name=jjugap-auto-test-3.json, relative_path=Download/쭈갑이 물때/, _size=23
+Row: 2 _display_name=jjugap-auto-test-4.json, relative_path=Download/쭈갑이 물때/, _size=23
+Row: 3 _display_name=jjugap-auto-test-5.json, relative_path=Download/쭈갑이 물때/, _size=23
+Row: 4 _display_name=jjugap-auto-test-6.json, relative_path=Download/쭈갑이 물때/, _size=23
+Row: 5 _display_name=jjugap-auto-test-7.json, relative_path=Download/쭈갑이 물때/, _size=23
+auto backup kept 5 (ok)
+newest in Download/쭈갑이 물때 (ok)

@@ -1,0 +1,6 @@
+after share:     topResumedActivity=ActivityRecord{465d75b u0 com.android.intentresolver/.ChooserActivity t14}
+card share sheet (ok)
+card in gallery (ok): Row: 0 _display_name=jjugap-20261211-sticker.jpg, relative_path=Pictures/쭈갑이 물때/
+after photo:     topResumedActivity=ActivityRecord{d0d80ec u0 com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerGetContentActivity t14}
+photo picker (ok)
+after back:     topResumedActivity=ActivityRecord{5badfdc u0 io.github.shuk2113.jjugap/.MainActivity t14}

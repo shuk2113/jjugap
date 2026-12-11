@@ -1,0 +1,33 @@
+off: location=0 false
+tapText 위치가 꺼져 기록이 멈췄어요 -> 587 730
+tapText ^(OK|Ok|확인|Turn on|TURN ON|사용)\| -> 842 1356
+after-ask: location=3 true
+tapText ^선상 모드 끄기\| -> 
+tapExpand 선상 모드 켜짐 -> 945 641
+tapText ^선상 모드 끄기\| -> 
+tapExpand 선상 모드 켜짐 -> 964 1270
+tapText ^선상 모드 끄기\| -> 289 1502
+end note none (ok)
+tapText ^(OK|Ok|확인|Turn on|TURN ON|사용)\| -> 842 1356
+after-ask2: location=3 true
+tapText \|mv-off$ -> 999 200
+end dialog none (ok)
+12-11 00:54:22.762  8118  8118 I jjugap  : loc off
+12-11 00:56:22.771  8118  8118 I jjugap  : loc off note
+12-11 00:57:17.399  8118  8118 I jjugap  : loc on by app
+12-11 00:57:22.856  8118  8118 I jjugap  : loc on
+12-11 00:58:18.601  8118  8118 I jjugap  : loc off
+12-11 00:58:34.793  8118  8118 I jjugap  : loc on by app
+12-11 00:58:48.652  8118  8118 I jjugap  : loc on
+recents reopen: board stays off (ok)
+recents reopen: no location dialog (ok)
+12-11 00:59:24.649  9214  9214 I jjugap  : launch from history: act ignored
+tapText \|pk-btn$ -> 
+tapText \|pk-btn$ -> 
+tapText \|pk-btn$ -> 
+tapText ^길안내 앱\| -> 
+tapText ^길안내 앱\| -> 
+tapText ^길안내 앱\| -> 
+tapText ^네이버지도\| -> 
+tapText ^네이버지도\| -> 
+tapText ^네이버지도\| -> 

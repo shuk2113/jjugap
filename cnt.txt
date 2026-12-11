@@ -1,0 +1,7 @@
+12-11 00:27:06.620  2787  2787 I jjugap  : bubble 486,1237 583x291 screen 1080x2209
+    topResumedActivity=ActivityRecord{3ce6986 u0 io.github.shuk2113.jjugap/.MainActivity t8}
+12-11 00:27:09.943  2787  2787 I jjugap  : cnt jj 1
+12-11 00:27:11.015  2787  2787 I jjugap  : cnt jj 2
+12-11 00:27:12.066  2787  2787 I jjugap  : cnt gap 0
+12-11 00:27:12.781  2787  3456 I jjugap  : counts taken [[1796948829943,"jj",1],[1796948831015,"jj",2],[1796948832066,"gap",0]]
+12-11 00:27:15.592  2787  2787 I jjugap  : act cnt-jj

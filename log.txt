@@ -1,0 +1,102 @@
+12-11 01:01:52.463   517  2034 V SplashScreenExceptionList: SplashScreen checking exception for package io.github.shuk2113.jjugap (target sdk:34) -> false
+12-11 01:01:52.467   822   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@d65c902 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=2150688 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1216213} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4cabc50 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-11 01:01:52.468   517  2034 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-11 01:01:52.489   517  1903 D CoreBackPreview: Window{68b5ef3 u0 Splash Screen io.github.shuk2113.jjugap}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ea3629, mPriority=0, mIsAnimationCallback=false}
+12-11 01:01:52.493   517   545 I ActivityManager: Start proc 9957:io.github.shuk2113.jjugap/u0a192 for next-top-activity {io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-11 01:01:52.531   517   534 V WindowManager: Sent Transition #46 createdAt=12-11 01:01:52.461 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=2150688 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{191b96b Task{d47d457 #16 type=standard A=10192:io.github.shuk2113.jjugap}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{54cbcc8 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-11 01:01:52.531   517   534 V WindowManager:     info={id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{191b96b Task{d47d457 #16 type=standard A=10192:io.github.shuk2113.jjugap}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0xd72f74f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6de9267 Task{4f27c6c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xaa35b8b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-11 01:01:52.555  9957  9957 I shuk2113.jjugap: Using CollectorTypeCC GC.
+12-11 01:01:52.578  9957  9957 W shuk2113.jjugap: Unexpected CPU variant for x86: x86_64.
+12-11 01:01:52.578  9957  9957 W shuk2113.jjugap: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:01:52.580  9957  9957 E shuk2113.jjugap: Not starting debugger since process cannot load the jdwp agent.
+12-11 01:01:52.668  9957  9957 D nativeloader: Configuring clns-6 for other apk /data/app/~~s3qZSDdMiXCz7lOK2PdtRg==/io.github.shuk2113.jjugap-DE5d5wPpIF2iW7wQFg5sfQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~s3qZSDdMiXCz7lOK2PdtRg==/io.github.shuk2113.jjugap-DE5d5wPpIF2iW7wQFg5sfQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.shuk2113.jjugap
+12-11 01:01:52.687  9957  9957 V GraphicsEnvironment: ANGLE GameManagerService for io.github.shuk2113.jjugap: false
+12-11 01:01:52.687  9957  9957 V GraphicsEnvironment: io.github.shuk2113.jjugap is not listed in per-application setting
+12-11 01:01:52.705  9957  9957 W shuk2113.jjugap: Entry not found
+12-11 01:01:52.733  9957  9981 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.shuk2113.jjugap/app_webview/variations_seed_new"
+12-11 01:01:52.733  9957  9981 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.shuk2113.jjugap/app_webview/variations_seed"
+12-11 01:01:52.772   517   545 I ActivityManager: Start proc 9991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+12-11 01:01:52.780  9991  9991 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-11 01:01:52.784  9957  9986 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-11 01:01:52.784  9957  9987 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-11 01:01:52.785  9957  9987 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-11 01:01:52.829   517  2447 D ConnectivityService: requestNetwork for uid/pid:10192/9957 activeRequest: null callbackRequest: 192 [NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-11 01:01:52.830   517   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.879   517  2034 D CoreBackPreview: Window{fabea91 u0 io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@495b90b, mPriority=0, mIsAnimationCallback=false}
+12-11 01:01:52.940  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555712-jjugap-auto-test-1.json. Uid: 10192
+12-11 01:01:52.944  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:52.944  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555712-jjugap-auto-test-1.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-1.json
+12-11 01:01:52.977  9957 10024 I jjugap  : auto backup 23 kept 2
+12-11 01:01:52.977  9957 10024 I jjugap  : testbk 1 ok
+12-11 01:01:53.054   517   534 I ActivityTaskManager: Displayed io.github.shuk2113.jjugap/.MainActivity for user 0: +592ms
+12-11 01:01:53.089   517  1903 D CoreBackPreview: Window{68b5ef3 u0 Splash Screen io.github.shuk2113.jjugap EXITING}: Setting back callback null
+12-11 01:01:53.089   517   805 W InputManager-JNI: Input channel object '68b5ef3 Splash Screen io.github.shuk2113.jjugap (client)' was disposed without first being removed with the input manager!
+12-11 01:01:53.093   517   805 I ImeTracker: io.github.shuk2113.jjugap:7b113838: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-11 01:01:53.093   517   805 I ImeTracker: io.github.shuk2113.jjugap:7b113838: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 01:01:53.095  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.shuk2113.jjugap fieldId=0 fieldName=null extras=null}, false)
+12-11 01:01:54.084  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555714-jjugap-auto-test-2.json. Uid: 10192
+12-11 01:01:54.087  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:54.088  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555714-jjugap-auto-test-2.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-2.json
+12-11 01:01:54.097  9957 10024 I jjugap  : auto backup 23 kept 3
+12-11 01:01:54.097  9957 10024 I jjugap  : testbk 2 ok
+12-11 01:01:55.203  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555715-jjugap-auto-test-3.json. Uid: 10192
+12-11 01:01:55.204  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:55.205  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555715-jjugap-auto-test-3.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-3.json
+12-11 01:01:55.213  9957 10024 I jjugap  : auto backup 23 kept 4
+12-11 01:01:55.213  9957 10024 I jjugap  : testbk 3 ok
+12-11 01:01:56.320  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555716-jjugap-auto-test-4.json. Uid: 10192
+12-11 01:01:56.321  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:56.322  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555716-jjugap-auto-test-4.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-4.json
+12-11 01:01:56.327  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:56.327  9957 10024 I jjugap  : testbk 4 ok
+12-11 01:01:57.433  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555717-jjugap-auto-test-5.json. Uid: 10192
+12-11 01:01:57.434  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:57.436  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555717-jjugap-auto-test-5.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-5.json
+12-11 01:01:57.465  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:57.479  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:57.479  9957 10024 I jjugap  : testbk 5 ok
+12-11 01:01:58.583  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json. Uid: 10192
+12-11 01:01:58.584  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:58.584  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-6.json
+12-11 01:01:58.584  1613  1802 E StorageManager: Failed to open /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json to set project id.: No such file or directory
+12-11 01:01:58.584  1613  1802 W MediaProvider: Failed to update quota type for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json
+12-11 01:01:58.584  1613  1802 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json
+12-11 01:01:58.590  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:58.591  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:58.591  9957 10024 I jjugap  : testbk 6 ok
+12-11 01:01:59.695  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555719-jjugap-auto-test-7.json. Uid: 10192
+12-11 01:01:59.696  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:59.696  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555719-jjugap-auto-test-7.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-7.json
+12-11 01:01:59.706  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:59.707  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:59.707  9957 10024 I jjugap  : testbk 7 ok
+12-11 01:02:00.810  9957 10024 I jjugap  : testbk count 5
+12-11 01:02:10.618   517  1991 W ProcessStats: Tracking association SourceState{5680050 io.github.shuk2113.jjugap/10192 BTop #18651} whose proc state 2 is better than process ProcessState{53201b2 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (54 skipped)
+12-11 01:02:17.543 10082 10082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:17.545 10082 10082 I AndroidRuntime: Using default boot image
+12-11 01:02:17.545 10082 10082 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:17.576 10082 10082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:17.592 10082 10082 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:17.597 10082 10082 D AndroidRuntime: Shutting down VM
+12-11 01:02:18.450 10096 10096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:18.453 10096 10096 I AndroidRuntime: Using default boot image
+12-11 01:02:18.453 10096 10096 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:18.484 10096 10096 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:18.502 10096 10096 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:18.508 10096 10096 D AndroidRuntime: Shutting down VM
+12-11 01:02:19.364 10109 10109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:19.366 10109 10109 I AndroidRuntime: Using default boot image
+12-11 01:02:19.366 10109 10109 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:19.396 10109 10109 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:19.415 10109 10109 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:19.419 10109 10109 D AndroidRuntime: Shutting down VM
+12-11 01:02:19.422 10109 10120 I AndroidRuntime: NOTE: attach of thread 'binder:10109_1' failed
+12-11 01:02:20.275   517  2586 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-11 01:02:20.276   822   859 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-11 01:02:21.088  9957  9957 I jjugap  : install status 4 INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 38 is older than current 39
+12-11 01:02:21.088   517   544 W ProcessStats: Tracking association SourceState{5680050 io.github.shuk2113.jjugap/10192 BTop #18660} whose proc state 2 is better than process ProcessState{53201b2 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (2 skipped)
+12-11 01:02:22.621   517  2034 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@bd94e3c
+12-11 01:02:26.704   517  2034 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@f912a7d

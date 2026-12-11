@@ -1,0 +1,515 @@
+--------- beginning of system
+12-11 01:01:52.461   517  2034 W ActivityTaskManager: callingPackage for (uid=2000, pid=9954) has no WPC
+12-11 01:01:52.463   517  2034 V SplashScreenExceptionList: SplashScreen checking exception for package io.github.shuk2113.jjugap (target sdk:34) -> false
+12-11 01:01:52.463   517  2034 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+--------- beginning of main
+12-11 01:01:52.465   822   874 D SplashScreenView: Build android.window.SplashScreenView{6866b76 V.E...... ......ID 0,0-0,0}
+12-11 01:01:52.465   822   874 D SplashScreenView: Icon: view: android.widget.ImageView{f3de577 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@a4f25e4 size: 420
+12-11 01:01:52.465   822   874 D SplashScreenView: Branding: view: android.view.View{396ca4d G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 01:01:52.467   822   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@d65c902 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=2150688 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1216213} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4cabc50 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-11 01:01:52.468   517  2034 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-11 01:01:52.468   517   537 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-11 01:01:52.468   517   537 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10192; state: DISABLED
+12-11 01:01:52.468   517   537 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10192; state: DISABLED
+12-11 01:01:52.468   517   537 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10192; state: ENABLED
+12-11 01:01:52.469   517   545 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-11 01:01:52.477   336   336 D Zygote  : Forked child process 9957
+12-11 01:01:52.489   517  1903 D CoreBackPreview: Window{68b5ef3 u0 Splash Screen io.github.shuk2113.jjugap}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ea3629, mPriority=0, mIsAnimationCallback=false}
+12-11 01:01:52.493   517   595 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-11 01:01:52.493   517   545 I ActivityManager: Start proc 9957:io.github.shuk2113.jjugap/u0a192 for next-top-activity {io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-11 01:01:52.505   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 01:01:52.531   517   534 V WindowManager: Sent Transition #46 createdAt=12-11 01:01:52.461 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity } baseActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} topActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity} numActivities=1 lastActiveTime=2150688 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{191b96b Task{d47d457 #16 type=standard A=10192:io.github.shuk2113.jjugap}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{54cbcc8 io.github.shuk2113.jjugap.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-11 01:01:52.531   517   534 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-11 01:01:52.531   517   534 V WindowManager:     info={id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{191b96b Task{d47d457 #16 type=standard A=10192:io.github.shuk2113.jjugap}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0xd72f74f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6de9267 Task{4f27c6c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xaa35b8b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-11 01:01:52.532   822   859 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d65c902: {id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@53d1a67} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x659c568 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bb9d014} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4ceed81 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-11 01:01:52.533   822   859 V WindowManagerShell: Playing animation for (#46)android.os.BinderProxy@d65c902@0
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@98b19f9
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@1ba1d3e
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@d1b879f
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@c0560ec
+12-11 01:01:52.533   822   859 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@45a5cb5
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@bb6cf4a
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@d3afebb
+12-11 01:01:52.533   822   859 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@53d1a67} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x659c568 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bb9d014} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4ceed81 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-11 01:01:52.533   822   859 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d80bff3, appThread = android.app.IApplicationThread$Stub$Proxy@33ff4b0, debugName = LauncherToDream }}
+12-11 01:01:52.533   822   859 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ee8ff29, appThread = android.app.IApplicationThread$Stub$Proxy@9a952ae, debugName = QuickstepLaunchHome }}
+12-11 01:01:52.533   822   859 V WindowManagerShell:  Delegate animation for #46 to null
+12-11 01:01:52.533   822   859 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@8f8e184
+12-11 01:01:52.533   822   859 V WindowManagerShell: start default transition animation, info = {id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@53d1a67} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x659c568 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bb9d014} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4ceed81 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-11 01:01:52.533   822   859 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ee676b2 animAttr=0x13 type=OPEN isEntrance=false
+12-11 01:01:52.533   822   859 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@cc14bfe animAttr=0x12 type=OPEN isEntrance=true
+12-11 01:01:52.534   822   859 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@8f8e184
+12-11 01:01:52.549  1083  1807 D EGL_emulation: app_time_stats: avg=407.00ms min=5.44ms max=1761.29ms count=5
+12-11 01:01:52.549   822   859 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#46)android.os.BinderProxy@d65c902@0
+12-11 01:01:52.550   517   534 V WindowManager: Finish Transition #46: created at 12-11 01:01:52.461 collect-started=0.015ms request-sent=5.959ms started=33.803ms ready=61.808ms sent=68.718ms finished=88.733ms
+12-11 01:01:52.551   822   859 V WindowManagerShell: Track 0 became idle
+12-11 01:01:52.551   822   859 V WindowManagerShell: All active transition animations finished
+12-11 01:01:52.555  9957  9957 I shuk2113.jjugap: Using CollectorTypeCC GC.
+12-11 01:01:52.576   822   893 D EGL_emulation: app_time_stats: avg=52569.33ms min=52569.33ms max=52569.33ms count=1
+12-11 01:01:52.578  9957  9957 W shuk2113.jjugap: Unexpected CPU variant for x86: x86_64.
+12-11 01:01:52.578  9957  9957 W shuk2113.jjugap: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:01:52.580  9957  9957 E shuk2113.jjugap: Not starting debugger since process cannot load the jdwp agent.
+12-11 01:01:52.657  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-11 01:01:52.657  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-11 01:01:52.665   517  2586 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-11 01:01:52.665   822   822 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-11 01:01:52.668  9957  9957 D nativeloader: Configuring clns-6 for other apk /data/app/~~s3qZSDdMiXCz7lOK2PdtRg==/io.github.shuk2113.jjugap-DE5d5wPpIF2iW7wQFg5sfQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~s3qZSDdMiXCz7lOK2PdtRg==/io.github.shuk2113.jjugap-DE5d5wPpIF2iW7wQFg5sfQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.shuk2113.jjugap
+12-11 01:01:52.681  9957  9957 V GraphicsEnvironment: Currently set values for:
+12-11 01:01:52.682  9957  9957 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-11 01:01:52.682  9957  9957 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-11 01:01:52.687  9957  9957 V GraphicsEnvironment: ANGLE GameManagerService for io.github.shuk2113.jjugap: false
+12-11 01:01:52.687  9957  9957 V GraphicsEnvironment: io.github.shuk2113.jjugap is not listed in per-application setting
+12-11 01:01:52.687  9957  9957 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 01:01:52.687   822   893 D EGL_emulation: app_time_stats: avg=46004.91ms min=481.81ms max=91528.02ms count=2
+12-11 01:01:52.695   517  2447 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 9957
+12-11 01:01:52.700  9957  9976 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-11 01:01:52.702  9957  9976 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-11 01:01:52.704  9957  9957 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-11 01:01:52.705  9957  9957 W ziparchive: Unable to open '/data/app/~~IFhJWheRljGBIobI8q5zCg==/com.google.android.trichromelibrary_567263637-gdX-v1t7NotkjO92epKHbg==/TrichromeLibrary.dm': No such file or directory
+12-11 01:01:52.705  9957  9957 W ziparchive: Unable to open '/data/app/~~IFhJWheRljGBIobI8q5zCg==/com.google.android.trichromelibrary_567263637-gdX-v1t7NotkjO92epKHbg==/TrichromeLibrary.dm': No such file or directory
+12-11 01:01:52.705  9957  9957 W shuk2113.jjugap: Entry not found
+12-11 01:01:52.705  9957  9957 D nativeloader: Configuring clns-7 for other apk /data/app/~~IFhJWheRljGBIobI8q5zCg==/com.google.android.trichromelibrary_567263637-gdX-v1t7NotkjO92epKHbg==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~6T2--Zz-Dfa8jfYujp_odA==/com.google.android.webview-hLRTCpqPdzIPrPZO_QEVjQ==/lib/x86_64:/data/app/~~6T2--Zz-Dfa8jfYujp_odA==/com.google.android.webview-hLRTCpqPdzIPrPZO_QEVjQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~IFhJWheRljGBIobI8q5zCg==/com.google.android.trichromelibrary_567263637-gdX-v1t7NotkjO92epKHbg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-11 01:01:52.707  9957  9957 D nativeloader: Configuring clns-8 for other apk /data/app/~~6T2--Zz-Dfa8jfYujp_odA==/com.google.android.webview-hLRTCpqPdzIPrPZO_QEVjQ==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~6T2--Zz-Dfa8jfYujp_odA==/com.google.android.webview-hLRTCpqPdzIPrPZO_QEVjQ==/lib/x86_64:/data/app/~~6T2--Zz-Dfa8jfYujp_odA==/com.google.android.webview-hLRTCpqPdzIPrPZO_QEVjQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~IFhJWheRljGBIobI8q5zCg==/com.google.android.trichromelibrary_567263637-gdX-v1t7NotkjO92epKHbg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-11 01:01:52.722  9957  9976 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-11 01:01:52.723  9957  9957 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-11 01:01:52.733  9957  9981 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.shuk2113.jjugap/app_webview/variations_seed_new"
+12-11 01:01:52.733  9957  9981 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.shuk2113.jjugap/app_webview/variations_seed"
+12-11 01:01:52.737  9957  9957 I cr_LibraryLoader: Successfully loaded native library
+12-11 01:01:52.738  9957  9957 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-11 01:01:52.751   517  2447 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99008; state: DISABLED
+12-11 01:01:52.751   517   545 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-11 01:01:52.753  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10192; state: ENABLED
+12-11 01:01:52.755   972   972 D Zygote  : Forked child process 9991
+12-11 01:01:52.757  9991  9991 I ocessService0:0: Using CollectorTypeCC GC.
+12-11 01:01:52.758  9991  9991 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-11 01:01:52.758  9991  9991 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:01:52.760  9991  9991 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-11 01:01:52.772   517   545 I ActivityManager: Start proc 9991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {io.github.shuk2113.jjugap/org.chromium.content.app.SandboxedProcessService0:0}
+12-11 01:01:52.777  9991  9991 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99008; state: ENABLED
+12-11 01:01:52.777  9991  9991 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99008; state: ENABLED
+12-11 01:01:52.780  9991  9991 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-11 01:01:52.780  9991  9991 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-11 01:01:52.780   517  2034 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99008. pid: 9991
+12-11 01:01:52.781  9991  9991 W SystemServiceRegistry: No service published for: virtualdevice
+12-11 01:01:52.781  9991  9991 I cr_ChildProcessService: Creating new ChildProcessService pid=9991
+12-11 01:01:52.784  9957  9986 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-11 01:01:52.784  9957  9987 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.shuk2113.jjugap/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-11 01:01:52.785  9957  9987 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-11 01:01:52.824   517  2447 D ActivityManager: sync unfroze 3008 com.google.android.webview:webview_service for 6
+12-11 01:01:52.825  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10192; state: ENABLED
+12-11 01:01:52.826  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-11 01:01:52.829   517  2447 D ConnectivityService: requestNetwork for uid/pid:10192/9957 activeRequest: null callbackRequest: 192 [NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-11 01:01:52.829   517   754 D ConnectivityService: NetReassign [193 : null → 100] [c 0] [a 1] [i 0]
+12-11 01:01:52.830   517   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=193, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.shuk2113.jjugap UnderlyingNetworks: Null] ]
+12-11 01:01:52.830   517   754 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-11 01:01:52.833  9957  9957 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-11 01:01:52.844  9957 10003 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-11 01:01:52.844  9957 10003 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-11 01:01:52.845  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-11 01:01:52.845  9957  9957 W OpenGLRenderer: Unknown dataspace 0
+12-11 01:01:52.845  9991 10014 I cr_LibraryLoader: Successfully loaded native library
+12-11 01:01:52.845  9991 10014 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-11 01:01:52.847  9991 10014 W SystemServiceRegistry: No service published for: uimode
+12-11 01:01:52.860  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10192; state: ENABLED
+12-11 01:01:52.869  5906  5943 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-11 01:01:52.872  5906  5943 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.873  5906  5943 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-11 01:01:52.874  5906  5943 I FontLog : Pulling font file for id = 28, cache size = 6 [CONTEXT service_id=132 ]
+12-11 01:01:52.875  5906  5943 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-11 01:01:52.875  5906  5943 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.875  5906  5943 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-11 01:01:52.876  5906  5943 I FontLog : Pulling font file for id = 29, cache size = 6 [CONTEXT service_id=132 ]
+12-11 01:01:52.876  5906  5943 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-11 01:01:52.876  5906  5943 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.877  5906  5943 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.877  5906  5943 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-11 01:01:52.879   517  2034 D CoreBackPreview: Window{fabea91 u0 io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@495b90b, mPriority=0, mIsAnimationCallback=false}
+12-11 01:01:52.881  5906  5943 I FontLog : Pulling font file for id = 30, cache size = 7 [CONTEXT service_id=132 ]
+12-11 01:01:52.882  5906  5943 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-11 01:01:52.882  5906  5943 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.882  5906  5943 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-11 01:01:52.882  5906  5943 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-11 01:01:52.883  5906  5943 I FontLog : Pulling font file for id = 31, cache size = 8 [CONTEXT service_id=132 ]
+12-11 01:01:52.895  9957  9974 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 01:01:52.918   517  2586 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10192; state: ENABLED
+12-11 01:01:52.928   517  2586 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10192; state: ENABLED
+12-11 01:01:52.928   517  2586 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10192; state: DISABLED
+--------- beginning of kernel
+12-11 01:01:53.093     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-11 01:01:52.934  1613  1648 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:52.938   517  2586 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10172; state: ENABLED
+12-11 01:01:52.940  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555712-jjugap-auto-test-1.json. Uid: 10192
+12-11 01:01:52.941   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-11 01:01:52.942  9957  9974 I Gralloc4: mapper 4.x is not supported
+12-11 01:01:52.944  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:52.944  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555712-jjugap-auto-test-1.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-1.json
+12-11 01:01:52.945   517  2034 D CompatibilityChangeReporter: Compat change id reported: 180326732; UID 10192; state: ENABLED
+12-11 01:01:52.960  5906 10032 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2151 [CONTEXT service_id=218 ]
+12-11 01:01:52.969  5906 10032 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 2151 [CONTEXT service_id=218 ]
+12-11 01:01:52.977  9957 10024 I jjugap  : auto backup 23 kept 2
+12-11 01:01:52.977  9957 10024 I jjugap  : testbk 1 ok
+12-11 01:01:53.054   517   534 I ActivityTaskManager: Displayed io.github.shuk2113.jjugap/.MainActivity for user 0: +592ms
+12-11 01:01:53.060   335 10045 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-11 01:01:53.064  1083  2197 D OneSearchSuggestProvider: Shut down the binder channel
+12-11 01:01:53.065  1083  1384 I IPCThreadState: oneway function results for code 2 on binder at 0x737c9c79dec0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-11 01:01:53.065  1773  8413 I PBSessionCacheImpl: Deleted sessionId[7799533412981100] from persistence.
+12-11 01:01:53.066   335 10046 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-11 01:01:53.066   335 10046 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71a67bee2910
+12-11 01:01:53.066   335 10046 I resolv  : doQuery: rcode=0, ancount=4, return value=148
+12-11 01:01:53.067  1773  2327 I A       : Using proto config with mendel
+12-11 01:01:53.067  1773  2327 I A       : Using proto config with mendel
+12-11 01:01:53.067  1773  2327 W SearchServiceCore: Abort, client detached.
+12-11 01:01:53.068  1773  2327 I MicroDetectionState: Should stop hotword detection immediately - true
+12-11 01:01:53.068  1773  2327 I A       : Using proto config with mendel
+12-11 01:01:53.068  1773  2327 I A       : Using proto config with mendel
+12-11 01:01:53.072   335 10047 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-11 01:01:53.072   335 10047 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71a67bee93f0
+12-11 01:01:53.072   335 10047 I resolv  : doQuery: rcode=0, ancount=4, return value=100
+12-11 01:01:53.089   822   873 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fb60c6f
+12-11 01:01:53.089   517  1903 D CoreBackPreview: Window{68b5ef3 u0 Splash Screen io.github.shuk2113.jjugap EXITING}: Setting back callback null
+12-11 01:01:53.089   517   805 W InputManager-JNI: Input channel object '68b5ef3 Splash Screen io.github.shuk2113.jjugap (client)' was disposed without first being removed with the input manager!
+12-11 01:01:53.090  1083  1121 I ImeTracker: com.google.android.apps.nexuslauncher:403f738c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-11 01:01:53.091   517  2034 I ImeTracker: com.google.android.apps.nexuslauncher:403f738c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 01:01:53.093   517   805 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-11 01:01:53.093   517   805 I ImeTracker: io.github.shuk2113.jjugap:7b113838: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-11 01:01:53.093   517   805 I ImeTracker: io.github.shuk2113.jjugap:7b113838: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 01:01:53.094  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-11 01:01:53.095  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-11 01:01:53.095  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.shuk2113.jjugap fieldId=0 fieldName=null extras=null}, false)
+12-11 01:01:53.095  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-11 01:01:53.095  1490  1490 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-11 01:01:53.655   335 10052 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-11 01:01:53.656   335 10053 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-11 01:01:53.656   335 10057 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-11 01:01:53.659   335 10054 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-11 01:01:53.659   335 10055 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-11 01:01:53.659   335 10055 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71a5abee1fd0
+12-11 01:01:53.659   335 10055 I resolv  : doQuery: rcode=0, ancount=1, return value=54
+12-11 01:01:53.660   335 10056 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-11 01:01:53.664   335 10057 I resolv  : res_nsend: used send_dg 51 terrno: 0
+12-11 01:01:53.664   335 10057 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+12-11 01:01:53.664   335 10054 I resolv  : res_nsend: used send_dg 66 terrno: 0
+12-11 01:01:53.664   335 10054 I resolv  : doQuery: rcode=0, ancount=1, return value=66
+12-11 01:01:53.670   335 10056 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-11 01:01:53.670   335 10056 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-11 01:01:54.079  1613  1648 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:54.084  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555714-jjugap-auto-test-2.json. Uid: 10192
+12-11 01:01:54.087  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:54.088  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555714-jjugap-auto-test-2.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-2.json
+12-11 01:01:54.097  9957 10024 I jjugap  : auto backup 23 kept 3
+12-11 01:01:54.097  9957 10024 I jjugap  : testbk 2 ok
+12-11 01:01:54.102  5906 10034 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2152 [CONTEXT service_id=218 ]
+12-11 01:01:54.105  5906 10034 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 2152 [CONTEXT service_id=218 ]
+12-11 01:01:54.462  9957  9974 D EGL_emulation: app_time_stats: avg=471.11ms min=15.07ms max=1354.85ms count=3
+12-11 01:01:54.647   517  3230 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-11 01:01:55.199  1613  1648 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:55.203  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555715-jjugap-auto-test-3.json. Uid: 10192
+12-11 01:01:55.204  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:55.205  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555715-jjugap-auto-test-3.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-3.json
+12-11 01:01:55.213  9957 10024 I jjugap  : auto backup 23 kept 4
+12-11 01:01:55.213  9957 10024 I jjugap  : testbk 3 ok
+12-11 01:01:55.223  5906  9868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2153 [CONTEXT service_id=218 ]
+12-11 01:01:55.229  5906  9868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 2153 [CONTEXT service_id=218 ]
+12-11 01:01:56.030  9957  9974 D EGL_emulation: app_time_stats: avg=476.91ms min=8.98ms max=1396.94ms count=3
+12-11 01:01:56.032  9957  9957 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+12-11 01:01:56.049  9957  9971 I OpenGLRenderer: Davey! duration=1433ms; Flags=0, FrameTimelineVsyncId=94839, IntendedVsync=2152723040684, Vsync=2152739707350, InputEventId=0, HandleInputStart=2152752883302, AnimationStart=2152752884204, PerformTraversalsStart=2152753783465, DrawStart=2152753817726, FrameDeadline=2152756374016, FrameInterval=2152752871214, FrameStartTime=16666666, SyncQueued=2152754010083, SyncStart=2152853956516, IssueDrawCommandsStart=2152853987262, SwapBuffers=2154225321847, FrameCompleted=2154256535856, DequeueBufferDuration=5588, QueueBufferDuration=342631, GpuCompleted=2154256535856, SwapBuffersCompleted=2154251131283, DisplayPresentTime=0, CommandSubmissionCompleted=2154225321847, 
+12-11 01:01:56.227  9957  9971 I OpenGLRenderer: Davey! duration=1508ms; Flags=0, FrameTimelineVsyncId=94862, IntendedVsync=2152873040678, Vsync=2154239707290, InputEventId=0, HandleInputStart=2154252986961, AnimationStart=2154252987612, PerformTraversalsStart=2154253863679, DrawStart=2154253899403, FrameDeadline=2154323040620, FrameInterval=2154252583770, FrameStartTime=16666666, SyncQueued=2154254093432, SyncStart=2154295784661, IssueDrawCommandsStart=2154296419018, SwapBuffers=2154406693049, FrameCompleted=2154423238753, DequeueBufferDuration=5579, QueueBufferDuration=354359, GpuCompleted=2154423238753, SwapBuffersCompleted=2154411413341, DisplayPresentTime=0, CommandSubmissionCompleted=2154406693049, 
+12-11 01:01:56.316  1613  1648 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:56.320  1613  1648 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555716-jjugap-auto-test-4.json. Uid: 10192
+12-11 01:01:56.321  1613  1648 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:56.322  1613  1648 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555716-jjugap-auto-test-4.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-4.json
+12-11 01:01:56.327  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:56.327  9957 10024 I jjugap  : testbk 4 ok
+12-11 01:01:56.337  5906 10034 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2154 [CONTEXT service_id=218 ]
+12-11 01:01:56.338  5906 10032 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 4 uptime_millis: 4 exec_start_elapsed_seconds: 2154 [CONTEXT service_id=218 ]
+12-11 01:01:57.057  9957  9974 D EGL_emulation: app_time_stats: avg=170.71ms min=34.29ms max=600.69ms count=6
+12-11 01:01:57.430  1613  3121 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:57.433  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555717-jjugap-auto-test-5.json. Uid: 10192
+12-11 01:01:57.434  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:57.436  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555717-jjugap-auto-test-5.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-5.json
+12-11 01:01:57.460  5906  9868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2155 [CONTEXT service_id=218 ]
+12-11 01:01:57.464  9957  9971 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10192; state: ENABLED
+12-11 01:01:57.465  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:57.466   517  2034 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10087; state: DISABLED
+12-11 01:01:57.467   517  2034 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10087; state: DISABLED
+12-11 01:01:57.467   517  2034 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10087; state: DISABLED
+12-11 01:01:57.467   517  2034 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10087; state: ENABLED
+12-11 01:01:57.467   517   545 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10087; state: ENABLED
+12-11 01:01:57.478   336   336 D Zygote  : Forked child process 10060
+12-11 01:01:57.479  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:57.479  9957 10024 I jjugap  : testbk 5 ok
+12-11 01:01:57.479   517   545 I ActivityManager: Start proc 10060:android.process.media/u0a87 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+12-11 01:01:57.496  5906  5915 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/metadata.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-11 01:01:57.497  5906  5915 W System  : A resource failed to call SQLiteConnection.close. 
+12-11 01:01:57.514  5906 10032 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 65 uptime_millis: 65 exec_start_elapsed_seconds: 2155 [CONTEXT service_id=218 ]
+12-11 01:01:57.525 10060 10060 I d.process.media: Using CollectorTypeCC GC.
+12-11 01:01:57.526 10060 10060 W d.process.media: Unexpected CPU variant for x86: x86_64.
+12-11 01:01:57.526 10060 10060 W d.process.media: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:01:57.526  5906  6148 I NetworkScheduler: ignoring stale queue check message
+12-11 01:01:57.527 10060 10060 E d.process.media: Not starting debugger since process cannot load the jdwp agent.
+12-11 01:01:57.530   517  1992 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10087; state: DISABLED
+12-11 01:01:57.530   517  1992 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10087; state: DISABLED
+12-11 01:01:57.532   517   595 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10087; state: ENABLED
+12-11 01:01:57.545 10060 10060 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10087; state: ENABLED
+12-11 01:01:57.545 10060 10060 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10087; state: ENABLED
+12-11 01:01:57.546   517  1992 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10087; state: ENABLED
+12-11 01:01:57.546 10060 10060 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10087; state: ENABLED
+12-11 01:01:57.568 10060 10060 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/DownloadProvider/DownloadProvider.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/DownloadProvider/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.providers.downloads:/system/priv-app/DownloadProvider:/system/lib64:/system_ext/lib64
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment: Currently set values for:
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment: ANGLE GameManagerService for com.android.providers.downloads: false
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment: com.android.providers.downloads is not listed in per-application setting
+12-11 01:01:57.576 10060 10060 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 01:01:57.616 10060 10060 D nativeloader: Configuring clns-shared-7 for other apk /system/priv-app/MtpService/MtpService.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/MtpService/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.mtp:/system/priv-app/MtpService:/system/lib64:/system_ext/lib64
+12-11 01:01:57.655 10060 10060 D nativeloader: Configuring clns-shared-8 for other apk /system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/MediaProviderLegacy/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.providers.media:/system/priv-app/MediaProviderLegacy:/system/lib64:/system_ext/lib64
+12-11 01:01:57.659   517  1992 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10087. pid: 10060
+12-11 01:01:58.581  1613  3121 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:58.583  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json. Uid: 10192
+12-11 01:01:58.584  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:58.584  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-6.json
+12-11 01:01:58.584  1613  1802 E StorageManager: Failed to open /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json to set project id.: No such file or directory
+12-11 01:01:58.584  1613  1802 W MediaProvider: Failed to update quota type for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json
+12-11 01:01:58.584  1613  1802 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555718-jjugap-auto-test-6.json
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2551)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:882)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:857)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider.-$$Nest$mupdateQuotaTypeForUri(MediaProvider.java:0)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onInsert$0(MediaProvider.java:916)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$fpXVCCb4tNgN0rBFXazZWCUznbc(MediaProvider.java:0)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.Looper.loop(Looper.java:294)
+12-11 01:01:58.584  1613  1802 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-11 01:01:58.590  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:58.591  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:58.591  9957 10024 I jjugap  : testbk 6 ok
+12-11 01:01:58.594  5906  9867 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2156 [CONTEXT service_id=218 ]
+12-11 01:01:58.597  5906 10032 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 2156 [CONTEXT service_id=218 ]
+12-11 01:01:58.756  9957  9974 D EGL_emulation: app_time_stats: avg=212.22ms min=22.75ms max=791.70ms count=8
+12-11 01:01:58.825   335   368 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-11 01:01:58.825   335   368 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-11 01:01:58.825   335   368 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.01ms>
+12-11 01:01:58.825   335   368 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.00ms>
+12-11 01:01:59.693  1613  3121 W MediaProvider: isAppCloneUserPair for user 0: false
+12-11 01:01:59.695  1613  3121 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555719-jjugap-auto-test-7.json. Uid: 10192
+12-11 01:01:59.696  1613  3121 W MediaProvider: Ignoring mutation of date_expires from io.github.shuk2113.jjugap
+12-11 01:01:59.696  1613  3121 D MediaProvider: Moving /storage/emulated/0/Download/쭈갑이 물때/.pending-1797555719-jjugap-auto-test-7.json to /storage/emulated/0/Download/쭈갑이 물때/jjugap-auto-test-7.json
+12-11 01:01:59.706  1613  3121 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to io.github.shuk2113.jjugap
+12-11 01:01:59.707  9957 10024 I jjugap  : auto backup 23 kept 5
+12-11 01:01:59.707  9957 10024 I jjugap  : testbk 7 ok
+12-11 01:01:59.710  5906  9868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 2157 [CONTEXT service_id=218 ]
+12-11 01:01:59.718  5906  9868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 2157 [CONTEXT service_id=218 ]
+12-11 01:02:00.021  1576  1928 I AiAiEcho: Predicting[0]: 
+12-11 01:02:00.022  1576  1928 I AiAiEcho: EchoTargets: 
+12-11 01:02:00.022  1576  1928 I AiAiEcho: Filtered by AiAi flag check: 
+12-11 01:02:00.022  1576  1928 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-11 01:02:00.022  1576  1928 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-11 01:02:00.023   822   893 D EGL_emulation: app_time_stats: avg=1859.52ms min=21.34ms max=6881.65ms count=4
+12-11 01:02:00.036   822   822 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-11 01:02:00.058   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-11 01:02:00.586   517  1996 W ProcessStats: Tracking association SourceState{c5ad97 com.google.android.gms/10132 BTop #18631} whose proc state 2 is better than process ProcessState{53201b2 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (293 skipped)
+12-11 01:02:00.752  9957  9974 D EGL_emulation: app_time_stats: avg=998.08ms min=995.96ms max=1000.19ms count=2
+12-11 01:02:00.810  9957 10024 I jjugap  : testbk count 5
+12-11 01:02:02.752  9957  9974 D EGL_emulation: app_time_stats: avg=999.81ms min=998.69ms max=1000.94ms count=2
+12-11 01:02:03.071  1773  1773 E A       : disposing SearchServiceClient after timeout []
+12-11 01:02:03.090   517   603 D ActivityManager: freezing 3008 com.google.android.webview:webview_service
+12-11 01:02:03.752  9957  9974 D EGL_emulation: app_time_stats: avg=1000.30ms min=1000.30ms max=1000.30ms count=1
+12-11 01:02:04.679   822   822 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-11 01:02:04.755  9957  9974 D EGL_emulation: app_time_stats: avg=1002.91ms min=1002.91ms max=1002.91ms count=1
+12-11 01:02:05.780  9957  9974 D EGL_emulation: app_time_stats: avg=1024.48ms min=1024.48ms max=1024.48ms count=1
+12-11 01:02:05.798   517  2586 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10192; state: ENABLED
+12-11 01:02:07.751  9957  9974 D EGL_emulation: app_time_stats: avg=985.52ms min=973.02ms max=998.03ms count=2
+12-11 01:02:08.754  9957  9974 D EGL_emulation: app_time_stats: avg=1002.34ms min=1002.34ms max=1002.34ms count=1
+12-11 01:02:10.058   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-11 01:02:10.589  1773  2327 I WorkerManager: dispose()
+12-11 01:02:10.589  1773  2327 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-11 01:02:10.617  1773  2294 E A       : Trace Application creation timed out after 2139486 ms. Complete trace: # com.google.apps.tiktok.tracing.ev@e1c8d533
+12-11 01:02:10.617  1773  2294 E A       : com.google.apps.tiktok.tracing.fc: 
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.Write AccountSyncData(Started After:13)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.Update AccountSyncData(Started After:0)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.StartupAfterPackageReplaced(Started After)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.AfterPackageReplaced(Started After:0)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.Startup Listeners(Started After:0)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.Application.onCreate(Started After:0)
+12-11 01:02:10.617  1773  2294 E A       : 	at tk_trace.Application creation(Started After)
+12-11 01:02:10.617  1773  2289 E A       : Trace com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.OneSearchSuggest/GetSuggestions timed out after 2136904 ms. Complete trace: # com.google.apps.tiktok.tracing.ev@2ad5cabe
+12-11 01:02:10.617  1773  2289 E A       : com.google.apps.tiktok.tracing.fc: 
+12-11 01:02:10.617  1773  2289 E A       : 	at tk_trace.Write LocationConsentAccountDataStore(Started After:9)
+12-11 01:02:10.617  1773  2289 E A       : 	at tk_trace.Update LocationConsentAccountDataStore(Started After:0)
+12-11 01:02:10.617  1773  2289 E A       : 	at tk_trace.Get location header(Started After)
+12-11 01:02:10.617  1773  2289 E A       : 	at tk_trace.com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.OneSearchSuggest/GetSuggestions(Started After)
+12-11 01:02:10.617  1773  2289 E A       : 	at tk_trace.com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.OneSearchSuggest/GetSuggestions(Started After:0)
+12-11 01:02:10.618   517  1991 W ProcessStats: Tracking association SourceState{5680050 io.github.shuk2113.jjugap/10192 BTop #18651} whose proc state 2 is better than process ProcessState{53201b2 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (54 skipped)
+12-11 01:02:10.752  9957  9974 D EGL_emulation: app_time_stats: avg=999.11ms min=996.84ms max=1001.39ms count=2
+12-11 01:02:11.124     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-11 01:02:12.750  9957  9974 D EGL_emulation: app_time_stats: avg=998.64ms min=998.06ms max=999.22ms count=2
+12-11 01:02:13.752  9957  9974 D EGL_emulation: app_time_stats: avg=1002.19ms min=1002.19ms max=1002.19ms count=1
+12-11 01:02:14.753  9957  9974 D EGL_emulation: app_time_stats: avg=1000.67ms min=1000.67ms max=1000.67ms count=1
+12-11 01:02:16.752  9957  9974 D EGL_emulation: app_time_stats: avg=999.50ms min=997.95ms max=1001.06ms count=2
+12-11 01:02:17.665     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10079 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-11 01:02:17.543 10082 10082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:17.545 10082 10082 I AndroidRuntime: Using default boot image
+12-11 01:02:17.545 10082 10082 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:17.546 10082 10082 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 01:02:17.546 10082 10082 I app_process: Using CollectorTypeCC GC.
+12-11 01:02:17.576 10082 10082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:17.581 10082 10082 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 01:02:17.581 10082 10082 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-11 01:02:17.583 10082 10082 W app_process: Unexpected CPU variant for x86: x86_64.
+12-11 01:02:17.583 10082 10082 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:02:17.591 10082 10082 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-11 01:02:17.591 10082 10082 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-11 01:02:17.591 10082 10082 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-11 01:02:17.592 10082 10082 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:17.594 10082 10082 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:17.594 10082 10082 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:17.594 10082 10082 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:17.588 10082 10082 W main    : type=1400 audit(0.0:200): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:17.597 10082 10082 D AndroidRuntime: Shutting down VM
+12-11 01:02:17.588 10082 10082 W main    : type=1400 audit(0.0:201): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:17.588 10082 10082 W main    : type=1400 audit(0.0:202): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:17.999   517   603 D ActivityManager: freezing 7971 com.google.android.gms
+12-11 01:02:18.450 10096 10096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:18.453 10096 10096 I AndroidRuntime: Using default boot image
+12-11 01:02:18.453 10096 10096 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:18.454 10096 10096 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 01:02:18.454 10096 10096 I app_process: Using CollectorTypeCC GC.
+12-11 01:02:18.484 10096 10096 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:18.489 10096 10096 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 01:02:18.489 10096 10096 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-11 01:02:18.492 10096 10096 W app_process: Unexpected CPU variant for x86: x86_64.
+12-11 01:02:18.492 10096 10096 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:02:18.501 10096 10096 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-11 01:02:18.501 10096 10096 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-11 01:02:18.501 10096 10096 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-11 01:02:18.502 10096 10096 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:18.505 10096 10096 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:18.505 10096 10096 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:18.505 10096 10096 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:18.500 10096 10096 W main    : type=1400 audit(0.0:203): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:18.508 10096 10096 D AndroidRuntime: Shutting down VM
+12-11 01:02:18.500 10096 10096 W main    : type=1400 audit(0.0:204): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:18.500 10096 10096 W main    : type=1400 audit(0.0:205): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:18.753  9957  9974 D EGL_emulation: app_time_stats: avg=1000.08ms min=998.16ms max=1002.01ms count=2
+12-11 01:02:19.151  5906  6188 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+12-11 01:02:19.152  5906  6188 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+12-11 01:02:19.364 10109 10109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 01:02:19.366 10109 10109 I AndroidRuntime: Using default boot image
+12-11 01:02:19.366 10109 10109 I AndroidRuntime: Leaving lock profiling enabled
+12-11 01:02:19.367 10109 10109 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 01:02:19.367 10109 10109 I app_process: Using CollectorTypeCC GC.
+12-11 01:02:19.396 10109 10109 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-11 01:02:19.401 10109 10109 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 01:02:19.401 10109 10109 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-11 01:02:19.404 10109 10109 W app_process: Unexpected CPU variant for x86: x86_64.
+12-11 01:02:19.404 10109 10109 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-11 01:02:19.411 10109 10109 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-11 01:02:19.408 10109 10109 W main    : type=1400 audit(0.0:206): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:19.414 10109 10109 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-11 01:02:19.415 10109 10109 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-11 01:02:19.415 10109 10109 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-11 01:02:19.417 10109 10109 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:19.417 10109 10109 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:19.417 10109 10109 W System  : No Compatibility callbacks set! Querying change 263076149
+12-11 01:02:19.412 10109 10109 W main    : type=1400 audit(0.0:207): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:19.419 10109 10109 D AndroidRuntime: Shutting down VM
+12-11 01:02:19.412 10109 10109 W main    : type=1400 audit(0.0:208): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-11 01:02:19.422 10109 10120 W app_process: Thread attaching while runtime is shutting down: binder:10109_1
+12-11 01:02:19.422 10109 10120 I AndroidRuntime: NOTE: attach of thread 'binder:10109_1' failed
+12-11 01:02:20.058   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-11 01:02:20.410     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10121 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-11 01:02:20.273   517  2586 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 W ActivityTaskManager: callingPackage for (uid=2000, pid=10131) has no WPC
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-11 01:02:20.274   517  2586 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-11 01:02:20.275   517  2586 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.shuk2113.jjugap/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-11 01:02:20.276   822  1382 D KeyguardService: setOccluded(false)
+12-11 01:02:20.276   822  1382 D KeyguardViewMediator: setOccluded(false)
+12-11 01:02:20.276   822   822 D KeyguardViewMediator: handleSetOccluded(false)
+12-11 01:02:20.276   822   859 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{io.github.shuk2113.jjugap/io.github.shuk2113.jjugap.MainActivity}
+12-11 01:02:20.278  9957  9957 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10192; state: ENABLED
+12-11 01:02:20.280   335 10135 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-11 01:02:20.280   335 10136 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-11 01:02:20.280   335 10136 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71a67bee2910
+12-11 01:02:20.280   335 10136 I resolv  : doQuery: rcode=0, ancount=4, return value=148
+12-11 01:02:20.281   335 10137 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-11 01:02:20.281   335 10137 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71a67bee93f0
+12-11 01:02:20.281   335 10137 I resolv  : doQuery: rcode=0, ancount=4, return value=100
+12-11 01:02:20.281  9957 10134 D TrafficStats: tagSocket(196) with statsTag=0xffffffff, statsUid=-1
+12-11 01:02:20.304   517  1903 D CoreBackPreview: Window{1ac0fc8 u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@17cdf86, mPriority=0, mIsAnimationCallback=false}
+12-11 01:02:20.751  9957  9974 D EGL_emulation: app_time_stats: avg=999.09ms min=998.67ms max=999.51ms count=2
+12-11 01:02:20.958  1083 10142 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 01:02:21.078  9957 10134 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-11 01:02:21.085   517   587 D CompatibilityChangeReporter: Compat change id reported: 265131695; UID 0; state: ENABLED
+12-11 01:02:21.086   517   570 W PackageManager: Downgrade detected: Update version code 38 is older than current 39
+12-11 01:02:21.086   517   570 D PackageInstallerSession: Marking session 1576329500 as failed: INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 38 is older than current 39
+12-11 01:02:21.086   517   587 E PackageInstallerSession: Failed to verify session 1576329500
+12-11 01:02:21.087   517   587 W BroadcastLoopers: Found previously unknown looper Thread[PackageInstaller,5,main]
+12-11 01:02:21.088  9957  9957 I jjugap  : install status 4 INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 38 is older than current 39
+12-11 01:02:21.088   517   544 W ProcessStats: Tracking association SourceState{5680050 io.github.shuk2113.jjugap/10192 BTop #18660} whose proc state 2 is better than process ProcessState{53201b2 com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (2 skipped)
+12-11 01:02:22.076   335   368 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-11 01:02:22.078   335   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-11 01:02:22.079   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.28ms>
+12-11 01:02:22.080   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.28ms>
+12-11 01:02:22.081   335   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.19ms>
+12-11 01:02:22.081   335   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.26ms>
+12-11 01:02:22.082   517   821 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:517/1000(android) for DataUsageRequest [ requestId=10, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3441510 ] accessLevel:3
+12-11 01:02:22.082   517   745 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:517/1000(android) for DataUsageRequest [ requestId=11, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3441126 ] accessLevel:3
+12-11 01:02:22.104   335   368 I netd    : tetherGetStats() -> {[]} <0.15ms>
+12-11 01:02:22.619   822   822 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@98274a5
+12-11 01:02:22.619   517  2034 D CoreBackPreview: Window{1ac0fc8 u0 Toast}: Setting back callback null
+12-11 01:02:22.620   517  2034 W InputManager-JNI: Input channel object '1ac0fc8 Toast (client)' was disposed without first being removed with the input manager!
+12-11 01:02:22.621   517  2034 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@bd94e3c
+12-11 01:02:22.624   517  2034 D CoreBackPreview: Window{68884b u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@62f1b41, mPriority=0, mIsAnimationCallback=false}
+12-11 01:02:22.701   822   822 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-11 01:02:22.750  9957  9974 D EGL_emulation: app_time_stats: avg=999.68ms min=999.29ms max=1000.08ms count=2
+12-11 01:02:23.751  9957  9974 D EGL_emulation: app_time_stats: avg=1000.65ms min=1000.65ms max=1000.65ms count=1
+12-11 01:02:24.752  9957  9974 D EGL_emulation: app_time_stats: avg=1000.77ms min=1000.77ms max=1000.77ms count=1
+12-11 01:02:25.702   822   822 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-11 01:02:25.753  9957  9974 D EGL_emulation: app_time_stats: avg=1000.04ms min=1000.04ms max=1000.04ms count=1
+12-11 01:02:26.702   822   822 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@21e1193
+12-11 01:02:26.702   517  2034 D CoreBackPreview: Window{68884b u0 Toast}: Setting back callback null
+12-11 01:02:26.703   517  2034 W InputManager-JNI: Input channel object '68884b Toast (client)' was disposed without first being removed with the input manager!
+12-11 01:02:26.704   517  2034 W NotificationService: Toast already killed. pkg=io.github.shuk2113.jjugap token=android.os.BinderProxy@f912a7d
+12-11 01:02:26.774  9957  9974 D EGL_emulation: app_time_stats: avg=1021.33ms min=1021.33ms max=1021.33ms count=1
+12-11 01:02:27.543  1010  1315 D BtGatt.ScanManager: uid 10132 isForeground true scanMode -1
+12-11 01:02:27.543  1010  1315 D BtGatt.ScanManager: uid 10132 isForeground true scanMode -1
+12-11 01:02:28.754  9957  9974 D EGL_emulation: app_time_stats: avg=989.71ms min=978.38ms max=1001.05ms count=2
+12-11 01:02:30.069   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-11 01:02:30.071   822   893 D EGL_emulation: app_time_stats: avg=15024.18ms min=47.26ms max=30001.11ms count=2
+12-11 01:02:30.760  9957  9974 D EGL_emulation: app_time_stats: avg=1003.17ms min=997.16ms max=1009.18ms count=2
+12-11 01:02:32.749  9957  9974 D EGL_emulation: app_time_stats: avg=994.43ms min=991.11ms max=997.75ms count=2
+12-11 01:02:33.755  9957  9974 D EGL_emulation: app_time_stats: avg=1005.21ms min=1005.21ms max=1005.21ms count=1
+12-11 01:02:35.750  9957  9974 D EGL_emulation: app_time_stats: avg=995.64ms min=991.96ms max=999.33ms count=2
+12-11 01:02:36.754  9957  9974 D EGL_emulation: app_time_stats: avg=1004.51ms min=1004.51ms max=1004.51ms count=1
+12-11 01:02:37.776  9957  9974 D EGL_emulation: app_time_stats: avg=1021.84ms min=1021.84ms max=1021.84ms count=1
+12-11 01:02:39.750  9957  9974 D EGL_emulation: app_time_stats: avg=986.71ms min=974.22ms max=999.19ms count=2
+12-11 01:02:40.057   822   822 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-11 01:02:40.324 10148 10148 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-11 01:02:40.325 10148 10148 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-11 01:02:40.335   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-11 01:02:40.335 10148 10149 I Gralloc4: mapper 4.x is not supported
+12-11 01:02:40.496     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
