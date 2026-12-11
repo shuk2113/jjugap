@@ -11998,12 +11998,12 @@ const TideHarm = (() => {
         else if (now - lastTap < 320) { clearTimeout(unfocT); zoomAt(2, g.x0, g.y0); lastTap = 0; }   // 두 번 누름 = 확대만 (펼친 출조는 그대로)
         else {
           lastTap = now; lastTapX = g.x0; lastTapY = g.y0;
-          // 빈 바다를 한 번 누르면 펼친 예전 출조를 다시 점으로 (사용자 2026-12-11) · 두 번 누름(확대)과 헷갈리지 않게 잠깐 기다렸다가
-          if (!viewMode && focKey) { clearTimeout(unfocT); unfocT = setTimeout(() => {
-            if (!focKey || viewMode) return; focKey = null;
+          // 빈 바다를 한 번 누르면 펼친 예전 출조를 바로 다시 점으로 (사용자 2026-12-11: 기다리지 말고 바로 · 펼친 채 크게 보려면 두 손가락으로 확대)
+          if (!viewMode && focKey) {
+            focKey = null;
             if (mode === 'detail') { mode = 'info'; selId = null; paintPanel(true); setMode('hide'); }
             draw();
-          }, 330); }
+          }
         }
       }
       if (g && g.qz && g.moved) lastTap = 0;
