@@ -5,6 +5,10 @@ import os, re, io, csv, json, time, statistics, urllib.request, urllib.parse, ht
 PK = '15147989'
 cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 UA = {'User-Agent': 'Mozilla/5.0 (jjugap data)'}
+# 범위·저장 이름: 기본 서해 · ZSD_SOUTH=1 이면 남해·제주 (2026-12-12)
+SOUTH = os.environ.get('ZSD_SOUTH') == '1'
+BOX = (32.5, 35.6, 124.5, 130.0) if SOUTH else (34.3, 38.3, 124.3, 127.2)
+OUTF = '.github/data/zsd/nifs_zsd_s.json' if SOUTH else '.github/data/zsd/nifs_zsd.json'
 
 
 def get(url, hdr=None):
@@ -25,7 +29,7 @@ for r in rd:
         la, lo = float(r['위도']), float(r['경도'])
     except Exception:
         continue
-    if not (34.3 <= la <= 38.3 and 124.3 <= lo <= 127.2):
+    if not (BOX[0] <= la <= BOX[1] and BOX[2] <= lo <= BOX[3]):
         continue
     z = (r.get('투명도') or '').strip()
     if z in ('', '-', 'NaN'):
@@ -51,7 +55,7 @@ for s in st.values():
 out.sort(key=lambda x: (x['line'], int(x['st']) if x['st'].isdigit() else 99))
 os.makedirs('.github/data/zsd', exist_ok=True)
 json.dump({'src': '국립수산과학원 정선해양관측정보 (공공데이터포털 15147989 · 이용허락범위 제한 없음)', 'when': time.strftime('%Y-%m-%d'), 'casts': len(casts), 'st': out},
-          open('.github/data/zsd/nifs_zsd.json', 'w'), ensure_ascii=False, indent=0)
+          open(OUTF, 'w'), ensure_ascii=False, indent=0)
 print('관측', len(casts), '정점', len(out))
 for s in out:
     print(s['line'], s['st'], s['lat'], s['lon'], 'n', s['n'], 'med', s['med'], s['yr'], {k: v[0] for k, v in s['m'].items()})
