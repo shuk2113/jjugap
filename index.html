@@ -6229,16 +6229,19 @@ const TideHarm = (() => {
       if (!wqP) wqP = fetch('data/water.json').then(r => (r.ok ? r.json() : null)).then(d => {
         if (d && d.g) { const b = atob(d.g.d), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); d.g.a = a;
           if (d.sat && d.sat.z) { const z = atob(d.sat.z), q = new Int8Array(z.length); for (let i = 0; i < z.length; i++) q[i] = (z.charCodeAt(i) << 24) >> 24; d.sat.q = q; }
+          if (d.gs && d.gs.d) { const b2 = atob(d.gs.d), a2 = new Uint8Array(b2.length); for (let i = 0; i < b2.length; i++) a2[i] = b2.charCodeAt(i); d.gs.a = a2; }   // 남해·제주 거리 격자 (2026-12-12)
           WQ = d; }
         return WQ;
       }).catch(() => null);
       return wqP;
     }
     const WQ_M = [2, 4, 6, 8, 10, 12];
-    function wqDist(p) {   // 큰 땅(본토·큰 섬)까지 km · 격자 밖이면 먼바다
-      const g = WQ.g, i = Math.floor((g.lat1 - p.lat) / g.res), j = Math.floor((p.lon - g.lon0) / g.res);
-      return i >= 0 && i < g.ny && j >= 0 && j < g.nx ? g.a[i * g.nx + j] : 200;
+    function wqDist(p) {   // 큰 땅(본토·큰 섬)까지 km · 서해 격자 → 남해·제주 격자 → 둘 다 밖이면 먼바다
+      for (const g of [WQ.g, WQ.gs]) { if (!g || !g.a) continue; const i = Math.floor((g.lat1 - p.lat) / g.res), j = Math.floor((p.lon - g.lon0) / g.res); if (i >= 0 && i < g.ny && j >= 0 && j < g.nx) return g.a[i * g.nx + j]; }
+      return 200;
     }
+    // 남해·제주 바다면 남해 실측으로 맞춘 값을 쓴다 (출항지 물때 구역과 같은 경계)
+    const wqSouth = p => !!(WQ && WQ.par_s) && (p.lat < 34.05 || (p.lat < 34.75 && p.lon > 126.35) || (p.lat < 35.4 && p.lon > 127.4));
     function wqBase(p, t) {   // 그날 바탕 빛 감쇠 Kd(1/m) · 물때 평균 · 근거 문구
       if (!WQ) return null;
       const d = new Date(t + 9 * 3600000), doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / DAY;
@@ -6246,9 +6249,10 @@ const TideHarm = (() => {
       const ctr = WQ_M.map(m => (Date.UTC(2001, m - 1, 15) - Date.UTC(2001, 0, 1)) / DAY);
       let k = ctr.findIndex(c => c > doy); if (k < 0) k = 0; const k0 = (k + 5) % 6, c0 = ctr[k0] - (k0 > k ? 365 : 0), c1 = ctr[k] + (k === 0 && doy > ctr[5] ? 365 : 0);
       const f = Math.max(0, Math.min(1, (doy - c0) / (c1 - c0 || 1))), D = wqDist(p);
-      const kdm = m => { const [kw, A] = WQ.par[m]; return kw + A * Math.exp(-D / WQ.L); };
+      const S0 = wqSouth(p), PAR = S0 ? WQ.par_s : WQ.par;
+      const kdm = m => { const [kw, A] = PAR[m]; return kw + A * Math.exp(-D / WQ.L); };
       let num = 0, den = 0.5;
-      for (const [la, lo, an] of WQ.st) {
+      for (const [la, lo, an] of S0 ? (WQ.st_s || []) : [...WQ.st, ...(WQ.st_w2 || [])]) {
         const dk = distKm(p, { lat: la, lon: lo }); if (dk > 80) continue;
         const w = Math.exp(-dk / 25), vals = Object.values(an), mean = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
         const a0 = an[WQ_M[k0]] != null ? an[WQ_M[k0]] : mean, a1 = an[WQ_M[k]] != null ? an[WQ_M[k]] : mean;
@@ -6257,7 +6261,7 @@ const TideHarm = (() => {
       const corr = Math.exp(num / den), kd = Math.exp(Math.log(kdm(WQ_M[k0])) * (1 - f) + Math.log(kdm(WQ_M[k])) * f) * corr;
       // 위성으로 맞춤 (천리안위성 2B호 2023~2026 맑은 날 60일 · 정선 43곳 실측으로 위성값을 먼저 맞춤): 자리 칸 몫 + 전체 몫 + 달 몫(15일마다 이어 줌)
       let sk = null;
-      if (WQ.sat && WQ.sat.q) {
+      if (WQ.sat && WQ.sat.q && !S0) {   // 위성 보정은 서해 격자만
         const g = WQ.g, i = Math.floor((g.lat1 - p.lat) / g.res), j = Math.floor((p.lon - g.lon0) / g.res), S = WQ.sat;
         const cell = i >= 0 && i < g.ny && j >= 0 && j < g.nx ? S.q[i * g.nx + j] / S.sc : 0;
         const mm = d.getUTCMonth() + 1, dd = d.getUTCDate(), m0 = dd >= 15 ? mm : ((mm + 10) % 12) + 1, m1 = (m0 % 12) + 1, fr = ((dd - 15 + 31) % 31) / 30.5;
@@ -6927,7 +6931,7 @@ const TideHarm = (() => {
       if (s.gwhy) h += `<p class="why">${plWhy(x, s)}</p>`;
       if (s.det) { s.open = new Set([x.h]); h += `<div class="gd2-detbox"><p class="gd2-dett">시간별 색 점수 <small>· 시간을 누르면 자세히</small></p><div class="pl-hours">${plHour(x, s)}</div></div>`; }   // 버튼에서 꼬리가 나온 상자 안에 넣어 '눌러서 나온 내용'임이 보이게 (사용자 2026-11-28)
       h += `<p class="gd2-foot">가설이에요 · 10분마다, 자리를 옮기거나 수심이 바뀌면 바로 다시 계산해요 · <button type="button" class="gd2-ln" data-pl="gdoff">길잡이 끄기</button></p>`;
-      h += `<p class="gd2-src">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보·초단기실황·초단기예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터). 해도가 아니니 항해·안전에는 쓰지 마세요.</p></div>`;
+      h += `<p class="gd2-src">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보·초단기실황·초단기예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터)${region === 'south' ? ' · 남해 물색은 남해 실측 바탕이라 만 안쪽은 더 흐릴 수 있어요' : ''}. 해도가 아니니 항해·안전에는 쓰지 마세요.</p></div>`;
       return head + h;
     }
     function guideHTMLOld(s) {   // (예전 길잡이 자세히 · 안 씀)
@@ -6941,7 +6945,7 @@ const TideHarm = (() => {
       h += `<div class="pl-day"><div class="pl-dh"><b>${esc(whereTxt(s.p, s.k))}</b><small>${esc(wsrc)} · ${mins < 1 ? '방금' : `${mins}분 전`} 셈</small></div>${nx ? `<p class="pl-note">다음: ${esc(nx)}</p>` : ''}</div>` + `<p class="pl-note">색 점수는 쭈갑이 눈에 보이는 정도만 셈한 가설이에요. 서해처럼 탁하고 어두운 날은 색끼리 차이가 작게 나와요.</p>`;
       h += `<div class="pl-hours">`; for (const x of R.hours.filter(x => x.h >= hNow)) h += plHour(x, s); h += `</div>`;
       h += `<button type="button" class="pl-allh" data-pl="gdoff">길잡이 끄기 · 지도에서 숨겨요</button>`;
-      h += `<p class="bk-none">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보·초단기실황·초단기예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터). 해도가 아니니 항해·안전에는 쓰지 마세요.</p>`;
+      h += `<p class="bk-none">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보·초단기실황·초단기예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터)${region === 'south' ? ' · 남해 물색은 남해 실측 바탕이라 만 안쪽은 더 흐릴 수 있어요' : ''}. 해도가 아니니 항해·안전에는 쓰지 마세요.</p>`;
       return head + h;
     }
     // 5단계 계획 vs 실제: 그날 포인트 기록(쭈갑)을 시간별로 · 참고만 (점수에 안 넣음)
@@ -7057,7 +7061,7 @@ const TideHarm = (() => {
         // (계획 저장은 없앰 — 배 위에서는 길잡이가 그 자리로 셈)
         h += `<p class="bk-none">계산: 쭈갑이 눈(색이 아니라 밝기로 봄) · 바닷속 빛 · 물색으로 에기가 몇 m 밖에서 보이는지 셈한 '눈에 띔' 점수(0~100)예요. 봉돌은 줄이 30° 안으로 서는 가장 가벼운 무게예요.</p>`;
         if (0) h += `<p class="bk-none">계산 근거: 쭈꾸미·갑오징어 눈(청록색에 민감, 색이 아니라 밝기 대비로 봄)과 바닷속 빛 줄어듦으로 바닥 밝기를 셈하고, 족보의 바닥 빛 4단계 규칙으로 색을 골랐어요. 봉돌은 줄·쇼크리더(4호 1.5m)·에기 2개가 받는 물 힘과 봉돌이 바닥을 누르는 힘을 비교했어요. 배가 실제로 흐르는 속도는 미리 알 수 없어서, 바다에서는 선상 모드가 GPS로 다시 셈해 알려 줘요.</p>`;
-        h += `<p class="bk-none">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터). 해도가 아니니 항해·안전에는 쓰지 마세요.</p>`;
+        h += `<p class="bk-none">자료: 국립해양조사원 조석·조류 예측·격자 수심(BADA2024) · 기상청 예보 · 물색 바탕: 국립수산과학원 정선해양관측 · 물색 보정: 천리안위성 2B호(국립해양조사원 국가해양위성센터)${region === 'south' ? ' · 남해 물색은 남해 실측 바탕이라 만 안쪽은 더 흐릴 수 있어요' : ''}. 해도가 아니니 항해·안전에는 쓰지 마세요.</p>`;
       }
       plEl.innerHTML = `<div class="cv-in">${head}${h}</div>`;
       if (s.scrollH != null && s.res) { const hh = s.scrollH; s.scrollH = null; requestAnimationFrame(() => { const el = plEl.querySelector(`.pl-hh[data-h="${hh}"]`); if (el) el.scrollIntoView({ block: 'start' }); }); }
