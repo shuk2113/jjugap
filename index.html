@@ -2474,13 +2474,48 @@ const TideHarm = (() => {
   const WRN_SEA = [[37.45, 38.3, '인천·경기북부앞바다', '서해중부'], [36.9, 37.45, '인천·경기남부앞바다', '서해중부'], [36.55, 36.9, '충남북부앞바다', '서해중부'],
     [36.02, 36.55, '충남남부앞바다', '서해중부'], [35.6, 36.02, '전북북부앞바다', '서해남부']   /* 금강 하구가 경계 */, [35.2, 35.6, '전북남부앞바다', '서해남부'], [34.7, 35.2, '전남북부서해앞바다', '서해남부'], [34.2, 34.7, '전남중부서해앞바다', '서해남부']];
   const WRN_CITY = ['인천', '옹진', '강화', '김포', '안산', '시흥', '화성', '평택', '당진', '서산', '태안', '홍성', '보령', '서천', '군산', '부안', '고창', '영광', '신안', '무안', '목포'];
+  // 남해·제주 출항지 (2026-12-12): 해양기상국지예보 대상구역(앞바다 구역마다 맡은 시·군) — 시·군이 둘로 나뉘는 곳은 경계 근처에서 양쪽 이름을 모두 본다
+  const WRN_CITY_S = ['진도', '해남', '완도', '강진', '장흥', '보성', '고흥', '순천', '광양', '여수', '남해', '하동', '사천', '통영', '거제', '고성', '창원', '부산', '기장', '울산', '제주', '서귀포'];
+  function wrnSouth(P) {
+    const reg = P.sub || '', has = s => reg.includes(s), la = P.lat, lo = P.lon;   // 시·군 이름(출항지의 지역)으로만 고른다 — 항 이름 속 글자(잠진도의 '진도')에 속지 않게
+    const city = WRN_CITY_S.filter(c => has(c)), Z = (near, big) => ({ near, big, city });
+    if (!reg) return null;
+    if (la < 35 && lo < 125.75) return Z([], '서해남부');   // 흑산도·홍도·가거도 등 먼 섬: 서해남부 먼바다
+    if (has('제주') || has('서귀포')) {
+      if (la > 33.75) return Z(['추자도'], '남해서부');   // 추자도: 남해서부서쪽먼바다 안 추자도 연안
+      const a = Math.atan2(la - 33.37, (lo - 126.55) * 0.84) * 180 / Math.PI, near = [];   // 섬 가운데에서 본 방향 (동 0° · 북 90°)
+      const q = [['제주도동부앞바다', 0], ['제주도북부앞바다', 90], ['제주도서부앞바다', 180], ['제주도남부앞바다', -90]];
+      for (const [z, c] of q) { let d = Math.abs(a - c); if (d > 180) d = 360 - d; if (d < 60) near.push(z); }
+      return Z(near, '제주도');
+    }
+    if (has('진도')) return Z(['전남남부서해앞바다'], '서해남부');
+    if (has('해남')) return Z(['전남남부서해앞바다', '전남서부남해앞바다'], la < 34.42 || lo > 126.6 ? '남해서부' : '서해남부');
+    if (has('완도') || has('강진') || has('장흥')) return Z(['전남서부남해앞바다'], '남해서부');
+    if (has('보성') || has('고흥') || has('순천') || has('광양') || has('여수')) return Z(['전남동부남해앞바다'], '남해서부');
+    if (has('남해군') || has('하동') || has('사천')) return Z(['경남서부남해앞바다'], '남해동부');
+    if (has('통영')) return Z(la > 34.84 && lo > 128.36 ? ['경남서부남해앞바다', '경남중부남해앞바다'] : ['경남서부남해앞바다'], '남해동부');
+    if (has('고성') && la < 35.3) return Z(['경남서부남해앞바다', '경남중부남해앞바다'], '남해동부');
+    if (has('창원')) return Z(['경남중부남해앞바다'], '남해동부');
+    if (has('거제')) {   // 동쪽 바닷가 → 거제시동부 · 북쪽(장목·하청·연초·사등) → 경남중부 · 서쪽·남서쪽 → 경남서부
+      const near = [];
+      if (lo > 128.6) near.push('거제시동부앞바다');
+      if (la > 34.9) near.push('경남중부남해앞바다');
+      if (lo < 128.66 && la < 34.95) near.push('경남서부남해앞바다');
+      return Z(near.length ? near : ['거제시동부앞바다', '경남서부남해앞바다'], '남해동부');
+    }
+    if (has('부산') || has('기장')) return Z(['부산앞바다'], '남해동부');
+    if (has('울산')) return Z(['울산앞바다'], '동해남부');
+    return null;
+  }
   function wrnZones(k) {
-    const P = TideHarm.STATIONS[k]; if (!P || P.lon > 126.95) return null;
+    const P = TideHarm.STATIONS[k]; if (!P) return null;
+    { const S = wrnSouth(P); if (S) return S; }
+    if (P.lon > 126.95) return null;
     if (P.lat > 37.5 && P.lon < 125.95) return { near: ['서해5도'], big: '서해중부', city: ['옹진'] };
     const near = new Set(); let big = null;
     for (const [a, b, z, g] of WRN_SEA) { if (P.lat >= a - 0.04 && P.lat < b + 0.04) near.add(z); if (P.lat >= a && P.lat < b) big = g; }   // 큰 해역(서해중부·남부)은 경계 여유 없이
     if (!near.size || !big) return null;
-    const city = WRN_CITY.filter(c => (P.name || '').includes(c));
+    const city = WRN_CITY.filter(c => ((P.name || '') + ' ' + (P.sub || '')).includes(c));
     return { near: [...near], big, city };
   }
   // 특보 글 → [{kind: '풍랑주의보'|'풍랑 예비특보'…, pre, n: 날짜(일 번호, 모르면 null), when: '23일 오전', zones}]
@@ -2506,7 +2541,7 @@ const TideHarm = (() => {
     for (const it of [...wrnParse(w.on, false), ...wrnParse(w.pre, true)]) {
       if (!/풍랑|강풍|태풍|폭풍해일/.test(it.kind)) continue;
       const day = it.pre ? (it.n ?? td) : td; if (day !== n) continue;
-      const zs = it.zones, sea = Z.near.some(z => zs.includes(z)) || zs.includes(Z.big + '앞바다') || zs.includes(Z.big + '전해상');
+      const zs = it.zones, whole = new RegExp(Z.big + '앞바다(?!\\s*\\()').test(zs), sea = Z.near.some(z => zs.includes(z)) || whole || zs.includes(Z.big + '전해상');   // '남해동부앞바다(거제시동부앞바다)'처럼 괄호가 붙으면 괄호 안 구역만
       const els = zs.split(/[,()\s]+/).map(x => x.trim()).filter(Boolean);   // '군산어청도'·'인천영종' 같은 섬·일부 지역은 그 도시 전체가 아님 → 이름이 딱 같을 때만
       const land = /강풍|태풍/.test(it.kind) && Z.city.some(c => els.includes(c));
       const far = !sea && zs.includes(Z.big) && /먼바다/.test(zs);
