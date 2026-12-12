@@ -10044,7 +10044,16 @@ const TideHarm = (() => {
       const txt = bkPack(), name = bkName(), done = () => { try { localStorage.setItem(BK_AT, String(Date.now())); } catch (_) {} };
       if (NAT) {
         if (natV() < 5) { toast('기록 백업은 앱을 새 버전으로 업데이트하면 돼요'); return; }
-        try { NAT.shareText(txt, name); done(); } catch (_) { toast('보내기를 열지 못했어요'); }
+        // 먼저 휴대폰 '다운로드/쭈갑이 물때'에 저장해 두고 보내기 창을 연다 (사용자 2026-12-12: 보내기 창을 닫아도 폰에 파일이 남게 · 앱 7부터 · 자동 백업과 함께 최근 5개)
+        let kept = false;
+        try {
+          if (natV() >= 7 && NAT.saveBackup) {
+            const t = new Date(Date.now() + 9 * 3600000), z = n => String(n).padStart(2, '0');
+            kept = NAT.saveBackup(txt, `jjugap-auto-${t.getUTCFullYear()}${z(t.getUTCMonth() + 1)}${z(t.getUTCDate())}-${z(t.getUTCHours())}${z(t.getUTCMinutes())}.json`) === 'ok';
+            if (kept) { done(); toast('휴대폰 다운로드 › 쭈갑이 물때 폴더에 저장했어요', 4000); }
+          }
+        } catch (_) {}
+        try { NAT.shareText(txt, name); done(); } catch (_) { if (!kept) toast('보내기를 열지 못했어요'); }
         return;
       }
       try {
@@ -10099,7 +10108,7 @@ const TideHarm = (() => {
         + `<button type="button" class="mv-row-btn" data-act="bk-in">기록 불러오기<span>›</span></button>`
         + (bkAutoTxt() ? `<p class="mv-moretx mv-bkauto">${esc(bkAutoTxt())}</p>` : '')
         + (P ? `<div class="mv-bkask"><b>${when}출조 정리 ${P.sums}번 · 포인트 ${P.pts}개</b><p>지금 이 폰의 기록이 이 파일 내용으로 <b>바뀌어요</b>. 이 폰에만 있는 새 기록은 사라져요.</p><div class="mv-btns"><button data-act="bk-no">취소</button><button class="pri" data-act="bk-yes">이 기록으로 바꾸기</button></div></div>` : '')
-        + `<p class="mv-moretx">출조 기록·포인트·잘 먹힌 에기 기록·에기 상자·설정이 모두 담긴 파일 하나를 만들어요. 카카오톡 나와의 채팅이나 구글 드라이브에 저장해 두면, 폰을 바꿔도 불러오기로 그대로 되돌릴 수 있어요.</p></div>`;
+        + `<p class="mv-moretx">출조 기록·포인트·잘 먹힌 에기 기록·에기 상자·설정이 모두 담긴 파일 하나를 만들어요. ${NAT && natV() >= 7 ? '내보내기를 누르면 휴대폰 다운로드 › 쭈갑이 물때 폴더에 먼저 저장하고 보내기 창을 열어요(자동 백업과 함께 최근 5개). ' : ''}카카오톡 나와의 채팅이나 구글 드라이브에 저장해 두면, 폰을 바꿔도 불러오기로 그대로 되돌릴 수 있어요.</p></div>`;
     }
     // 출조 정리를 저장한 뒤: '조과 카드 만들기' 권하기 (8초) · 백업한 지 오래면 '기록 백업'도
     function cardOffer(k) {
