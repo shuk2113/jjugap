@@ -1,0 +1,34 @@
+# 중기 기온 남해 코드 확인용 (한 번만) — 받은 일수만 남기고 키는 남기지 않음
+name: 중기 기온 코드 확인
+on:
+  push:
+    branches: [ta-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: 확인
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          python3 - <<'PY' > probe.txt
+          import sys, datetime
+          sys.path.insert(0, '.github/scripts')
+          import collect as C
+          now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+          for code, name, la, lo in C.TA_REGS:
+              try:
+                  m = C.fetch_midta(code, now)
+                  print(code, name, len(m['days']) if m else 0, (list(m['days'].items())[:1] if m else ''))
+              except Exception as e:
+                  print(code, name, 'ERR', type(e).__name__)
+          PY
+          cat probe.txt
+      - name: 결과 올리기
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ta-probe-out; git rm -rqf . ; git add -f probe.txt; git commit -qm "probe"; git push -qf origin ta-probe-out
