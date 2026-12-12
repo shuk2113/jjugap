@@ -2,9 +2,11 @@
 name: 수심 자료 만들기
 
 on:
-  push:   # 빈 조각 다시 받기: depth-kick 가지에 .github/depth_recheck.txt 를 올리면 (사용자 2026-12-08)
-    branches: [depth-kick]
-    paths: ['.github/depth_recheck.txt']
+  push:   # 빈 조각 다시 받기: depth-kick 가지에 .github/depth_recheck.txt 를 올리면 (사용자 2026-12-08) · 남해 받기 시작: main 에 .github/depth_south.txt
+    branches: [depth-kick, main]
+    paths: ['.github/depth_recheck.txt', '.github/depth_south.txt']
+  schedule:   # 남해·제주 수심: 하루 호출 한도 때문에 며칠에 나눠 이어 받는다 (다 받으면 할 일 없이 끝남)
+    - cron: '23 18 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -48,8 +50,13 @@ jobs:
         run: |
           if [ -f site/data/depth/index.json ] && python3 -c "import json,sys;d=json.load(open('site/data/depth/index.json'));n=d['nt'][0]*d['nt'][1];sys.exit(0 if len(d['tiles'])+len(d['none'])>=n else 1)"; then echo '다 받았음'; exit 0; fi
           if [ -n "${{ inputs.only }}" ]; then python3 .github/scripts/depth.py site/data --only "${{ inputs.only }}"; else python3 .github/scripts/depth.py site/data; fi
+      - name: 남해·제주 수심 받기 (index-next.json — 앱에 올리기 전까지 앱은 안 읽음)
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 .github/scripts/depth.py site/data --south
       - name: 빈 조각 다시 받기
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/depth-kick' }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python3 .github/scripts/depth.py site/data --recheck "$(tr -d ' \n' < .github/depth_recheck.txt)"

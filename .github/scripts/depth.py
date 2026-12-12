@@ -156,6 +156,45 @@ def main(out, only=None):
     return 0
 
 
+# 남해·제주 (2026-12-12): 서해 조각은 그대로 두고 격자만 넓혀 남쪽 조각을 받는다. 앱에 올리기 전까지는 index-next.json 에만 적는다
+S_LAT0, S_LON0, S_NT = 33.0, 125.0, [48, 44]   # 전체 격자 33.0~37.8N · 125.0~129.4E (조각 이름은 그대로 맞물림)
+S_BOX = (33.0, 35.5, 125.0, 129.4)              # 이번에 받는 곳: 북위 35.5도 아래 남해·제주
+
+
+def main_south(out, idx_name='index-next.json'):
+    if not KEY: print('인증키 없음'); return 1
+    d = os.path.join(out, 'depth'); os.makedirs(d, exist_ok=True)
+    nxt = os.path.join(d, idx_name)
+    base = json.load(open(nxt)) if os.path.exists(nxt) else json.load(open(os.path.join(d, 'index.json')))
+    idx = {**base, 'tiles': dict(base.get('tiles', {})), 'none': list(base.get('none', []))}
+    idx.update({'lat0': S_LAT0, 'lon0': S_LON0, 'nt': S_NT, 'tile': TILE, 'ny': NY, 'nx': NX})
+    global LAT0, LON0
+    LAT0, LON0 = S_LAT0, S_LON0   # tname·fetch_tile·pack 이 이 기준으로 셈
+    n_calls = 0
+    for ti in range(S_NT[0]):
+        for tj in range(S_NT[1]):
+            la, lo = S_LAT0 + ti * TILE, S_LON0 + tj * TILE
+            if not (S_BOX[0] - 1e-6 <= la < S_BOX[1] - 1e-6 and S_BOX[2] - 1e-6 <= lo < S_BOX[3] - 1e-6): continue
+            name = tname(ti, tj)
+            if name in idx['tiles'] or name in idx['none']: continue
+            pts, total = fetch_tile(ti, tj); n_calls += max(1, math.ceil(total / 300))
+            blob, n = pack(pts, ti, tj) if pts else (None, 0)
+            if n:
+                open(os.path.join(d, name + '.bin'), 'wb').write(blob); idx['tiles'][name] = n
+                print(f'{name}: 점 {len(pts)}개 → 칸 {n}개 · {len(blob) // 1024}KB')
+            else:
+                idx['none'].append(name); print(f'{name}: 바다 자료 없음')
+            idx['v'] = int(time.time())
+            json.dump(idx, open(nxt, 'w'), ensure_ascii=False, separators=(',', ':'))
+            if n_calls > 9000: print('하루 호출 한도 가까움 — 여기까지 저장, 다음에 이어서'); return 0
+    left = sum(1 for ti in range(S_NT[0]) for tj in range(S_NT[1])
+               if S_BOX[0] - 1e-6 <= S_LAT0 + ti * TILE < S_BOX[1] - 1e-6 and S_BOX[2] - 1e-6 <= S_LON0 + tj * TILE < S_BOX[3] - 1e-6
+               and tname(ti, tj) not in idx['tiles'] and tname(ti, tj) not in idx['none'])
+    idx['v'] = int(time.time()); json.dump(idx, open(nxt, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('남해 끝 · 호출', n_calls, '· 남은 조각', left)
+    return 0
+
+
 def recheck(out, names):
     """'값 없음'이었던 조각만 다시 받아 보기 (사용자 2026-12-08: 영종도 북쪽 수심 빈칸). 값이 오면 채우고, 결과를 recheck.json에 남긴다.
     (값을 일부러 막아 둔 해역이면 그대로 비워 둔다 — 다른 길로 구하지 않음)"""
@@ -187,4 +226,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == '--test': sys.exit(test())
     if '--recheck' in a: sys.exit(recheck(a[0], a[a.index('--recheck') + 1].split(',')))
+    if '--south' in a: sys.exit(main_south(a[0]))
     sys.exit(main(a[0], a[a.index('--only') + 1] if '--only' in a else None))
