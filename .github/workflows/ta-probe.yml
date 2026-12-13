@@ -22,10 +22,9 @@ jobs:
               url = u + '?serviceKey=' + K + '&' + urllib.parse.urlencode(q)
               try: return urllib.request.urlopen(url, timeout=40).read().decode('utf-8', 'replace').replace(K, '***')
               except Exception as e: return 'ERR ' + str(e).replace(K, '***')
-          u = 'https://apis.data.go.kr/1192136/surveyTideLevel/GetSurveyTideLevelApiService'
-          for code, d in [('DT_0012', '20261212'), ('DT_0012', '20251212'), ('DT_0012', '20270301'), ('DT_0013', '20261212')]:
-              r = get(u, {'obsCode': code, 'type': 'json', 'reqDate': d, 'min': 60, 'numOfRows': 3, 'pageNo': 1})
-              print(code, d, r[:1200]); print()
+          for u in ['https://apis.data.go.kr/1192136/tideFcstHghLw/GetTideFcstHghLwApiService', 'https://apis.data.go.kr/1192136/lsTermTideObs/GetLsTermTideObsApiService', 'https://apis.data.go.kr/1192136/tideFcstTime/GetTideFcstTimeApiService', 'https://apis.data.go.kr/1192136/dtRecent/GetDTRecentApiService', 'https://apis.data.go.kr/1192136/surveyWaterTemp/GetSurveyWaterTempApiService']:
+              r = get(u, {'obsCode': 'DT_0012', 'type': 'json', 'reqDate': '20261212', 'min': 60, 'numOfRows': 3, 'pageNo': 1})
+              print(u.split('/')[4], r[:700]); print()
           PY
           cat probe.txt
       - name: 결과 올리기
