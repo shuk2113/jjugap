@@ -1,5 +1,5 @@
-# 중기 기온 남해 코드 확인용 (한 번만) — 받은 일수만 남기고 키는 남기지 않음
-name: 중기 기온 코드 확인
+# 동해 중기 코드 확인용 (한 번만) — 받은 일수만 남기고 키는 남기지 않음
+name: 중기 코드 확인
 on:
   push:
     branches: [ta-probe]
@@ -20,12 +20,14 @@ jobs:
           sys.path.insert(0, '.github/scripts')
           import collect as C
           now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-          for code, name, la, lo in C.TA_REGS:
+          for code, name in [('11D20401','속초'),('11D20501','강릉'),('11D20601','동해'),('11H10101','울진'),('11H10102','영덕'),('11H10201','포항'),('11H10202','경주'),('11E00101','울릉도')]:
               try:
-                  m = C.fetch_midta(code, now)
-                  print(code, name, len(m['days']) if m else 0, (list(m['days'].items())[:1] if m else ''))
-              except Exception as e:
-                  print(code, name, 'ERR', type(e).__name__)
+                  m = C.fetch_midta(code, now); print('TA', code, name, len(m['days']) if m else 0)
+              except Exception as e: print('TA', code, name, 'ERR', type(e).__name__)
+          for code, name in [('12C10000','동해남부'),('12C20000','동해중부'),('12C30000','동해북부')]:
+              try:
+                  m = C.fetch_mid(code, now); print('SEA', code, name, len(m['days']) if m else 0, list(m['days'].items())[:1] if m else '')
+              except Exception as e: print('SEA', code, name, 'ERR', type(e).__name__)
           PY
           cat probe.txt
       - name: 결과 올리기
