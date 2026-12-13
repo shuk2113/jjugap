@@ -20,7 +20,7 @@ for code in CODES:
         q = urllib.parse.urlencode({'obsCode': code, 'type': 'json', 'reqDate': ds, 'min': 60, 'numOfRows': 30, 'pageNo': 1})
         r = None
         for t in range(3):
-            try: r = urllib.request.urlopen(f'{U}?serviceKey={K}&{q}', timeout=30).read().decode('utf-8', 'replace'); break
+            try: r = urllib.request.urlopen(f'{U}?serviceKey={K}&{q}', timeout=15).read().decode('utf-8', 'replace'); break
             except Exception: time.sleep(2 + 3 * t)
         calls += 1
         try:
@@ -33,5 +33,9 @@ for code in CODES:
             S['none'].append(ds)
         if calls % 50 == 0: json.dump(S, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(S, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print(code, S.get('name'), '시간', len(S['h']), '빈 날', len(S['none']))
+    print(code, S.get('name'), '시간', len(S['h']), '빈 날', len(S['none']), flush=True)
+    if os.environ.get('GITHUB_ACTIONS'):   # 관측소 하나마다 올려 두기 (시간 초과로 끊겨도 받은 만큼은 남게)
+        import subprocess
+        subprocess.run('git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"; '
+                       f'git add {p} && git commit -qm "동해 조위 {code}" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done', shell=True)
 print('호출', calls)
