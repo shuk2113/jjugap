@@ -206,6 +206,7 @@ html[data-fun] .sp-sheet{--paper:var(--fun-in)}
 .chip{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; font-size:calc(14px * var(--k)); font-weight:700}
 .chip::before{content:""; width:8px; height:8px; border-radius:50%; background:currentColor}
 .meter{display:flex; align-items:flex-end; gap:4px; height:26px}
+.meter[hidden]{display:none}
 .meter span{width:9px; border-radius:3px; background:var(--well); transition:background-color .4s}
 .meter span:nth-child(1){height:8px} .meter span:nth-child(2){height:12px} .meter span:nth-child(3){height:16px}
 .meter span:nth-child(4){height:21px} .meter span:nth-child(5){height:26px}
@@ -2180,7 +2181,8 @@ const TideHarm = (() => {
     // 오늘의 물때
     $('eyebrow').textContent = sel === today ? '오늘의 물때' : sel === today + 1 ? '내일의 물때' : `${v.m}월 ${v.d}일 물때`;
     const mul = $('mul'); mul.textContent = dd.name; mul.className = 'mul t-' + dd.lv;
-    const chip = $('chip'); chip.textContent = LV[dd.lv].chip; chip.className = 'chip t-' + dd.lv;
+    const chip = $('chip'), E = region === 'east'; chip.textContent = E ? '물때 영향 작음' : LV[dd.lv].chip; chip.className = 'chip t-' + (E ? 'calm' : dd.lv);
+    $('meter').hidden = E; document.querySelector('.meter-cap').textContent = E ? '동해 · 물 높이 차 수십 cm' : '물살 세기';   // 동해: 물살 막대 대신 한 줄 (2026-12-13)
     const bars = Math.max(1, Math.ceil(dd.s * 5));
     const meter = $('meter'); meter.className = 'meter t-' + dd.lv;
     meter.setAttribute('aria-label', `물살 세기 5단계 중 ${bars}`);
@@ -2264,14 +2266,15 @@ const TideHarm = (() => {
   const springRange = S => { const a = c => { const x = S.cons.find(q => q[0] === c); return x ? Math.hypot(x[4], x[5]) : 0; }; return 2 * (a('M2') + a('S2')) / 100; };
   const flowRef = () => TideHarm.STATIONS[tideSt].ref;
   const FB = 116, FH = 19; // 시간 막대 아래 조류 띠의 기준선과 최대 높이
-  const SX0 = 12, SX1 = 348, SYT = 22, SYB = 92, HMIN = -50;
+  const SX0 = 12, SX1 = 348, SYT = 22, SYB = 92; let HMIN = -50;
   // 물 높이 눈금의 위 끝(cm): 출항지마다 (서해 큰 곳 10m, 남해·제주는 4~5m) — 물이 차고 빠지는 게 잘 보이게
   const lvTopC = new Map();
   function lvTopOf(k) {
     if (lvTopC.has(k)) return lvTopC.get(k);
     const S = TideHarm.STATIONS[k]; let a = 0;
     if (S && S.cons) for (const c of S.cons) a += Math.hypot(c[4], c[5]);
-    const top = S ? Math.min(1000, Math.max(400, Math.ceil(((S.z0 || 0) + a + 40) / 100) * 100)) : 1000;
+    const top = S && seaOfSt(S) === 'east' ? Math.max(60, Math.ceil(((S.z0 || 0) + a * 0.7 + 10) / 20) * 20)   // 동해: 물 높이 차가 수십 cm라 cm 눈금 (2026-12-13)
+      : S ? Math.min(1000, Math.max(400, Math.ceil(((S.z0 || 0) + a + 40) / 100) * 100)) : 1000;
     lvTopC.set(k, top); return top;
   }
   let HMAX = 1000;
@@ -2319,7 +2322,7 @@ const TideHarm = (() => {
   let tMin = kstMin(Date.now()), followNow = true, dayEx = [], dayMaxRate = 1, dayPeak = new Set();
   const dayStartOf = n => n * DAY - 9 * 3600000;
   function renderTide() {
-    HMAX = lvTopOf(tideSt);
+    HMAX = lvTopOf(tideSt); HMIN = HMAX <= 200 ? -10 : -50;
     const ex = TideHarm.extremes(tideSt, sel), pts = TideHarm.curve(tideSt, sel, 10), ds = dayStartOf(sel);
     dayEx = ex.map(e => ({ ...e, min: (e.ms - ds) / 60000 }));
     dayMaxRate = Math.max(...pts.slice(1).map((p, i) => Math.abs(p.h - pts[i].h) / 10)) || 1;
@@ -2459,7 +2462,7 @@ const TideHarm = (() => {
       else st.innerHTML = `<i class="live-dot" aria-hidden="true"></i>${tt}`;
     } else $('stag-time').textContent = isNow ? `지금 ${ampm(tMin)}` : ampm(tMin);
     $('stag-state').innerHTML = `<span class="${cls}">${state}</span> · ${meters(h)}`;
-    $('stag-flow').innerHTML = pct < 8 ? '조류 거의 없음' : dayPeak.has(Math.floor(Math.min(1439, tMin) / 10)) ? `조류 <span class="${rate > 0 ? 'up' : 'down'} pk">최대 ${pct}% ${rate > 0 ? '→' : '←'}</span>` : `조류 <span class="${rate > 0 ? 'up' : 'down'}">${pct}% ${rate > 0 ? '→' : '←'}</span>`;
+    $('stag-flow').innerHTML = region === 'east' ? '조류 예측 없음' : pct < 8 ? '조류 거의 없음' : dayPeak.has(Math.floor(Math.min(1439, tMin) / 10)) ? `조류 <span class="${rate > 0 ? 'up' : 'down'} pk">최대 ${pct}% ${rate > 0 ? '→' : '←'}</span>` : `조류 <span class="${rate > 0 ? 'up' : 'down'}">${pct}% ${rate > 0 ? '→' : '←'}</span>`;
     let msg;
     if (near) msg = near.type === 'H' ? '물이 가장 높이 차오른 만조예요. 물 흐름이 잠시 멈춰요.'
       : (h < 200 ? '물이 가장 많이 빠진 간조예요. 물가 쪽 갯벌이 드러나고, 물 흐름이 잠시 멈춰요.' : '물이 가장 낮은 간조예요. 물 흐름이 잠시 멈춰요.');
@@ -3221,9 +3224,9 @@ const TideHarm = (() => {
     let lifeT = { jj: 0.85, gap: 0.85, gw: 0.85, ur: 0.85 }, lifeLast = 0;
     // 조류 세기(0~1) → 낚시하기 알맞은 정도: 정조 0.7, 약~보통 1, 셀수록 낮아진다
     const flowFit = e => e < 0.08 ? 0.7 + 0.3 * (e / 0.08) : e <= 0.45 ? 1 : e <= 0.7 ? 1 - 0.45 * (e - 0.45) / 0.25 : Math.max(0.25, 0.55 - 0.3 * (e - 0.7) / 0.3);
-    const LV_MIN = -50, LV_MAX = () => lvTopOf(tideSt);   // 출항지마다 (서해 10m · 남해·제주 4~5m)
+    const LV_MAX = () => lvTopOf(tideSt); let LV_MIN = -50;   // 출항지마다 (서해 10m · 남해·제주 4~5m)
     // 수면은 그림 높이의 33%(물 가장 높을 때)~68%(가장 낮을 때) 사이에서 오르내린다. 위쪽 하늘에 날씨 줄·배 깃발·수온 부표 이름표가 겹치지 않게
-    const surfOf = l => H * (0.33 + 0.35 * (1 - (l - LV_MIN) / (LV_MAX() - LV_MIN)));
+    const surfOf = l => { LV_MIN = LV_MAX() <= 200 ? -10 : -50; return H * (0.33 + 0.35 * (1 - (l - LV_MIN) / (LV_MAX() - LV_MIN))); };
     // 바닥: 대부분 깊은 바다이고, 오른쪽 40%만 낮고 완만한 갯벌로 올라간다 (물이 빠지면 오른쪽 끝이 드러난다)
     const bedOf = x => { const r = Math.max(0, Math.min(1, (x - W * 0.6) / (W * 0.4))); return H * 0.9 - Math.pow(r, 1.7) * H * 0.38 + 2 * Math.sin(x / 23); };
     // 하늘색: 해 높이에 따라 밤 → 노을 → 낮
@@ -3842,18 +3845,20 @@ const TideHarm = (() => {
       ctx.fillStyle = C.hull; ctx.strokeStyle = C['hull-line']; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.rect(px - 3, pTop, 6, pBot - pTop); ctx.fill(); ctx.stroke();
       ctx.font = `700 10px ${C.font}`; ctx.textBaseline = 'middle';
-      for (let m = 0; m <= lvTop / 100 - 1; m++) {
-        const y = surfOf(m * 100), big = lvTop >= 900 ? m % 3 === 0 : true;
+      const stp = lvTop <= 200 ? 20 : 100;   // 동해는 20cm 눈금
+      for (let m = 0; m <= lvTop / stp - 1; m++) {
+        const y = surfOf(m * stp), big = lvTop >= 900 ? m % 3 === 0 : true, lb = stp < 100 ? `${m * stp}cm` : `${m}m`;
         ctx.strokeStyle = C['hull-line']; ctx.lineWidth = big ? 1.6 : 1;
         ctx.beginPath(); ctx.moveTo(px - 3, y); ctx.lineTo(px - (big ? 10 : 7), y); ctx.stroke();
-        if (big) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeText(`${m}m`, px + 6, y); ctx.fillStyle = '#FFFFFF'; ctx.fillText(`${m}m`, px + 6, y); }
+        if (big) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeText(lb, px + 6, y); ctx.fillStyle = '#FFFFFF'; ctx.fillText(lb, px + 6, y); }
       }
       // 조류 화살표: 길이·진하기 = 조류 세기(%), 방향 = 들물(→ 물가 쪽) / 날물(← 바다 쪽)
       {
-        const pct = Math.round(eff * 100), cxm = W * 0.36;
+        const pct = region === 'east' ? -1 : Math.round(eff * 100), cxm = W * 0.36;   // 동해: 조류 예측이 없어 화살표·% 를 그리지 않는다
         const ay = Math.max(surf + 28, Math.min(H * 0.86 - 22, (surf + H * 0.86) / 2));
         ctx.font = `700 13px ${C.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        if (pct >= 8) {
+        if (pct < 0) { /* 동해 */ }
+        else if (pct >= 8) {
           const len = W * (0.2 + 0.38 * eff), x0 = cxm - len / 2, x1 = cxm + len / 2, sh = 12, hh = 19, hl = 18;
           ctx.beginPath();
           if (dir > 0) { ctx.moveTo(x0, ay - sh); ctx.lineTo(x1 - hl, ay - sh); ctx.lineTo(x1 - hl, ay - hh); ctx.lineTo(x1, ay); ctx.lineTo(x1 - hl, ay + hh); ctx.lineTo(x1 - hl, ay + sh); ctx.lineTo(x0, ay + sh); }
