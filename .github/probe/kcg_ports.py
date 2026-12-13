@@ -6,6 +6,17 @@ ids = sorted(set(re.findall(r"(FILE_\d{9,})", html))); print('file ids', ids[:5]
 sns = re.findall(r"fileDetailSn\D{0,5}(\d+)", html)[:3]; print('sn', sns)
 open('page.html', 'w').write(html)
 got = None
+import urllib.parse
+for ep in ['https://www.data.go.kr/tcs/dss/selectFileDataDownload.do']:
+    try:
+        body = urllib.parse.urlencode({'publicDataPk': '15110649', 'publicDataDetailPk': 'uddi:18a01454-3c39-48ed-8bff-854955e599cb', 'fileDetailSn': '1'}).encode()
+        r = urllib.request.urlopen(urllib.request.Request(ep, data=body, headers={**UA, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'Referer': 'https://www.data.go.kr/data/15110649/fileData.do'}), timeout=60).read().decode('utf-8', 'replace')
+        print('select', r[:600])
+        j = json.loads(r); fid = j.get('atchFileId') or (j.get('fileDataRegistVO') or {}).get('atchFileId'); sn = str(j.get('fileDetailSn') or (j.get('fileDataRegistVO') or {}).get('fileDetailSn') or '1')
+        for k, v in (j.items() if isinstance(j, dict) else []):
+            if isinstance(v, dict): print(' key', k, list(v)[:20])
+        if fid: ids = [fid] + ids; sns = [sn] + sns
+    except Exception as e: print('select fail', e)
 for fid in ids:
     for sn in ['1'] + sns:
         for url in [f'https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId={fid}&fileDetailSn={sn}', f'https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId={fid}&fileDetailSn={sn}&insertDataPrcus=N']:
