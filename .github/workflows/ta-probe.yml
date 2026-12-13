@@ -1,5 +1,5 @@
-# 동해 중기 코드 확인용 (한 번만) — 받은 일수만 남기고 키는 남기지 않음
-name: 중기 코드 확인
+# TideBED 응답 모양 확인 (한 번만) — 키는 남기지 않음
+name: 조석 API 확인
 on:
   push:
     branches: [ta-probe]
@@ -16,18 +16,16 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: |
           python3 - <<'PY' > probe.txt
-          import sys, datetime
-          sys.path.insert(0, '.github/scripts')
-          import collect as C
-          now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-          for code, name in [('11D20401','속초'),('11D20501','강릉'),('11D20601','동해'),('11H10101','울진'),('11H10102','영덕'),('11H10201','포항'),('11H10202','경주'),('11E00101','울릉도')]:
-              try:
-                  m = C.fetch_midta(code, now); print('TA', code, name, len(m['days']) if m else 0)
-              except Exception as e: print('TA', code, name, 'ERR', type(e).__name__)
-          for code, name in [('12C10000','동해남부'),('12C20000','동해중부'),('12C30000','동해북부')]:
-              try:
-                  m = C.fetch_mid(code, now); print('SEA', code, name, len(m['days']) if m else 0, list(m['days'].items())[:1] if m else '')
-              except Exception as e: print('SEA', code, name, 'ERR', type(e).__name__)
+          import os, re, json, urllib.request, urllib.parse
+          K = re.sub(r'\s+', '', os.environ['DATA_GO_KR_KEY'])
+          def get(u, q):
+              url = u + '?serviceKey=' + K + '&' + urllib.parse.urlencode(q)
+              try: return urllib.request.urlopen(url, timeout=40).read().decode('utf-8', 'replace').replace(K, '***')
+              except Exception as e: return 'ERR ' + str(e).replace(K, '***')
+          for u in ['https://apis.data.go.kr/1192136/tidebed/GetTidebedApiService', 'https://apis.data.go.kr/1192136/tidebed']:
+              for (la, lo, nm) in [(37.77, 128.96, '강릉'), (38.21, 128.61, '속초'), (37.48, 130.92, '울릉'), (36.68, 129.47, '후포'), (35.98, 129.57, '구룡포')]:
+                  r = get(u, {'lat': la, 'lot': lo, 'type': 'json', 'reqDate': '20261214', 'min': 60, 'numOfRows': 3, 'pageNo': 1})
+                  print(u[-30:], nm, r[:900]); print()
           PY
           cat probe.txt
       - name: 결과 올리기
