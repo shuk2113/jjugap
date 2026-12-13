@@ -22,9 +22,12 @@ jobs:
               url = u + '?serviceKey=' + K + '&' + urllib.parse.urlencode(q)
               try: return urllib.request.urlopen(url, timeout=40).read().decode('utf-8', 'replace').replace(K, '***')
               except Exception as e: return 'ERR ' + str(e).replace(K, '***')
-          for u in ['https://apis.data.go.kr/1192136/tideFcstHghLw/GetTideFcstHghLwApiService', 'https://apis.data.go.kr/1192136/lsTermTideObs/GetLsTermTideObsApiService', 'https://apis.data.go.kr/1192136/tideFcstTime/GetTideFcstTimeApiService', 'https://apis.data.go.kr/1192136/dtRecent/GetDTRecentApiService', 'https://apis.data.go.kr/1192136/surveyWaterTemp/GetSurveyWaterTempApiService']:
-              r = get(u, {'obsCode': 'DT_0012', 'type': 'json', 'reqDate': '20261212', 'min': 60, 'numOfRows': 3, 'pageNo': 1})
-              print(u.split('/')[4], r[:700]); print()
+          u = 'https://apis.data.go.kr/1192136/dtRecent/GetDTRecentApiService'
+          for d in ['20261201', '20260601', '20251212', '20241212']:
+              r = get(u, {'obsCode': 'DT_0006', 'type': 'json', 'reqDate': d, 'min': 60, 'numOfRows': 30, 'pageNo': 1})
+              try:
+                  j = json.loads(r); its = j['body']['items']['item']; print(d, 'n', len(its), its[0]['obsrvnDt'], its[-1]['obsrvnDt'], [x['bscTdlvHgt'] for x in its][:30], j['body'].get('totalCount'))
+              except Exception: print(d, r[:200])
           PY
           cat probe.txt
       - name: 결과 올리기
