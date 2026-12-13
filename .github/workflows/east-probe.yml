@@ -10,9 +10,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
-      - run: sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool > /dev/null && pip install -q shapely
-      - run: python3 .github/probe/east_ports.py
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool > /dev/null && pip install -q shapely pyshp
+      - run: python3 .github/probe/kcg_ports.py
       - name: 결과 올리기
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp east_ports.json /tmp/; git checkout --orphan east-out; git rm -rqf . ; cp /tmp/east_ports.json .; git add -f east_ports.json; git commit -qm "동해 항구 후보"; git push -qf origin east-out
+          cp kcg_ports.json /tmp/; cp page.html /tmp/; git checkout --orphan east-out; git rm -rqf . ; cp /tmp/kcg_ports.json /tmp/page.html .; git add -f kcg_ports.json page.html; git commit -qm "해경 항포구"; git push -qf origin east-out
