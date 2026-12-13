@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: '41 17 3 * *'   # 매달 4일 새벽 2시 41분(한국 시각)
   workflow_dispatch:
+  push:   # 동해 항구를 더한 목록(ports-next.json)으로 만들기: main 에 .github/ports_next.txt 를 올리면 (2026-12-13)
+    branches: [main]
+    paths: ['.github/ports_next.txt']
 
 permissions:
   contents: write
@@ -32,7 +35,9 @@ jobs:
       - name: 항구 주변 자료 만들기
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python3 .github/scripts/ports_build.py site/data/ports.json site/data/port
+        run: |
+          P=site/data/ports.json; if [ "${{ github.event_name }}" = push ] && [ -f site/data/ports-next.json ]; then P=site/data/ports-next.json; fi
+          python3 .github/scripts/ports_build.py "$P" site/data/port
 
       - name: 앱 칸에 올리기
         working-directory: site
