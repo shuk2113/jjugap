@@ -22,10 +22,12 @@ jobs:
               url = u + '?serviceKey=' + K + '&' + urllib.parse.urlencode(q)
               try: return urllib.request.urlopen(url, timeout=40).read().decode('utf-8', 'replace').replace(K, '***')
               except Exception as e: return 'ERR ' + str(e).replace(K, '***')
-          for u in ['https://apis.data.go.kr/1192136/tidebed/GetTidebedApiService', 'https://apis.data.go.kr/1192136/tidebed']:
-              for (la, lo, nm) in [(37.77, 128.96, '강릉'), (38.21, 128.61, '속초'), (37.48, 130.92, '울릉'), (36.68, 129.47, '후포'), (35.98, 129.57, '구룡포')]:
-                  r = get(u, {'lat': la, 'lot': lo, 'type': 'json', 'reqDate': '20261214', 'min': 60, 'numOfRows': 3, 'pageNo': 1})
-                  print(u[-30:], nm, r[:900]); print()
+          u = 'https://apis.data.go.kr/1192136/tidebed/GetTidebedApiService'
+          for (la, lo, nm) in [(36.05, 129.42, '포항앞'), (36.30, 129.40, '영덕남'), (36.68, 129.50, '후포앞'), (37.00, 129.45, '울진앞'), (37.25, 129.35, '임원앞'), (37.55, 129.16, '묵호앞'), (37.78, 129.00, '강릉앞'), (37.90, 128.85, '주문진앞'), (38.20, 128.65, '속초앞'), (38.45, 128.50, '거진앞'), (37.50, 130.95, '울릉동'), (37.47, 130.88, '울릉사동')]:
+              r = get(u, {'lat': la, 'lot': lo, 'type': 'json', 'reqDate': '20261214', 'min': 60, 'numOfRows': 1, 'pageNo': 1})
+              try:
+                  j = json.loads(r); it = j['body']['items']['item'][0]; print(nm, la, lo, 'OK', it['obsvtrNm'], it['jogo'], it['josi'], it['msl'], it['m2TconstAmp'], it['k1TconstAmp'], it['o1TconstAmp'])
+              except Exception: print(nm, la, lo, r[:120])
           PY
           cat probe.txt
       - name: 결과 올리기
