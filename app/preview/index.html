@@ -4163,7 +4163,7 @@ const TideHarm = (() => {
     let PORTS = null, portsP = null, results = [], busy = false, portsErr = false;
     const qEl = $('st-q'), qX = $('st-q-x');
     function loadPorts() {
-      if (!portsP) portsP = fetch('/jjugap/data/ports-next.json').then(r => (r.ok ? r.json() : [])).then(d => { PORTS = Array.isArray(d) ? d : []; if (qEl.value.trim()) paintList(); return PORTS; }).catch(() => { portsP = null; if (!PORTS) portsErr = true; if (qEl.value.trim()) paintList(); return PORTS || []; });
+      if (!portsP) portsP = fetch('/jjugap/data/ports.json').then(r => (r.ok ? r.json() : [])).then(d => { PORTS = Array.isArray(d) ? d : []; if (qEl.value.trim()) paintList(); return PORTS; }).catch(() => { portsP = null; if (!PORTS) portsErr = true; if (qEl.value.trim()) paintList(); return PORTS || []; });
       return portsP;
     }
     const norm = t => String(t || '').replace(/\s+/g, '').toLowerCase();
@@ -4783,7 +4783,7 @@ const TideHarm = (() => {
     let mapPorts = null, mapPortsP = null;
     function loadMapPorts() {
       if (mapPortsP) return;
-      mapPortsP = fetch('/jjugap/data/ports-next.json').then(r => (r.ok ? r.json() : [])).then(d => {
+      mapPortsP = fetch('/jjugap/data/ports.json').then(r => (r.ok ? r.json() : [])).then(d => {
         if (!Array.isArray(d)) return;
         portsList = portsList || d;
         const minS = [1000, 1500, 2600];   // 큰 항 · 선착장 · 작은 포구가 보이기 시작하는 배율
@@ -5799,7 +5799,7 @@ const TideHarm = (() => {
     function loadSpots() {
       if (spState === 'idle' || spState === 'error') {
         spState = 'loading';
-        spotsP = fetch('/jjugap/data/spots-next.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+        spotsP = fetch('/jjugap/data/spots.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
           const defs = j.defs, all = defs.map((_, i) => i);
           const mk = (z0, co, idx) => ({ z0, cons: idx.map((k, i) => [defs[k][0], defs[k][1], defs[k][2], defs[k][3], co[2 * i], co[2 * i + 1]]) });
           SP = { defs, rawRefs: j.refs, refs: j.refs.map(r => ({ name: r[0], msl: r[2], m: mk(r[1], r[3], all) })), tide: j.tide,
@@ -10191,7 +10191,7 @@ const TideHarm = (() => {
     const PK_NAME = { free: '무료', pub: '공영', paid: '유료', fleet: '선단 전용', priv: '전용', unk: '정보 없음' };
     const POI_G = { cvs: ['편', '#1FAF7C'], wc: ['WC', '#7C5CFF'], mkt: ['시', '#FF7A3D'], sh: ['수', '#2F62C4'], fish: ['낚', '#139A8E'], ferry: ['배', '#2F62C4'], fuel: ['G', '#8A8F96'], pol: ['경', '#5A6B7A'], marina: ['마', '#2F62C4'] };
     let portS = null, portEl = null, portTipsP = null, portListP = null, portZoomAt = null;
-    const portList = () => portListP || (portListP = fetch('/jjugap/data/ports-next.json').then(r => r.json()).catch(() => { portListP = null; return []; }));
+    const portList = () => portListP || (portListP = fetch('/jjugap/data/ports.json').then(r => r.json()).catch(() => { portListP = null; return []; }));
     const portTips = () => portTipsP || (portTipsP = fetch('/jjugap/data/port-tips.json').then(r => (r.ok ? r.json() : {})).catch(() => { portTipsP = null; return {}; }));
     // 지금 출항지(물때 지점)에 맞는 항구: 이름이 같은 곳, 없으면 가장 가까운 곳(5km 안)
     async function portIdxFor(stKey) {
@@ -11864,7 +11864,7 @@ const TideHarm = (() => {
       pickCb = cb; open({ pick: true }); mode = 'pick'; follow = false; $('mv-me').classList.remove('on');
       const S = TideHarm.STATIONS[tideSt]; v.s = Math.max(v.s, 9000); placeAt(S.lon, S.lat, focusY());
       sheetAtLeast('open'); paintPick(); draw();
-      fetch('/jjugap/data/ports-next.json').then(r => r.json()).then(d => { portsList = d; }).catch(() => {});
+      fetch('/jjugap/data/ports.json').then(r => r.json()).then(d => { portsList = d; }).catch(() => {});
     }
     panel.addEventListener('click', e => {
       const b = e.target.closest('[data-act="pick-ok"], [data-act="pick-no"]'); if (!b || mode !== 'pick') return;
