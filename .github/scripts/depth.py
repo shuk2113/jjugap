@@ -230,5 +230,5 @@ if __name__ == '__main__':
     if '--recheck' in a: sys.exit(recheck(a[0], a[a.index('--recheck') + 1].split(',')))
     if '--south' in a: sys.exit(main_south(a[0]))
     # 동해 (2026-12-15): 강원·경북·울산 앞바다(동경 129.8도까지)와 울릉도 · 전체 격자 33.0~38.7N · 125.0~131.0E
-    if '--east' in a: sys.exit(main_south(a[0], box=((35.4, 38.7, 128.3, 129.8), (37.4, 37.6, 130.7, 131.0)), nt=[57, 60]))
+    if '--east' in a: sys.exit(main_south(a[0], box=((35.4, 38.7, 128.3, 129.8), (37.2, 37.8, 130.5, 131.2)), nt=[57, 63]))
     sys.exit(main(a[0], a[a.index('--only') + 1] if '--only' in a else None))
