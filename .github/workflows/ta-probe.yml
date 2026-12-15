@@ -22,12 +22,17 @@ jobs:
               url = u + '?serviceKey=' + K + '&' + urllib.parse.urlencode(q)
               try: return urllib.request.urlopen(url, timeout=40).read().decode('utf-8', 'replace').replace(K, '***')
               except Exception as e: return 'ERR ' + str(e).replace(K, '***')
-          u = 'https://apis.data.go.kr/1192136/dtRecent/GetDTRecentApiService'
-          for d in ['20261201', '20260601', '20251212', '20241212']:
-              r = get(u, {'obsCode': 'DT_0006', 'type': 'json', 'reqDate': d, 'min': 60, 'numOfRows': 30, 'pageNo': 1})
+          u = 'https://apis.data.go.kr/1192136/twRecent/GetTWRecentApiService'
+          first = True
+          for n in range(1, 101):
+              code = 'TW_%04d' % n
+              r = get(u, {'obsCode': code, 'type': 'json', 'reqDate': '20261214', 'min': 60, 'numOfRows': 2, 'pageNo': 1})
               try:
-                  j = json.loads(r); its = j['body']['items']['item']; print(d, 'n', len(its), its[0]['obsrvnDt'], its[-1]['obsrvnDt'], [x['bscTdlvHgt'] for x in its][:30], j['body'].get('totalCount'))
-              except Exception: print(d, r[:200])
+                  j = json.loads(r); it = j['body']['items']['item'][0]
+                  if first: print('FIELDS', sorted(it.keys())); first = False
+                  print(code, it.get('obsvtrNm'), it.get('lat'), it.get('lot'), {k: it[k] for k in it if any(w in k.lower() for w in ('crdir', 'crsp', 'flow', 'curr', 'crnt'))})
+              except Exception:
+                  if n <= 3: print(code, r[:200])
           PY
           cat probe.txt
       - name: 결과 올리기
