@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:   # 남해·제주: main 에 .github/zsd_south.txt 를 올리면 (2026-12-12)
     branches: [main]
-    paths: ['.github/zsd_south.txt']
+    paths: ['.github/zsd_south.txt', '.github/zsd_east.txt']
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: 받아서 요약
         env:
-          ZSD_SOUTH: ${{ github.event_name == 'push' && '1' || '0' }}
+          ZSD_EAST: ${{ github.event_name == 'push' && '1' || '0' }}
         run: python3 .github/scripts/zsd_nifs.py
       - name: 저장
         run: |

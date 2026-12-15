@@ -161,20 +161,21 @@ S_LAT0, S_LON0, S_NT = 33.0, 125.0, [48, 44]   # 전체 격자 33.0~37.8N · 125
 S_BOX = (33.0, 35.5, 125.0, 129.4)              # 이번에 받는 곳: 북위 35.5도 아래 남해·제주
 
 
-def main_south(out, idx_name='index-next.json'):
+def main_south(out, idx_name='index-next.json', box=None, nt=None):
     if not KEY: print('인증키 없음'); return 1
     d = os.path.join(out, 'depth'); os.makedirs(d, exist_ok=True)
     nxt = os.path.join(d, idx_name)
     base = json.load(open(nxt)) if os.path.exists(nxt) else json.load(open(os.path.join(d, 'index.json')))
     idx = {**base, 'tiles': dict(base.get('tiles', {})), 'none': list(base.get('none', []))}
-    idx.update({'lat0': S_LAT0, 'lon0': S_LON0, 'nt': S_NT, 'tile': TILE, 'ny': NY, 'nx': NX})
+    BX, NT = box or S_BOX, nt or S_NT
+    idx.update({'lat0': S_LAT0, 'lon0': S_LON0, 'nt': [max(NT[0], idx.get('nt', [0, 0])[0]), max(NT[1], idx.get('nt', [0, 0])[1])], 'tile': TILE, 'ny': NY, 'nx': NX})
     global LAT0, LON0
     LAT0, LON0 = S_LAT0, S_LON0   # tname·fetch_tile·pack 이 이 기준으로 셈
     n_calls = 0
-    for ti in range(S_NT[0]):
-        for tj in range(S_NT[1]):
+    for ti in range(NT[0]):
+        for tj in range(NT[1]):
             la, lo = S_LAT0 + ti * TILE, S_LON0 + tj * TILE
-            if not (S_BOX[0] - 1e-6 <= la < S_BOX[1] - 1e-6 and S_BOX[2] - 1e-6 <= lo < S_BOX[3] - 1e-6): continue
+            if not any(b[0] - 1e-6 <= la < b[1] - 1e-6 and b[2] - 1e-6 <= lo < b[3] - 1e-6 for b in (BX if isinstance(BX[0], tuple) else [BX])): continue
             name = tname(ti, tj)
             if name in idx['tiles'] or name in idx['none']: continue
             pts, total = fetch_tile(ti, tj); n_calls += max(1, math.ceil(total / 300))
@@ -187,11 +188,12 @@ def main_south(out, idx_name='index-next.json'):
             idx['v'] = int(time.time())
             json.dump(idx, open(nxt, 'w'), ensure_ascii=False, separators=(',', ':'))
             if n_calls > 9000: print('하루 호출 한도 가까움 — 여기까지 저장, 다음에 이어서'); return 0
-    left = sum(1 for ti in range(S_NT[0]) for tj in range(S_NT[1])
-               if S_BOX[0] - 1e-6 <= S_LAT0 + ti * TILE < S_BOX[1] - 1e-6 and S_BOX[2] - 1e-6 <= S_LON0 + tj * TILE < S_BOX[3] - 1e-6
+    BXS = BX if isinstance(BX[0], tuple) else [BX]
+    left = sum(1 for ti in range(NT[0]) for tj in range(NT[1])
+               if any(b[0] - 1e-6 <= S_LAT0 + ti * TILE < b[1] - 1e-6 and b[2] - 1e-6 <= S_LON0 + tj * TILE < b[3] - 1e-6 for b in BXS)
                and tname(ti, tj) not in idx['tiles'] and tname(ti, tj) not in idx['none'])
     idx['v'] = int(time.time()); json.dump(idx, open(nxt, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('남해 끝 · 호출', n_calls, '· 남은 조각', left)
+    print('끝 · 호출', n_calls, '· 남은 조각', left)
     return 0
 
 
@@ -227,4 +229,6 @@ if __name__ == '__main__':
     if not a or a[0] == '--test': sys.exit(test())
     if '--recheck' in a: sys.exit(recheck(a[0], a[a.index('--recheck') + 1].split(',')))
     if '--south' in a: sys.exit(main_south(a[0]))
+    # 동해 (2026-12-15): 강원·경북·울산 앞바다(동경 129.8도까지)와 울릉도 · 전체 격자 33.0~38.7N · 125.0~131.0E
+    if '--east' in a: sys.exit(main_south(a[0], box=((35.4, 38.7, 128.3, 129.8), (37.4, 37.6, 130.7, 131.0)), nt=[57, 60]))
     sys.exit(main(a[0], a[a.index('--only') + 1] if '--only' in a else None))

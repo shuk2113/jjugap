@@ -6,9 +6,9 @@ PK = '15147989'
 cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 UA = {'User-Agent': 'Mozilla/5.0 (jjugap data)'}
 # 범위·저장 이름: 기본 서해 · ZSD_SOUTH=1 이면 남해·제주 (2026-12-12)
-SOUTH = os.environ.get('ZSD_SOUTH') == '1'
-BOX = (32.5, 35.6, 124.5, 130.0) if SOUTH else (34.3, 38.3, 124.3, 127.2)
-OUTF = '.github/data/zsd/nifs_zsd_s.json' if SOUTH else '.github/data/zsd/nifs_zsd.json'
+SOUTH = os.environ.get('ZSD_SOUTH') == '1'; EAST = os.environ.get('ZSD_EAST') == '1'   # 동해 (2026-12-15)
+BOX = (35.3, 38.9, 128.3, 132.0) if EAST else (32.5, 35.6, 124.5, 130.0) if SOUTH else (34.3, 38.3, 124.3, 127.2)
+OUTF = '.github/data/zsd/nifs_zsd_e.json' if EAST else '.github/data/zsd/nifs_zsd_s.json' if SOUTH else '.github/data/zsd/nifs_zsd.json'
 
 
 def get(url, hdr=None):
