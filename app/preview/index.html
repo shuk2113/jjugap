@@ -5832,7 +5832,7 @@ const TideHarm = (() => {
     function dpIndex() {
       if (dpiSt === 'loading' || (DPI && Date.now() - dpiAt < 6 * 3600000) || (dpiSt === 'err' && Date.now() - dpiAt < 60000)) return;
       dpiSt = 'loading'; dpiAt = Date.now();
-      const U = '/jjugap/data/depth/index-next.json';
+      const U = '/jjugap/data/depth/index.json';
       new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('slow')), 5000);
         fetch(U, { cache: 'no-cache' }).then(r => { clearTimeout(t); if (!r.ok) throw new Error(r.status); res(r); }).catch(e => { clearTimeout(t); rej(e); }); })
         .then(async r => { const c = await dpBox(); if (c) c.put(U, r.clone()).catch(() => {}); return r.json(); })
