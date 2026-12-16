@@ -26,11 +26,11 @@ jobs:
           first = True
           for n in range(1, 101):
               code = 'TW_%04d' % n
-              r = get(u, {'obsCode': code, 'type': 'json', 'reqDate': '20261214', 'min': 60, 'numOfRows': 2, 'pageNo': 1})
+              r = get(u, {'obsCode': code, 'type': 'json', 'reqDate': '20261216', 'min': 60, 'numOfRows': 2, 'pageNo': 1})
               try:
                   j = json.loads(r); it = j['body']['items']['item'][0]
-                  if first: print('FIELDS', sorted(it.keys())); first = False
-                  print(code, it.get('obsvtrNm'), it.get('lat'), it.get('lot'), {k: it[k] for k in it if any(w in k.lower() for w in ('crdir', 'crsp', 'flow', 'curr', 'crnt'))})
+                  if first: print('FIRST', json.dumps(it, ensure_ascii=False)); first = False
+                  print(code, json.dumps(it, ensure_ascii=False))
               except Exception:
                   if n <= 3: print(code, r[:200])
           PY
