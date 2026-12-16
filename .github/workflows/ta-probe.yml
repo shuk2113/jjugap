@@ -24,7 +24,7 @@ jobs:
               except Exception as e: return 'ERR ' + str(e).replace(K, '***')
           u = 'https://apis.data.go.kr/1192136/twRecent/GetTWRecentApiService'
           first = True
-          for n in range(1, 101):
+          for n in list(range(101, 301)) + list(range(1001, 1011)):
               code = 'TW_%04d' % n
               r = get(u, {'obsCode': code, 'type': 'json', 'reqDate': '20261216', 'min': 60, 'numOfRows': 2, 'pageNo': 1})
               try:
@@ -32,7 +32,7 @@ jobs:
                   if first: print('FIRST', json.dumps(it, ensure_ascii=False)); first = False
                   print(code, json.dumps(it, ensure_ascii=False))
               except Exception:
-                  if n <= 3: print(code, r[:200])
+                  if n in (101, 1001): print(code, r[:200])
           PY
           cat probe.txt
       - name: 결과 올리기
