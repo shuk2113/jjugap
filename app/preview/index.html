@@ -5150,7 +5150,7 @@ const TideHarm = (() => {
         const r = speech(ON ? `우리 ${a}마리 끌려감 ㅠㅠ` : '오늘은 다 도망쳤지롱~', ON ? `${T}${b ? ` · ${B} ${b}도 같이…` : ''}` : `${T} · 약 오르지?`, { k: FK[A] || MK, m: LI === 0 ? 'joy' : LI === 1 ? 'base' : 'bust' });   // 잡힌 쪽 입장
         if (ON) { ctx.fillStyle = '#7CC8FF'; ctx.beginPath(); ctx.ellipse(r.x - 12, r.y + r.h - 6, 1.6, 2.4, 0, 0, 7); ctx.fill(); }
       } else if (V === 'F3') {
-        const head = ON ? `${boat}, ${A} ${a}마리 낚아` : `${boat}, 오늘은 빈손 귀가`, sub = ON ? `${+mm}월 ${+dd}일 ${LM === 'gj' ? '동해' : '서해'} 앞바다${b ? ` · ${B} ${b}` : ''}` : `${+mm}월 ${+dd}일 · 바다가 허락하지 않았다`;
+        const head = ON ? `${boat}, ${A} ${a}마리 낚아` : `${boat}, 오늘은 빈손 귀가`, sub = ON ? `${+mm}월 ${+dd}일 ${({ east: '동해', south: '남해' })[d.sea] || '서해'} 앞바다${b ? ` · ${B} ${b}` : ''}` : `${+mm}월 ${+dd}일 · 바다가 허락하지 않았다`;
         const fh = `800 12.5px ${font}`, w = Math.max(tw(head, fh) + 52, tw(sub, F2) + 16), h = 42, y = yTop - 12 - h, x = lx - w / 2;
         shadow(x, y, w, h, 6); ctx.fillStyle = '#FFFFFF'; rr(x, y, w, h, 6); ctx.fill(); tail('#FFFFFF', null, 0, y + h);
         ctx.fillStyle = '#D7262E'; rr(x + 6, y + 6, 34, 17, 4); ctx.fill(); txt('속보', x + 23, y + 15, `800 10.5px ${font}`, '#FFFFFF', 'center');
@@ -5780,7 +5780,7 @@ const TideHarm = (() => {
           const etxt = REC[lm] && ed ? (LC.tot ? `${t0} · ${LC.L.filter(q => q[1] > 0).map(q => `${q[0]} ${q[1]}`).join(' · ')}` : t0) : null;
           { const V0 = lblStyle(tr.key, ed ? form.lbl : SM0 && SM0.lbl), has0 = ed || !!SM0 || pj + pg > 0 || LC.tot > 0, plain = V0 === 'base' || !has0; ctx.font = `700 10.5px ${font}`;
             const hw = plain ? ctx.measureText(t).width / 2 + 30 : Math.max(110, ctx.measureText(t).width / 2 + 36); lblHits.push({ key: tr.key, x0: lx - hw, x1: lx + hw, y0: yTop - (plain ? 48 : 90), y1: yTop + 6 }); }   // 손가락 넉넉히 (사용자 2026-11-29: 정가운데만 돼서 불편) · 포인트가 먼저
-          drawTripLbl(ctx, lblStyle(tr.key, ed ? form.lbl : SM0 && SM0.lbl), { t0, txt: etxt || (ed ? (jj + gp ? `${t0} · ${catchTxt({ jj, gap: gp, etc: [] })}` : t0) : t), jj, gp, tot: LC.tot, L: LC.L, mode: lm, has: ed || !!SM0 || pj + pg > 0 || LC.tot > 0, col: tr.color, boat: p0.p.boat || p0.p.depName || '출조', mm, dd }, lx, yTop, font);
+          drawTripLbl(ctx, lblStyle(tr.key, ed ? form.lbl : SM0 && SM0.lbl), { t0, txt: etxt || (ed ? (jj + gp ? `${t0} · ${catchTxt({ jj, gap: gp, etc: [] })}` : t0) : t), jj, gp, tot: LC.tot, L: LC.L, mode: lm, has: ed || !!SM0 || pj + pg > 0 || LC.tot > 0, col: tr.color, boat: p0.p.boat || p0.p.depName || '출조', mm, dd, sea: seaOfSt(p0.p) }, lx, yTop, font);
         }
         ctx.restore();
       }
@@ -10867,7 +10867,7 @@ const TideHarm = (() => {
       g.fillStyle = C.sea; g.fillRect(0, 0, w, h);
       const p = tr.pts[0], [mm, dd] = md(kstDay(p.t)).split('/'), boat = p.boat || p.depName || '출조', t0 = `${md(kstDay(p.t))} ${boat}`, col = tr.color;
       const jj = clampN(f.jj), gp = clampN(f.gap), lm = REC[f.sp] ? f.sp : 'jg', LC = lblCatch(lm, jj, gp, f.etc);
-      const d = { t0, txt: REC[lm] ? (LC.tot ? `${t0} · ${LC.L.filter(q => q[1] > 0).map(q => `${q[0]} ${q[1]}`).join(' · ')}` : t0) : jj + gp ? `${t0} · ${catchTxt({ jj, gap: gp, etc: [] })}` : t0, jj, gp, tot: LC.tot, L: LC.L, mode: lm, has: true, col, boat, mm, dd };
+      const d = { t0, txt: REC[lm] ? (LC.tot ? `${t0} · ${LC.L.filter(q => q[1] > 0).map(q => `${q[0]} ${q[1]}`).join(' · ')}` : t0) : jj + gp ? `${t0} · ${catchTxt({ jj, gap: gp, etc: [] })}` : t0, jj, gp, tot: LC.tot, L: LC.L, mode: lm, has: true, sea: seaOfSt(p), col, boat, mm, dd };
       const cx = w / 2, by = h - 18;
       g.setLineDash([3, 3]); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 34, h + 6); g.lineTo(cx, by); g.lineTo(cx + 30, h + 8); g.stroke(); g.setLineDash([]);
       for (const [x, y] of [[cx - 34, h + 2], [cx + 30, h + 4]]) { g.fillStyle = col; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#FFFFFF'; g.stroke(); }
